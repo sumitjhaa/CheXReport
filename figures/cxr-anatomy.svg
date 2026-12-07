@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 600" font-family="Helvetica, Arial, sans-serif">
+  <rect width="840" height="600" fill="#ffffff"/>
+  <text x="420" y="32" font-size="19" font-weight="bold" text-anchor="middle" fill="#111827">A frontal chest X-ray: the landmarks reports talk about</text>
+  <text x="420" y="54" font-size="13" text-anchor="middle" fill="#4b5563">Air looks dark and dense tissue looks bright. The patient's right is on your left.</text>
+
+  <!-- film and body -->
+  <rect x="230" y="70" width="380" height="460" rx="12" fill="#0f172a"/>
+  <rect x="250" y="90" width="340" height="430" rx="70" fill="#334155"/>
+  <text x="244" y="518" font-size="16" font-weight="bold" fill="#ffffff">R</text>
+
+  <!-- lungs (air: dark) -->
+  <path d="M 360,135 C 315,138 284,190 276,270 C 270,340 272,410 278,455 C 310,430 350,418 392,428 L 400,340 C 396,290 398,230 402,180 C 404,155 390,136 360,135 Z" fill="#0b1220" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M 480,135 C 525,138 556,190 564,270 C 570,340 568,410 562,455 C 530,436 490,426 448,436 L 440,340 C 444,290 442,230 438,180 C 436,155 450,136 480,135 Z" fill="#0b1220" stroke="#94a3b8" stroke-width="2"/>
+
+  <!-- clavicles -->
+  <path d="M 285,128 C 330,120 380,128 408,150" fill="none" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 555,128 C 510,120 460,128 432,150" fill="none" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- trachea, carina and main bronchi (air: dark) -->
+  <rect x="412" y="80" width="16" height="100" rx="6" fill="#0b1220"/>
+  <path d="M 416,176 L 394,214" stroke="#0b1220" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 424,176 L 450,218" stroke="#0b1220" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- aortic knob -->
+  <ellipse cx="452" cy="186" rx="20" ry="17" fill="#94a3b8"/>
+
+  <!-- hila with vessels -->
+  <g stroke="#64748b" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M 385,255 L 350,225"/><path d="M 385,255 L 340,262"/><path d="M 385,255 L 352,300"/>
+    <path d="M 458,245 L 494,214"/><path d="M 458,245 L 502,252"/><path d="M 458,245 L 492,292"/>
+  </g>
+  <ellipse cx="386" cy="256" rx="13" ry="20" fill="#94a3b8"/>
+  <ellipse cx="457" cy="246" rx="13" ry="20" fill="#94a3b8"/>
+
+  <!-- heart: cardiac silhouette -->
+  <path d="M 402,312 C 390,335 388,402 400,430 C 430,446 478,444 500,428 C 516,408 512,352 486,324 C 466,308 432,305 402,312 Z" fill="#cbd5e1" opacity="0.92"/>
+
+  <!-- gastric bubble under the left hemidiaphragm -->
+  <ellipse cx="500" cy="468" rx="22" ry="11" fill="#0b1220"/>
+
+  <!-- leader lines: patient's right (left column) -->
+  <g stroke="#f59e0b" stroke-width="1.3" fill="none">
+    <path d="M 222,96 L 412,104"/>
+    <path d="M 222,126 L 300,126"/>
+    <path d="M 222,256 L 373,256"/>
+    <path d="M 222,372 L 391,372"/>
+    <path d="M 222,418 L 330,424"/>
+    <path d="M 222,456 L 279,452"/>
+  </g>
+  <!-- leader lines: patient's left (right column) -->
+  <g stroke="#f59e0b" stroke-width="1.3" fill="none">
+    <path d="M 618,168 L 420,178"/>
+    <path d="M 618,192 L 470,188"/>
+    <path d="M 618,240 L 470,244"/>
+    <path d="M 618,292 L 532,292"/>
+    <path d="M 618,382 L 506,382"/>
+    <path d="M 618,470 L 522,468"/>
+  </g>
+  <g fill="#f59e0b">
+    <circle cx="412" cy="104" r="3"/><circle cx="300" cy="126" r="3"/><circle cx="373" cy="256" r="3"/>
+    <circle cx="391" cy="372" r="3"/><circle cx="330" cy="424" r="3"/><circle cx="279" cy="452" r="3"/>
+    <circle cx="420" cy="178" r="3"/><circle cx="470" cy="188" r="3"/><circle cx="470" cy="244" r="3"/>
+    <circle cx="532" cy="292" r="3"/><circle cx="506" cy="382" r="3"/><circle cx="522" cy="468" r="3"/>
+  </g>
+
+  <!-- labels -->
+  <g font-size="13" fill="#111827" text-anchor="end">
+    <text text-anchor="end" x="216" y="100" font-weight="bold">Trachea</text>
+    <text text-anchor="end" x="216" y="130" font-weight="bold">Clavicle</text>
+    <text text-anchor="end" x="216" y="252" font-weight="bold">Right hilum</text>
+    <text text-anchor="end" x="216" y="268" fill="#4b5563">vessels and bronchi</text>
+    <text text-anchor="end" x="216" y="368" font-weight="bold">Right heart border</text>
+    <text text-anchor="end" x="216" y="384" fill="#4b5563">next to the middle lobe</text>
+    <text text-anchor="end" x="216" y="422" font-weight="bold">Right hemidiaphragm</text>
+    <text text-anchor="end" x="216" y="452" font-weight="bold">Costophrenic angle</text>
+    <text text-anchor="end" x="216" y="468" fill="#4b5563">fluid blunts it first</text>
+  </g>
+  <g font-size="13" fill="#111827">
+    <text x="624" y="172" font-weight="bold">Carina</text>
+    <text x="624" y="196" font-weight="bold">Aortic knob</text>
+    <text x="624" y="212" fill="#4b5563">arch of the aorta</text>
+    <text x="624" y="244" font-weight="bold">Left hilum</text>
+    <text x="624" y="260" fill="#4b5563">a little higher than the right</text>
+    <text x="624" y="296" font-weight="bold">Lung field</text>
+    <text x="624" y="312" fill="#4b5563">mostly air, so dark</text>
+    <text x="624" y="386" font-weight="bold">Cardiac silhouette</text>
+    <text x="624" y="402" fill="#4b5563">the heart's outline</text>
+    <text x="624" y="474" font-weight="bold">Gastric bubble</text>
+    <text x="624" y="490" fill="#4b5563">air in the stomach</text>
+  </g>
+
+  <g font-size="13" fill="#374151">
+    <text x="30" y="556"><tspan font-weight="bold">Mediastinum</tspan>: everything between the lungs (heart, great vessels, trachea). Its outline with the heart is the "cardiomediastinal silhouette".</text>
+    <text x="30" y="578"><tspan font-weight="bold">Cardiomegaly</tspan>: the heart is wider than half the chest on a PA film (cardiothoracic ratio above 0.5). Here it is about 0.44.</text>
+  </g>
+</svg>

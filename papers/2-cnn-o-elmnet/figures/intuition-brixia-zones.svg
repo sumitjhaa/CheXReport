@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 470" font-family="Helvetica, Arial, sans-serif">
+  <rect width="840" height="470" fill="#ffffff"/>
+  <text x="420" y="32" font-size="19" font-weight="bold" text-anchor="middle" fill="#111827">Brixia score: 6 zones × 0–3 points = 0–18</text>
+
+  <!-- schematic frontal chest X-ray -->
+  <rect x="40" y="56" width="360" height="360" rx="10" fill="#0f172a"/>
+  <rect x="60" y="76" width="320" height="320" rx="60" fill="#334155"/>
+  <rect x="207" y="76" width="26" height="320" fill="#64748b"/>
+  <rect x="80" y="100" width="125" height="270" rx="45" fill="#0b1220" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="235" y="100" width="125" height="270" rx="45" fill="#0b1220" stroke="#94a3b8" stroke-width="2"/>
+  <ellipse cx="232" cy="318" rx="58" ry="48" fill="#cbd5e1" opacity="0.9"/>
+  <g stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4">
+    <line x1="80" y1="190" x2="205" y2="190"/><line x1="80" y1="280" x2="205" y2="280"/>
+    <line x1="235" y1="190" x2="360" y2="190"/><line x1="235" y1="280" x2="360" y2="280"/>
+  </g>
+  <text x="52" y="78" font-size="16" font-weight="bold" fill="#ffffff">R</text>
+  <g font-size="15" font-weight="bold" text-anchor="middle" fill="#ffffff">
+    <text text-anchor="middle" x="142" y="150">A = 0</text>
+    <text text-anchor="middle" x="142" y="240">B = 1</text>
+    <text text-anchor="middle" x="135" y="345">C = 2</text>
+    <text text-anchor="middle" x="298" y="150">D = 0</text>
+    <text text-anchor="middle" x="298" y="240">E = 2</text>
+    <text text-anchor="middle" x="315" y="345">F = 3</text>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#111827">
+    <text text-anchor="middle" x="142" y="440">patient's RIGHT lung</text>
+    <text text-anchor="middle" x="298" y="440">patient's LEFT lung</text>
+  </g>
+  <text x="220" y="460" font-size="12" text-anchor="middle" fill="#6b7280">On a chest X-ray the patient's right appears on your left (the "R" marker).</text>
+
+  <!-- points per zone -->
+  <text x="440" y="84" font-size="15" font-weight="bold" fill="#111827">Each zone gets 0–3 points</text>
+  <g font-size="14" fill="#111827">
+    <text x="440" y="112">0   no lung abnormality</text>
+    <text x="440" y="136">1   interstitial infiltrates</text>
+    <text x="440" y="160">2   interstitial + alveolar (mostly interstitial)</text>
+    <text x="440" y="184">3   interstitial + alveolar (mostly alveolar)</text>
+    <text x="440" y="220">Example on the left: 0 + 1 + 2 + 0 + 2 + 3 = 8</text>
+  </g>
+
+  <!-- score to category -->
+  <text x="440" y="256" font-size="15" font-weight="bold" fill="#111827">Score → category used by CNN-O-ELMNet</text>
+  <rect x="440" y="268" width="147.4" height="30" fill="#bbf7d0" stroke="#15803d"/>
+  <rect x="587.4" y="268" width="92.1" height="30" fill="#fef08a" stroke="#a16207"/>
+  <rect x="679.5" y="268" width="110.5" height="30" fill="#fecaca" stroke="#b91c1c"/>
+  <g font-size="13" font-weight="bold" text-anchor="middle" fill="#111827">
+    <text text-anchor="middle" x="513.7" y="288">mild</text>
+    <text text-anchor="middle" x="633.5" y="288">moderate</text>
+    <text text-anchor="middle" x="734.7" y="288">severe</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#374151">
+    <text text-anchor="middle" x="513.7" y="316">0–7</text>
+    <text text-anchor="middle" x="633.5" y="316">8–12</text>
+    <text text-anchor="middle" x="734.7" y="316">13–18</text>
+  </g>
+  <polygon points="596.6,300 590,312 603.2,312" fill="#111827"/>
+  <text x="596.6" y="334" font-size="12" text-anchor="middle" fill="#111827">example: 8 → moderate</text>
+
+  <g font-size="13" fill="#374151">
+    <text x="440" y="372">The model predicts the category (3 classes),</text>
+    <text x="440" y="390">not the six zone scores. Scores are whole numbers, so the</text>
+    <text x="440" y="408">paper's "7.1–12" and "12.1–18" mean 8–12 and 13–18.</text>
+  </g>
+  <text x="440" y="440" font-size="11" fill="#6b7280">Zones and points: Borghesi &amp; Maroldi, 2020. Cut-offs: Agarwal et al., 2024.</text>
+</svg>

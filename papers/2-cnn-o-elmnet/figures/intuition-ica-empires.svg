@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 490" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect width="840" height="490" fill="#ffffff"/>
+  <text x="420" y="32" font-size="19" font-weight="bold" text-anchor="middle" fill="#111827">Imperialist Competitive Algorithm: searching for good ELM hidden weights</text>
+  <text x="420" y="56" font-size="13" text-anchor="middle" fill="#4b5563">Each dot is one candidate set of hidden weights W, b (a “country”). Lower training error = more power.</text>
+
+  <rect x="20" y="72" width="800" height="318" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="34" y="94" font-size="12" fill="#64748b">search space (drawn in 2-D; really ≈1.5 million dimensions)</text>
+
+  <!-- Empire A: strongest -->
+  <g stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)">
+    <line x1="136.8" y1="165.9" x2="172" y2="196"/>
+    <line x1="154.7" y1="283.5" x2="180" y2="248"/>
+    <line x1="254.1" y1="156.8" x2="224" y2="192"/>
+    <line x1="272.8" y1="274.6" x2="232" y2="244"/>
+    <line x1="129" y1="224.4" x2="168" y2="222"/>
+    <line x1="236.3" y1="301.8" x2="216" y2="256"/>
+  </g>
+  <g fill="#fca5a5" stroke="#dc2626" stroke-width="1.5">
+    <circle cx="130" cy="160" r="7"/><circle cx="150" cy="290" r="7"/><circle cx="260" cy="150" r="7"/>
+    <circle cx="280" cy="280" r="7"/><circle cx="120" cy="225" r="7"/><circle cx="240" cy="310" r="7"/>
+  </g>
+  <circle cx="200" cy="220" r="22" fill="#dc2626"/>
+  <text x="200" y="220" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#ffffff">A</text>
+  <text x="200" y="345" font-size="13" font-weight="bold" text-anchor="middle" fill="#991b1b">Empire A (strongest)</text>
+
+  <!-- Empire B -->
+  <g stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)">
+    <line x1="435.8" y1="146.9" x2="460" y2="176"/>
+    <line x1="533.1" y1="155.8" x2="504" y2="180"/>
+    <line x1="426.4" y1="253.6" x2="456" y2="224"/>
+    <line x1="543.2" y1="254.1" x2="508" y2="224"/>
+  </g>
+  <g fill="#93c5fd" stroke="#2563eb" stroke-width="1.5">
+    <circle cx="430" cy="140" r="7"/><circle cx="540" cy="150" r="7"/><circle cx="420" cy="260" r="7"/><circle cx="550" cy="260" r="7"/>
+  </g>
+  <circle cx="480" cy="200" r="17" fill="#2563eb"/>
+  <text x="480" y="200" font-size="14" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#ffffff">B</text>
+  <text x="485" y="300" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e3a8a">Empire B</text>
+
+  <!-- Empire C: weakest, losing its last colony -->
+  <circle cx="745" cy="240" r="7" fill="#d1d5db" stroke="#6b7280" stroke-width="1.5"/>
+  <circle cx="690" cy="300" r="12" fill="#6b7280"/>
+  <text x="690" y="300" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#ffffff">C</text>
+  <text x="690" y="332" font-size="13" font-weight="bold" text-anchor="middle" fill="#374151">Empire C (weakest)</text>
+  <text x="690" y="348" font-size="12" text-anchor="middle" fill="#374151">collapses with no colonies left</text>
+  <path d="M 738 234 Q 650 118 500 183" fill="none" stroke="#374151" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text x="645" y="124" font-size="12" text-anchor="middle" fill="#374151">weakest colony of the weakest empire</text>
+  <text x="645" y="140" font-size="12" text-anchor="middle" fill="#374151">is taken over by a stronger empire</text>
+
+  <!-- legend -->
+  <circle cx="44" cy="372" r="9" fill="#dc2626"/>
+  <text x="60" y="377" font-size="12" fill="#374151">imperialist = a strong candidate</text>
+  <circle cx="290" cy="372" r="6" fill="#fca5a5" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="302" y="377" font-size="12" fill="#374151">colony = a weaker candidate</text>
+
+  <!-- the loop -->
+  <g font-size="13" fill="#111827">
+    <text x="30" y="414">① Assimilation: each colony moves toward its imperialist by a random distance d ~ U(0, α·D), turned by up to ±δ.</text>
+    <text x="30" y="434">② Swap: a colony that ends up better than its imperialist takes its place.</text>
+    <text x="30" y="454">③ Competition: the weakest empire loses its weakest colony to a stronger one; empires with no colonies collapse.</text>
+    <text x="30" y="474">④ Repeat until one empire is left. Its imperialist is the answer: the final hidden weights W, b.</text>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 440" font-family="Helvetica, Arial, sans-serif">
+  <rect width="840" height="440" fill="#ffffff"/>
+  <text x="420" y="34" font-size="19" font-weight="bold" text-anchor="middle" fill="#111827">Extreme Learning Machine: the classifier inside CNN-O-ELMNet</text>
+
+  <!-- annotations above the two weight layers -->
+  <text x="270" y="64" font-size="13" text-anchor="middle" fill="#374151">W, b: random, never trained by backpropagation</text>
+  <text x="270" y="82" font-size="13" font-weight="bold" text-anchor="middle" fill="#b91c1c">O-ELM: tuned by ICA (≈1.5 million numbers)</text>
+  <text x="560" y="64" font-size="14" font-weight="bold" text-anchor="middle" fill="#1d4ed8">C = H† T</text>
+  <text x="560" y="82" font-size="13" text-anchor="middle" fill="#1d4ed8">solved in one step (pseudoinverse)</text>
+
+  <!-- input -> hidden connections -->
+  <g stroke="#9ca3af" stroke-width="1">
+    <line x1="184" y1="120" x2="406" y2="110"/><line x1="184" y1="120" x2="406" y2="155"/><line x1="184" y1="120" x2="406" y2="200"/><line x1="184" y1="120" x2="406" y2="245"/><line x1="184" y1="120" x2="406" y2="315"/>
+    <line x1="184" y1="170" x2="406" y2="110"/><line x1="184" y1="170" x2="406" y2="155"/><line x1="184" y1="170" x2="406" y2="200"/><line x1="184" y1="170" x2="406" y2="245"/><line x1="184" y1="170" x2="406" y2="315"/>
+    <line x1="184" y1="220" x2="406" y2="110"/><line x1="184" y1="220" x2="406" y2="155"/><line x1="184" y1="220" x2="406" y2="200"/><line x1="184" y1="220" x2="406" y2="245"/><line x1="184" y1="220" x2="406" y2="315"/>
+    <line x1="184" y1="300" x2="406" y2="110"/><line x1="184" y1="300" x2="406" y2="155"/><line x1="184" y1="300" x2="406" y2="200"/><line x1="184" y1="300" x2="406" y2="245"/><line x1="184" y1="300" x2="406" y2="315"/>
+  </g>
+
+  <!-- hidden -> output connections -->
+  <g stroke="#2563eb" stroke-width="1.5">
+    <line x1="434" y1="110" x2="656" y2="165"/><line x1="434" y1="110" x2="656" y2="215"/><line x1="434" y1="110" x2="656" y2="265"/>
+    <line x1="434" y1="155" x2="656" y2="165"/><line x1="434" y1="155" x2="656" y2="215"/><line x1="434" y1="155" x2="656" y2="265"/>
+    <line x1="434" y1="200" x2="656" y2="165"/><line x1="434" y1="200" x2="656" y2="215"/><line x1="434" y1="200" x2="656" y2="265"/>
+    <line x1="434" y1="245" x2="656" y2="165"/><line x1="434" y1="245" x2="656" y2="215"/><line x1="434" y1="245" x2="656" y2="265"/>
+    <line x1="434" y1="315" x2="656" y2="165"/><line x1="434" y1="315" x2="656" y2="215"/><line x1="434" y1="315" x2="656" y2="265"/>
+  </g>
+
+  <!-- input nodes -->
+  <g fill="#e5e7eb" stroke="#6b7280" stroke-width="2">
+    <circle cx="170" cy="120" r="14"/><circle cx="170" cy="170" r="14"/><circle cx="170" cy="220" r="14"/><circle cx="170" cy="300" r="14"/>
+  </g>
+  <text x="170" y="268" font-size="24" text-anchor="middle" fill="#6b7280">⋮</text>
+
+  <!-- hidden nodes -->
+  <g fill="#fde68a" stroke="#b45309" stroke-width="2">
+    <circle cx="420" cy="110" r="14"/><circle cx="420" cy="155" r="14"/><circle cx="420" cy="200" r="14"/><circle cx="420" cy="245" r="14"/><circle cx="420" cy="315" r="14"/>
+  </g>
+  <text x="420" y="290" font-size="24" text-anchor="middle" fill="#b45309">⋮</text>
+
+  <!-- output nodes -->
+  <g fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2">
+    <circle cx="670" cy="165" r="14"/><circle cx="670" cy="215" r="14"/><circle cx="670" cy="265" r="14"/>
+  </g>
+
+  <!-- column labels -->
+  <g font-size="13" text-anchor="middle" fill="#111827">
+    <text text-anchor="middle" x="170" y="362" font-weight="bold">Input</text>
+    <text text-anchor="middle" x="170" y="380">1,280 CNN features</text>
+    <text text-anchor="middle" x="170" y="398">(EfficientNetV2-L + GAP)</text>
+    <text text-anchor="middle" x="420" y="362" font-weight="bold">Hidden layer</text>
+    <text text-anchor="middle" x="420" y="380">p = 1,000–1,200 neurons</text>
+    <text text-anchor="middle" x="420" y="398">h = sigmoid(W·x + b)</text>
+    <text text-anchor="middle" x="670" y="362" font-weight="bold">Output</text>
+    <text text-anchor="middle" x="670" y="380">one score per class</text>
+    <text text-anchor="middle" x="670" y="398">pick the largest</text>
+  </g>
+
+  <text x="420" y="428" font-size="13" text-anchor="middle" fill="#374151">Training: fix W, b → compute H for all training images → C = pinv(H) · T. No epochs, no learning rate.</text>
+</svg>

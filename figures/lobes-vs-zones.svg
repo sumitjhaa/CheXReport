@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 540" font-family="Helvetica, Arial, sans-serif">
+  <rect width="840" height="540" fill="#ffffff"/>
+  <text x="420" y="32" font-size="19" font-weight="bold" text-anchor="middle" fill="#111827">Lobes are anatomy; zones are bands drawn on the image</text>
+  <text x="420" y="54" font-size="13" text-anchor="middle" fill="#4b5563">Front view, patient's right on your left</text>
+
+  <!-- panel A: lobes -->
+  <text x="210" y="78" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">Lobes: 3 on the right, 2 on the left</text>
+  <!-- lobe colours, then a white mask with lung-shaped holes (works without clipPath support) -->
+  <rect x="80" y="86" width="130" height="324" fill="#86efac"/>
+  <path d="M 80,86 L 210,86 L 210,205 L 80,194 Z" fill="#93c5fd"/>
+  <path d="M 80,194 L 210,205 L 210,400 L 182,400 C 165,330 130,255 80,214 Z" fill="#fcd34d"/>
+  <rect x="210" y="86" width="130" height="324" fill="#86efac"/>
+  <path d="M 210,86 L 340,86 L 340,192 C 300,240 265,320 238,400 L 210,400 Z" fill="#93c5fd"/>
+  <path d="M 210,262 L 287,262 C 272,305 254,350 238,400 L 210,400 Z" fill="#bfdbfe"/>
+  <path fill="#ffffff" fill-rule="evenodd" d="M 70,84 H 350 V 412 H 70 Z M 170,90 C 130,93 104,140 98,210 C 93,280 94,350 99,395 C 125,375 160,366 196,374 L 202,300 C 199,250 201,190 204,140 C 206,112 194,91 170,90 Z M 250,90 C 290,93 316,140 322,210 C 327,280 326,350 321,395 C 295,378 262,370 224,378 L 218,300 C 221,250 219,190 216,140 C 214,112 226,91 250,90 Z"/>
+  <path d="M 170,90 C 130,93 104,140 98,210 C 93,280 94,350 99,395 C 125,375 160,366 196,374 L 202,300 C 199,250 201,190 204,140 C 206,112 194,91 170,90 Z" fill="none" stroke="#334155" stroke-width="2"/>
+  <path d="M 250,90 C 290,93 316,140 322,210 C 327,280 326,350 321,395 C 295,378 262,370 224,378 L 218,300 C 221,250 219,190 216,140 C 214,112 226,91 250,90 Z" fill="none" stroke="#334155" stroke-width="2"/>
+  <line x1="218" y1="262" x2="287" y2="262" stroke="#334155" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="150" y="150" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">RUL</text>
+  <text x="178" y="275" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">RML</text>
+  <text x="124" y="345" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">RLL</text>
+  <text x="270" y="150" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">LUL</text>
+  <text x="300" y="335" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">LLL</text>
+  <text x="240" y="322" font-size="11" text-anchor="middle" fill="#1e3a8a">lingula</text>
+  <text x="80" y="104" font-size="14" font-weight="bold" fill="#111827">R</text>
+
+  <!-- panel B: zones (same outlines, shifted right by 420) -->
+  <text x="630" y="78" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">Zones: 3 bands per lung</text>
+  <g transform="translate(420,0)">
+    <path d="M 170,90 C 130,93 104,140 98,210 C 93,280 94,350 99,395 C 125,375 160,366 196,374 L 202,300 C 199,250 201,190 204,140 C 206,112 194,91 170,90 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <path d="M 250,90 C 290,93 316,140 322,210 C 327,280 326,350 321,395 C 295,378 262,370 224,378 L 218,300 C 221,250 219,190 216,140 C 214,112 226,91 250,90 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <g stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4">
+      <line x1="90" y1="193" x2="206" y2="193"/><line x1="90" y1="296" x2="206" y2="296"/>
+      <line x1="214" y1="193" x2="330" y2="193"/><line x1="214" y1="296" x2="330" y2="296"/>
+    </g>
+    <text x="152" y="148" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">A</text>
+    <text x="150" y="250" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">B</text>
+    <text x="148" y="345" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">C</text>
+    <text x="268" y="148" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">D</text>
+    <text x="270" y="250" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">E</text>
+    <text x="272" y="345" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">F</text>
+    <text x="152" y="164" font-size="11" text-anchor="middle" fill="#4b5563">RUC</text>
+    <text x="150" y="266" font-size="11" text-anchor="middle" fill="#4b5563">RMC</text>
+    <text x="148" y="361" font-size="11" text-anchor="middle" fill="#4b5563">RLC</text>
+    <text x="268" y="164" font-size="11" text-anchor="middle" fill="#4b5563">LUC</text>
+    <text x="270" y="266" font-size="11" text-anchor="middle" fill="#4b5563">LMC</text>
+    <text x="272" y="361" font-size="11" text-anchor="middle" fill="#4b5563">LLC</text>
+    <text x="80" y="104" font-size="14" font-weight="bold" fill="#111827">R</text>
+  </g>
+
+  <!-- notes -->
+  <g font-size="13" fill="#374151">
+    <text x="40" y="440">RUL, RML, RLL: right upper, middle and lower lobe. LUL, LLL: left upper and lower lobe.</text>
+    <text x="40" y="460">The lingula belongs to the left upper lobe. There is no left middle lobe, so "LML" (paper 3, Fig. 5) can't be a lobe.</text>
+    <text x="40" y="480">Zones: A–F are Brixia's letters (paper 2); RUC … LLC are paper 3's region names. Drawn here as thirds.</text>
+    <text x="40" y="500">On a front view the lobes overlap front to back (the lower lobes sit behind), so the left panel is approximate.</text>
+    <text x="40" y="520">A lower zone holds parts of several lobes, which is why zones and lobes don't translate one-to-one.</text>
+  </g>
+</svg>

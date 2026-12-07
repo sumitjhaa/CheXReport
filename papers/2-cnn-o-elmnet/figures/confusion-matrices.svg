@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" font-family="Helvetica, Arial, sans-serif">
+<rect width="960" height="660" fill="#ffffff"/>
+<text x="480" y="32" font-size="19" text-anchor="middle" font-weight="bold" fill="#111827">Paper 2, Fig. 5 redrawn: read each column as the true class</text>
+<text x="480" y="56" font-size="13" text-anchor="middle" font-weight="normal" fill="#4b5563">The paper&#x27;s figure has no axis titles. Only this reading reproduces the paper&#x27;s own numbers, such as “246 of 248 cancer cases”.</text>
+<text x="30" y="100" font-size="15" text-anchor="start" font-weight="bold" fill="#111827">Cancer vs healthy</text>
+<text x="30" y="118" font-size="12" text-anchor="start" font-weight="normal" fill="#4b5563">LIDC-IDRI CT · 308 test scans</text>
+<text x="210" y="134" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151">true class</text>
+<text x="168" y="153" font-size="12" text-anchor="middle" font-weight="bold" fill="#111827">cancer</text>
+<text x="252" y="153" font-size="12" text-anchor="middle" font-weight="bold" fill="#111827">healthy</text>
+<text x="42" y="212" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" transform="rotate(-90 42 212)">predicted</text>
+<text x="118" y="191" font-size="12" text-anchor="end" font-weight="bold" fill="#111827">cancer</text>
+<text x="118" y="241" font-size="12" text-anchor="end" font-weight="bold" fill="#111827">healthy</text>
+<rect x="126" y="162" width="84" height="50" fill="#bbf7d0" stroke="#ffffff" stroke-width="2"/>
+<text x="168" y="188" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">246</text>
+<text x="168" y="203" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">99.2%</text>
+<rect x="210" y="162" width="84" height="50" fill="#fff7f7" stroke="#ffffff" stroke-width="2"/>
+<text x="252" y="188" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">5</text>
+<text x="252" y="203" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">8.3%</text>
+<rect x="126" y="212" width="84" height="50" fill="#fff7f7" stroke="#ffffff" stroke-width="2"/>
+<text x="168" y="238" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">2</text>
+<text x="168" y="253" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">0.8%</text>
+<rect x="210" y="212" width="84" height="50" fill="#bbf7d0" stroke="#ffffff" stroke-width="2"/>
+<text x="252" y="238" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">55</text>
+<text x="252" y="253" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">91.7%</text>
+<text x="168" y="278" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">of 248</text>
+<text x="252" y="278" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">of 60</text>
+<text x="30" y="302" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">accuracy 97.7%</text>
+<text x="30" y="319" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">finds 246 of 248 cancers</text>
+<text x="335" y="100" font-size="15" text-anchor="start" font-weight="bold" fill="#111827">TB vs normal</text>
+<text x="335" y="118" font-size="12" text-anchor="start" font-weight="normal" fill="#4b5563">Rahman et al. CXR · 1,400 test images</text>
+<text x="515" y="134" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151">true class</text>
+<text x="473" y="153" font-size="12" text-anchor="middle" font-weight="bold" fill="#111827">TB</text>
+<text x="557" y="153" font-size="12" text-anchor="middle" font-weight="bold" fill="#111827">normal</text>
+<text x="347" y="212" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" transform="rotate(-90 347 212)">predicted</text>
+<text x="423" y="191" font-size="12" text-anchor="end" font-weight="bold" fill="#111827">TB</text>
+<text x="423" y="241" font-size="12" text-anchor="end" font-weight="bold" fill="#111827">normal</text>
+<rect x="431" y="162" width="84" height="50" fill="#bbf7d0" stroke="#ffffff" stroke-width="2"/>
+<text x="473" y="188" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">685</text>
+<text x="473" y="203" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">97.9%</text>
+<rect x="515" y="162" width="84" height="50" fill="#fff7f7" stroke="#ffffff" stroke-width="2"/>
+<text x="557" y="188" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">10</text>
+<text x="557" y="203" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">1.4%</text>
+<rect x="431" y="212" width="84" height="50" fill="#fff7f7" stroke="#ffffff" stroke-width="2"/>
+<text x="473" y="238" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">15</text>
+<text x="473" y="253" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">2.1%</text>
+<rect x="515" y="212" width="84" height="50" fill="#bbf7d0" stroke="#ffffff" stroke-width="2"/>
+<text x="557" y="238" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">690</text>
+<text x="557" y="253" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">98.6%</text>
+<text x="473" y="278" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">of 700</text>
+<text x="557" y="278" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">of 700</text>
+<text x="335" y="302" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">accuracy 98.2%</text>
+<text x="335" y="319" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">finds 685 of 700 TB cases</text>
+<text x="635" y="100" font-size="15" text-anchor="start" font-weight="bold" fill="#111827">Severity (Brixia score)</text>
+<text x="635" y="118" font-size="12" text-anchor="start" font-weight="normal" fill="#4b5563">Brixia CXR · 2,373 test images</text>
+<text x="839" y="134" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151">true class</text>
+<text x="767" y="153" font-size="12" text-anchor="middle" font-weight="bold" fill="#111827">mild</text>
+<text x="839" y="153" font-size="12" text-anchor="middle" font-weight="bold" fill="#111827">moderate</text>
+<text x="911" y="153" font-size="12" text-anchor="middle" font-weight="bold" fill="#111827">severe</text>
+<text x="647" y="228" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" transform="rotate(-90 647 228)">predicted</text>
+<text x="723" y="188" font-size="12" text-anchor="end" font-weight="bold" fill="#111827">mild</text>
+<text x="723" y="232" font-size="12" text-anchor="end" font-weight="bold" fill="#111827">moderate</text>
+<text x="723" y="276" font-size="12" text-anchor="end" font-weight="bold" fill="#111827">severe</text>
+<rect x="731" y="162" width="72" height="44" fill="#bbf7d0" stroke="#ffffff" stroke-width="2"/>
+<text x="767" y="185" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">262</text>
+<text x="767" y="200" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">97.4%</text>
+<rect x="803" y="162" width="72" height="44" fill="#fff7f7" stroke="#ffffff" stroke-width="2"/>
+<text x="839" y="185" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">2</text>
+<text x="839" y="200" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">0.2%</text>
+<rect x="875" y="162" width="72" height="44" fill="#fff7f7" stroke="#ffffff" stroke-width="2"/>
+<text x="911" y="185" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">0</text>
+<text x="911" y="200" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">0.0%</text>
+<rect x="731" y="206" width="72" height="44" fill="#fff7f7" stroke="#ffffff" stroke-width="2"/>
+<text x="767" y="229" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">7</text>
+<text x="767" y="244" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">2.6%</text>
+<rect x="803" y="206" width="72" height="44" fill="#bbf7d0" stroke="#ffffff" stroke-width="2"/>
+<text x="839" y="229" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">1,205</text>
+<text x="839" y="244" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">97.0%</text>
+<rect x="875" y="206" width="72" height="44" fill="#fff7f7" stroke="#ffffff" stroke-width="2"/>
+<text x="911" y="229" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">47</text>
+<text x="911" y="244" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">5.5%</text>
+<rect x="731" y="250" width="72" height="44" fill="#fff7f7" stroke="#ffffff" stroke-width="2"/>
+<text x="767" y="273" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">0</text>
+<text x="767" y="288" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">0.0%</text>
+<rect x="803" y="250" width="72" height="44" fill="#fff7f7" stroke="#ffffff" stroke-width="2"/>
+<text x="839" y="273" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">35</text>
+<text x="839" y="288" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">2.8%</text>
+<rect x="875" y="250" width="72" height="44" fill="#bbf7d0" stroke="#ffffff" stroke-width="2"/>
+<text x="911" y="273" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">815</text>
+<text x="911" y="288" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">94.5%</text>
+<text x="767" y="310" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">of 269</text>
+<text x="839" y="310" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">of 1,242</text>
+<text x="911" y="310" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">of 862</text>
+<text x="635" y="334" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">accuracy 96.2%</text>
+<text x="635" y="351" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">no mild/severe mix-ups: every error is one step</text>
+<text x="30" y="400" font-size="15" text-anchor="start" font-weight="bold" fill="#111827">Pneumothorax, as labelled</text>
+<text x="30" y="418" font-size="12" text-anchor="start" font-weight="normal" fill="#4b5563">SIIM-ACR CXR · 1,372 test images</text>
+<text x="210" y="434" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151">true class</text>
+<text x="168" y="453" font-size="12" text-anchor="middle" font-weight="bold" fill="#111827">pneumo.</text>
+<text x="252" y="453" font-size="12" text-anchor="middle" font-weight="bold" fill="#111827">no pneumo.</text>
+<text x="42" y="512" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" transform="rotate(-90 42 512)">predicted</text>
+<text x="118" y="491" font-size="12" text-anchor="end" font-weight="bold" fill="#111827">pneumo.</text>
+<text x="118" y="541" font-size="12" text-anchor="end" font-weight="bold" fill="#111827">no pneumo.</text>
+<rect x="126" y="462" width="84" height="50" fill="#bbf7d0" stroke="#ffffff" stroke-width="2"/>
+<text x="168" y="488" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">1,043</text>
+<text x="168" y="503" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">95.9%</text>
+<rect x="210" y="462" width="84" height="50" fill="#fecaca" stroke="#ffffff" stroke-width="2"/>
+<text x="252" y="488" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">165</text>
+<text x="252" y="503" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">58.1%</text>
+<rect x="126" y="512" width="84" height="50" fill="#fff7f7" stroke="#ffffff" stroke-width="2"/>
+<text x="168" y="538" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">45</text>
+<text x="168" y="553" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">4.1%</text>
+<rect x="210" y="512" width="84" height="50" fill="#fecaca" stroke="#ffffff" stroke-width="2"/>
+<text x="252" y="538" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">119</text>
+<text x="252" y="553" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">41.9%</text>
+<text x="168" y="578" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">of 1,088</text>
+<text x="252" y="578" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">of 284</text>
+<text x="30" y="602" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">test set would be 79% pneumothorax,</text>
+<text x="30" y="619" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">but SIIM-ACR is only 22% pneumothorax</text>
+<text x="335" y="400" font-size="15" text-anchor="start" font-weight="bold" fill="#111827">Pneumothorax, labels swapped</text>
+<text x="335" y="418" font-size="12" text-anchor="start" font-weight="normal" fill="#4b5563">the reading that fits the dataset</text>
+<text x="515" y="434" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151">true class</text>
+<text x="473" y="453" font-size="12" text-anchor="middle" font-weight="bold" fill="#111827">no pneumo.</text>
+<text x="557" y="453" font-size="12" text-anchor="middle" font-weight="bold" fill="#111827">pneumo.</text>
+<text x="347" y="512" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" transform="rotate(-90 347 512)">predicted</text>
+<text x="423" y="491" font-size="12" text-anchor="end" font-weight="bold" fill="#111827">no pneumo.</text>
+<text x="423" y="541" font-size="12" text-anchor="end" font-weight="bold" fill="#111827">pneumo.</text>
+<rect x="431" y="462" width="84" height="50" fill="#bbf7d0" stroke="#ffffff" stroke-width="2"/>
+<text x="473" y="488" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">1,043</text>
+<text x="473" y="503" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">95.9%</text>
+<rect x="515" y="462" width="84" height="50" fill="#fecaca" stroke="#ffffff" stroke-width="2"/>
+<text x="557" y="488" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">165</text>
+<text x="557" y="503" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">58.1%</text>
+<rect x="431" y="512" width="84" height="50" fill="#fff7f7" stroke="#ffffff" stroke-width="2"/>
+<text x="473" y="538" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">45</text>
+<text x="473" y="553" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">4.1%</text>
+<rect x="515" y="512" width="84" height="50" fill="#fecaca" stroke="#ffffff" stroke-width="2"/>
+<text x="557" y="538" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827">119</text>
+<text x="557" y="553" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">41.9%</text>
+<text x="473" y="578" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">of 1,088</text>
+<text x="557" y="578" font-size="11" text-anchor="middle" font-weight="normal" fill="#4b5563">of 284</text>
+<text x="335" y="602" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">test set is 21% pneumothorax, as expected;</text>
+<text x="335" y="619" font-size="12" text-anchor="start" font-weight="normal" fill="#111827">the model finds only 119 of 284 (42%)</text>
+<rect x="626" y="404" width="310" height="196" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="640" y="430" font-size="13" text-anchor="start" font-weight="bold" fill="#111827">Which pneumothorax labels are right?</text>
+<text x="640" y="450" font-size="13" text-anchor="start" font-weight="normal" fill="#111827">Columns = true class reproduces the paper&#x27;s</text>
+<text x="640" y="470" font-size="13" text-anchor="start" font-weight="normal" fill="#111827">sensitivity (95.86%), precision (86.34%) and</text>
+<text x="640" y="490" font-size="13" text-anchor="start" font-weight="normal" fill="#111827">accuracy (84.69%) exactly.</text>
+<text x="640" y="510" font-size="13" text-anchor="start" font-weight="normal" fill="#111827">As labelled, the test set is 79% pneumothorax;</text>
+<text x="640" y="530" font-size="13" text-anchor="start" font-weight="normal" fill="#111827">SIIM-ACR as a whole is 22%. Swapped, it is 21%.</text>
+<text x="640" y="550" font-size="13" text-anchor="start" font-weight="normal" fill="#111827">MCC from the matrix is 0.47 either way</text>
+<text x="640" y="570" font-size="13" text-anchor="start" font-weight="normal" fill="#111827">(the paper reports 0.44).</text>
+<text x="30" y="646" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">Each % is that cell&#x27;s share of its column (its true class). Numbers from Fig. 5 of Agarwal et al., IEEE TMI 2024; redrawn for these notes.</text>
+</svg>
