@@ -71,7 +71,7 @@ small enough for a T4. That is a fourth paper, not a section.
 
 - `4-MEMO.md` §1 and §6b now carry the correction inline.
 - `2-RESEARCH-LOG.md` §1 keeps its entries but the closing paragraph names CXRMate.
-- `knowledge/nodes/third-paper-round-6.md` records the correction.
+- `docs/wiki/nodes/third-paper-round-6.md` records the correction.
 
 ## What I could not verify
 

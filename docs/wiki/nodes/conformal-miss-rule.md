@@ -4,7 +4,7 @@
 
 **Why strict.** With continuous scores, `<` and `≤` agree. With tied scores they do not. Sampled frequencies tie heavily: with M = 16 adapter samples a score can take only 17 values. If 30% of positives score 0, then τ is 0, and the `≤` rule rules out all of them: a miss rate of about 0.3 at α = 0.1.
 
-**Freebuff's `FindingBands` (`freebuff/code/conformal_decision.py`) uses the `≤` rule** (rule-out when s ≤ s_(k)), so it inherits this flaw on sampled or discretised scores. The CRRGN code uses the strict rule.
+**Freebuff's `FindingBands` (`docs/crrgn/code/conformal_decision.py`) uses the `≤` rule** (rule-out when s ≤ s_(k)), so it inherits this flaw on sampled or discretised scores. The CRRGN code uses the strict rule.
 
 **How checked (2026-12-08):**
 - `research/crrgn/test_crrgn_core.py::test_ties_strict_rule_keeps_the_bound_le_rule_breaks_it` computes the exact miss probability under both rules over 4,000 calibration draws: strict ≤ α, `≤` above 2α.

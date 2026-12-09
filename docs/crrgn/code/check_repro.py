@@ -5,7 +5,7 @@ MIMIC-CXR credentialing. It re-runs the parts that can be checked on a CPU in se
 the library half of each notebook in `reproduce/` (everything above its `# ## Run` marker) and
 asserting the structural numbers the papers depend on.
 
-    KERAS_BACKEND=torch SMOKE=1 python freebuff/code/check_repro.py
+    KERAS_BACKEND=torch SMOKE=1 python docs/crrgn/code/check_repro.py
 
 Exit code 0 means every check passed. The point is that a paper claiming to improve on the group's
 previous work must first show it can rebuild that work.

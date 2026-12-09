@@ -5,8 +5,8 @@
 abstracts. **No number in this note came from a table** — the entries marked *abstract-only* have had
 nothing extracted, and the one number quoted (Y1's 0.516) is the abstract's own.
 
-Full entries with fields, caveats and use: `freebuff/papers/PAPER-LOG.md` under **Round 5 → Y**. Code
-consequences: `freebuff/CRRGN-METHODS-AND-PLAN.md` §19.
+Full entries with fields, caveats and use: `docs/crrgn/papers/PAPER-LOG.md` under **Round 5 → Y**. Code
+consequences: `docs/crrgn/CRRGN-METHODS-AND-PLAN.md` §19.
 
 ## The ten, and the claim each one puts at risk
 

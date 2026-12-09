@@ -2,7 +2,7 @@
 
 Each test asserts a property the paper claims, not a snapshot. Run from the project root:
 
-    CONFORMAL_REPO=/path/to/conformal-worst-class python -m pytest freebuff/code -q
+    CONFORMAL_REPO=/path/to/conformal-worst-class python -m pytest docs/crrgn/code -q
 """
 from __future__ import annotations
 

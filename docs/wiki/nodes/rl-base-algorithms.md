@@ -5,7 +5,7 @@ matched. What each algorithm *is* comes from its abstract and from the mechanics
 number appears it is the abstract's own. **Nothing here is quoted through a survey.**
 
 Rounds 1–4 of the CRRGN log cited these through descendants or through the phrase "round-1 note", which is
-not a citation anyone can check. They are now **R24–R28** in `freebuff/papers/PAPER-LOG.md`.
+not a citation anyone can check. They are now **R24–R28** in `docs/crrgn/papers/PAPER-LOG.md`.
 
 ## The five
 

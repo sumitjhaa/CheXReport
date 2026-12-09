@@ -11,7 +11,7 @@ A literature survey (December 2026) for the paper after [RL-ACRGNet](../papers/3
 
 0. **[The decision-aware proposal](reports/Decision-aware%20RL%20for%20actionable%20reports.md)** (2026-12-08, current): the paper's thesis. Reports are rewarded for leading to the right next step, next-step recommendations are generated from the report text, and missed actions are bounded with conformal prediction. It supersedes the thesis of both earlier memos and lists what it cuts (§9). Its evidence trail is the [novelty check](research_notes/Decision-aware%20RL%20novelty%20check/novelty-check.md).
 0b. **[The paper draft](paper/README.md)** (2026-12-08): the proposal written up as a full IEEE-format paper. Every section is drafted; every result is a placeholder until the experiments run. Its README says how to build, check and finish it.
-1. **[The paper index](PAPER-INDEX.md)**: every paper from this folder and from `freebuff/`, one row each. The two logs reuse ID letters for different themes, so look papers up here. Rebuild it with `python3 research/build_paper_index.py`.
+1. **[The paper index](PAPER-INDEX.md)**: every paper from this folder and from `docs/crrgn/`, one row each. The two logs reuse ID letters for different themes, so look papers up here. Rebuild it with `python3 research/build_paper_index.py`.
 2. **[The round-1 memo](reports/RL%20radiology%20report%20generation%20survey.md)**: what beats RL-ACRGNet, the 2024–2026 trends, and the round-1 design. Section 9 is the table of every round-1 paper.
 3. **[The paper log](research_notes/RL%20radiology%20report%20generation%20survey/)**: one file per theme, with every paper written up in the same shape.
 

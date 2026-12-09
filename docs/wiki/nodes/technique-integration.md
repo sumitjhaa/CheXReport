@@ -1,11 +1,11 @@
 # Technique integration: what CRRGN adopts, adapts, defers or rejects, and the test for each
 
 **How this is known.** The decisions are mine, made on 2026-12-08 against the abstracts and methods in
-`freebuff/papers/PAPER-LOG.md` (round 5) and the design in `freebuff/MEMO.md`. The code locations were read
-from `freebuff/code/conformal_decision.py` (function names below are real). **Nothing here has been trained
+`docs/crrgn/papers/PAPER-LOG.md` (round 5) and the design in `docs/crrgn/MEMO.md`. The code locations were read
+from `docs/crrgn/code/conformal_decision.py` (function names below are real). **Nothing here has been trained
 or run**: these are integration judgements, not measured results.
 
-Full matrix with stage, LOC and checks: `freebuff/CRRGN-METHODS-AND-PLAN.md` §19. Code lift/write/skip
+Full matrix with stage, LOC and checks: `docs/crrgn/CRRGN-METHODS-AND-PLAN.md` §19. Code lift/write/skip
 comparison: §21.
 
 ## Adopt (13)

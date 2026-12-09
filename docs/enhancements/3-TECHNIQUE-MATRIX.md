@@ -6,8 +6,8 @@ take it, and **how we know it worked**. A technique with no test is a citation, 
 Files named are real paths in this repo. Function names in `research/smallrl/smallrl.py` are real:
 `group_advantages`, `loss_denominator`, `policy_loss`, `combine_rewards`, `train_rl`, `seeing_checks`,
 `evaluate`, `floor_reports`.
-The conformal module is `freebuff/code/conformal_decision.py`; its tests are
-`freebuff/code/test_conformal_decision.py`.
+The conformal module is `docs/crrgn/code/conformal_decision.py`; its tests are
+`docs/crrgn/code/test_conformal_decision.py`.
 
 ---
 
@@ -58,7 +58,7 @@ Headline metrics: GREEN, RaTEScore, CRIMSON. That ordering must be stated in the
 | S1 | Size curve 0.36B / 0.6B / 1.7B | design | **adopt** | Accuracy against GPU-hours, not accuracy alone. This is the paper's cost claim. |
 | S2 | Routed LoRA experts | 2604.01310, 2610.11303 | **ablation, with a negative result allowed** | Retention table: forgetting with and without routed experts. `EMGKT` shows a small gain even when it works, so it cannot be a headline. |
 | S3 | Retention audit (worst-1 / worst-3 drop) | 2607.12048, 2601.06677 | **mandatory** | A held-out general-text NLL plus a fixed instruction set, measured after SFT and after RL. The mean hides the collapse; report the worst. |
-| S4 | Adapter-scale sweep at the end | `freebuff/MEMO.md` §8 | **adopt** | One λ sweep 0.5–1.0, evaluation only. Cheapest retention fix. |
+| S4 | Adapter-scale sweep at the end | `docs/crrgn/MEMO.md` §8 | **adopt** | One λ sweep 0.5–1.0, evaluation only. Cheapest retention fix. |
 | S5 | Fisher-consolidated LoRA (CADRE) | 2606.23487 | **defer** | Only if S3 shows >10% worst drop. |
 | S6 | Higher adapter rank for specialists | 2601.06677 | **test** | The same 0.6B model at r=16 and r=256. The paper's claim is that specialised small models collapse; if ours does too, that is a result. |
 | S7 | Lesion-aware visual token selection | 2607.06909 | **defer** | Only if the encoder is shown to be the bottleneck (visual-benefit check). |
@@ -79,7 +79,7 @@ Put the heads in paper 3; put the router in the paper that owns the conformal gu
 | C3 | Graded risk with e-values | 2603.24704 | **adopt** | Calibrate on 100 reports and check the realised risk stays under target. |
 | C4 | Report the rejection/deferral share, not only validity | 2603.00924 | **mandatory** | Validity plus the share of studies the gate refuses. A gate that rejects everything is valid and useless. |
 | C5 | Learned abstention | `CAP` (in `freebuff` log) | **defer** | Static bands first. |
-| C6 | Next-step module with rule-checkable rewards | `freebuff/prescription/RL-PRESCRIPTION.md` | **paper 2, not paper 3** | Needs an annotated set. Do not put it in the study paper. |
+| C6 | Next-step module with rule-checkable rewards | `docs/crrgn/prescription/RL-PRESCRIPTION.md` | **paper 2, not paper 3** | Needs an annotated set. Do not put it in the study paper. |
 | C7 | Explicit "appropriate next step" metric | 2607.18988 | **required if any decision claim is made** | `DobicVLM`'s referral quality fell under GRPO. Without this metric the decision claim is unsupported. |
 
 ---
@@ -104,7 +104,7 @@ These are cheap and they answer the strongest objections.
 | Region-agent decomposition | 2603.16876 | 500+ lines and a second training regime for a citation. Take the laterality metric, not the architecture. |
 | Multi-teacher distillation as a headline | DeepSeek-V4 | Strong, but it needs teachers we do not have at this budget. Keep as the 0.8B writer's method, not a claim. |
 | Sequence-level ratios (GSPO) as the default | 2601.06677 vs ScaleRL | Evidence is mixed and ScaleRL saw it diverge. Keep it as one row of the seven. |
-| A new backbone MoE | `freebuff/techniques/SMALL-MOE-2026.md` | Cannot be trained on a T4. Routed adapters only. |
+| A new backbone MoE | `docs/crrgn/techniques/SMALL-MOE-2026.md` | Cannot be trained on a T4. Routed adapters only. |
 
 ---
 

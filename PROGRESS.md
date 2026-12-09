@@ -20,8 +20,8 @@
 2. Push the SFT job (STAGE=sft) → floors + SFT numbers; then the RL runs (7 methods × 3 seeds), reward ablation, size curve.
 3. Rewrite the paper (`research/paper/`) around the study; add the recent citations.
 
-**Done 2026-12-09 (round 6):** repo and paper audited; 48 new papers logged in `enhancements/` (gap audit, technique matrix, memo, plan). Two gaps stand out: `research/paper/` is still the old decision-aware draft, and `smallrl` and `freebuff` share no code. Cheapest next changes: set-distance reward, density-aware reward aggregation, DoRA adapter, retention audit, conformal bridge with a per-site check.
+**Done 2026-12-09 (round 6):** repo and paper audited; 48 new papers logged in `docs/enhancements/` (gap audit, technique matrix, memo, plan). Two gaps stand out: `research/paper/` is still the old decision-aware draft, and `smallrl` and `freebuff` share no code. Cheapest next changes: set-distance reward, density-aware reward aggregation, DoRA adapter, retention audit, conformal bridge with a per-site check.
 
-**Round 8 (2026-12-09):** statistics question raised. 30-run study says the RL-objective ranking is inside seed noise at 1.5B, and a random reward gave +21.4 points. So: random-reward control mandatory, 3 methods × 10 seeds for the ranking (7 × 1–3 for screening), RFT and self-distillation as baselines, one contrastive-decoding arm, adapter merge for retention, RA-RRG baseline. Files: `enhancements/`.
+**Round 8 (2026-12-09):** statistics question raised. 30-run study says the RL-objective ranking is inside seed noise at 1.5B, and a random reward gave +21.4 points. So: random-reward control mandatory, 3 methods × 10 seeds for the ranking (7 × 1–3 for screening), RFT and self-distillation as baselines, one contrastive-decoding arm, adapter merge for retention, RA-RRG baseline. Files: `docs/enhancements/`.
 
 **Open:** PhysioNet access. Merge `smallrl-study` into main? "Get papers online" might also mean downloading the cited PDFs (freebuff has 95 of 125 locally).

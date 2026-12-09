@@ -1,7 +1,7 @@
-# freebuff/ — the third paper, round 3
+# docs/crrgn/ — the third paper, round 3
 
 Everything for the **Chest Radiology Report Generation Network (CRRGN)** paper lives here. Nothing
-outside this folder is modified: `papers/`, `research/`, `knowledge/` and `reproduce/` stay exactly as
+outside this folder is modified: `papers/`, `research/`, `docs/wiki/` and `reproduce/` stay exactly as
 they were.
 
 This round answers four questions the earlier rounds left open:
@@ -29,7 +29,7 @@ This round answers four questions the earlier rounds left open:
 ## Layout
 
 ```
-freebuff/
+docs/crrgn/
     README.md                     this file
     MEMO.md                       the paper: design and plan
     CRRGN-METHODS-AND-PLAN.md     the combined plan + papers + code document
@@ -59,7 +59,7 @@ freebuff/
 |---|---|---|---|
 | 1 (Dec 7) | `research/reports/RL radiology report generation survey.md` | The skeleton: frozen encoder, cached features, phased training, group RL, conformal gates | Replaced its RL algorithm choices with newer ones, and named the system CRRGN |
 | 2 (Dec 8) | `research/research_notes/RL report generation 2026 methods/` | SFT-loss findings (I), DeepSeek methods (J) | Promoted to `techniques/`, with the 2026 papers found since |
-| 3 (this) | `freebuff/` | Everything above, plus 30 new papers | Adds the prescription module design, the working conformal code, and reproduction checks |
+| 3 (this) | `docs/crrgn/` | Everything above, plus 30 new papers | Adds the prescription module design, the working conformal code, and reproduction checks |
 
 The name: round 1 called the proposal **CoRe-RGNet**. The user's own term for the network is
 **CRRGN — Chest Radiology Report Generation Network**, so that is the name from here on. It is the same

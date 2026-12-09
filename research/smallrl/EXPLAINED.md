@@ -206,7 +206,7 @@ Questions a reviewer will ask:
 | `research/smallrl/data/iu_r2gen_split.json` | the split, with its source and checksum |
 | `research/smallrl/m0_spike.py`, `fp16_probe.py` | the feasibility spike; the fp16 overflow probe |
 | `papers/3-rl-acrgnet/REPRODUCED.md` | the older method, reproduced |
-| `knowledge/nodes/small-model-rl-study.md` | checked facts and lessons |
+| `docs/wiki/nodes/small-model-rl-study.md` | checked facts and lessons |
 
 ## 10. Check yourself
 - **Why sample 8 reports per X-ray?** Each report is judged against its siblings, which gives a baseline without training a critic network.

@@ -9,9 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RESEARCH = sorted((ROOT / "research/research_notes").glob("*/*.md"))
-FB_LOG = ROOT / "freebuff/papers/PAPER-LOG.md"
-FB_BIB = ROOT / "freebuff/papers/papers.bib"
-FB_PDF = ROOT / "freebuff/papers/pdf"
+FB_LOG = ROOT / "docs/crrgn/papers/PAPER-LOG.md"
+FB_BIB = ROOT / "docs/crrgn/papers/papers.bib"
+FB_PDF = ROOT / "docs/crrgn/papers/pdf"
 ID = r"[A-Z]\d+[a-z]?"
 
 
@@ -110,8 +110,8 @@ lines = [
     "use this table to find both of its write-ups.",
     "",
     "- **Rounds 1–2 (research):** IDs link to the theme file in `research/research_notes/`.",
-    "- **Rounds 3–4 (freebuff):** IDs are entries in `freebuff/papers/PAPER-LOG.md`.",
-    f"- **PDF:** a copy is in `freebuff/papers/pdf/` (all {len(list(FB_PDF.glob('*.pdf')))} checked against their printed titles on 2026-12-08).",
+    "- **Rounds 3–4 (freebuff):** IDs are entries in `docs/crrgn/papers/PAPER-LOG.md`.",
+    f"- **PDF:** a copy is in `docs/crrgn/papers/pdf/` (all {len(list(FB_PDF.glob('*.pdf')))} checked against their printed titles on 2026-12-08).",
     "",
     f"**Counts:** {n_entries} entries → **{len(rows)} unique papers**; {both} are written up in both logs;"
     f" {sum(1 for r in rows if not r['key'])} rows have no identifier (claims or model cards without a link) and may duplicate another row.",

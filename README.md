@@ -86,9 +86,9 @@ The diagrams in ` ```mermaid ` blocks render on GitHub. In VS Code, install the 
 | `reproduce/` | Working re-implementations of MultiFusionNet, CNN-O-ELMNet and RL-ACRGNet, with tests. |
 | `research/` | The survey, the paper draft (`research/paper/`) and the small-model RL study (`research/smallrl/`). |
 | `research/smallrl/v2/` | The study as small modules: reward, algorithms, drivers, evaluation, checks. Start at its `README.md`. |
-| `enhancements/` | Three literature sweeps (119 arXiv papers), the technique matrix, the memo and the plan. |
-| `knowledge/` | The wiki: one note per topic, plus `knowledge/papers/` for the paper inventory. |
-| `freebuff/` | The CRRGN design memo, its code and the 149-entry paper log. |
+| `docs/enhancements/` | Three literature sweeps (119 arXiv papers), the technique matrix, the memo and the plan. |
+| `docs/wiki/` | The wiki: one note per topic, plus `docs/wiki/papers/` for the paper inventory. |
+| `docs/crrgn/` | The CRRGN design memo, its code and the 149-entry paper log. |
 | `scripts/` | Tooling: `build_kb.py` builds the paper inventory; `kaggle_watch.sh` watches one kernel run. |
 
 Run the checks in `research/smallrl/v2` with `python -m v2.entry STAGE=checks` from that folder: six

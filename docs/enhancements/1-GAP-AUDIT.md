@@ -26,7 +26,7 @@ Ranked by what blocks the paper. Every gap names the file that shows it.
 
 ### A3. The fp16 `inf` on the T4 is unresolved
 
-From the wiki (`knowledge/nodes/small-model-rl-study.md`, 2026-12-09): SmolLM2-360M hit `inf` at layer 30
+From the wiki (`docs/wiki/nodes/small-model-rl-study.md`, 2026-12-09): SmolLM2-360M hit `inf` at layer 30
 on the first SFT step with fp16 weights **and** with fp32 weights + autocast, in CUDA. On Apple hardware the
 same model stays finite. So the failure is CUDA-specific and the suspect (unconfirmed) is cuBLAS fp16
 reduced-precision reduction.
@@ -40,10 +40,10 @@ Either way the answer is one probe run, and it also gives the cost per RL run, w
 
 ### A4. Two tracks that never touch
 
-`freebuff/` (CRRGN: conformal module, routed LoRA experts, prescription agent, 149-paper log) and
+`docs/crrgn/` (CRRGN: conformal module, routed LoRA experts, prescription agent, 149-paper log) and
 `research/smallrl/` (the actual study) share no code and no data path.
 
-- `freebuff/code/conformal_decision.py` (441 lines, tested) never sees a `smallrl` score.
+- `docs/crrgn/code/conformal_decision.py` (441 lines, tested) never sees a `smallrl` score.
 - `smallrl.py` has no conformal layer, no routed experts, no router, no retention audit, no next-step
   module. Its `ALGOS` has the seven RL objectives and nothing else.
 - **Fix:** one adapter module that takes the `smallrl` finding head's cached scores into
@@ -119,7 +119,7 @@ Read from the file on 2026-12-09. `ALGOS` keys are `scst, rloo, grpo, drgrpo, da
 | Length control as a dual variable | `LACONIC` 2602.14468, `QGLAS` 2609.34718 | ~25 lines |
 | Multi-reward density correction | `DARA` 2610.00574, `SA-MRPO` 2608.16072 | ~30 lines in `combine_rewards` |
 | Retention audit (general-text NLL, worst-drop) | objective list; 2607.12048 | ~40 lines, one extra eval set |
-| Conformal layer on cached scores | `freebuff/code/conformal_decision.py` exists | ~100 lines adapter |
+| Conformal layer on cached scores | `docs/crrgn/code/conformal_decision.py` exists | ~100 lines adapter |
 | Routed LoRA experts (the MoE arm) | `MedQwen` 2604.01310 | ~150 lines, or defer: it is an ablation, not a headline |
 | Next-step / decision module | objective list | separate module; not needed for paper 3's main table |
 

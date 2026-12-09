@@ -1,6 +1,6 @@
 # Third-paper enhancements: December 2026 research round
 
-A separate, self-contained round. It does not change `papers/`, `research/`, `reproduce/` or `freebuff/`.
+A separate, self-contained round. It does not change `papers/`, `research/`, `reproduce/` or `docs/crrgn/`.
 It reads them, audits them, and adds the newest literature.
 
 **Why this folder exists.** The user asked four things:

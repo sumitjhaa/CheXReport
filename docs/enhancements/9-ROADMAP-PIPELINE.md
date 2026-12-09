@@ -60,7 +60,7 @@ Seven items are specified with a file and a test. None is written yet.
 | 4 | Omission-aware labels (omitted finding is unlabelled, not negative) | 2608.05341 | scorer labels | not started |
 | 5 | Adapter merge or checkpoint soup | 2607.22039 | end of training | not started |
 | 6 | QA-style primary metric | 2606.15037 | `v2/evals.py` | not started |
-| 7 | Conformal bridge to `freebuff/code/conformal_decision.py` | - | new module | not started |
+| 7 | Conformal bridge to `docs/crrgn/code/conformal_decision.py` | - | new module | not started |
 
 Items 2, 3 and 4 need new code. Items 5 and 6 need a decision about the paper headline.
 
@@ -73,7 +73,7 @@ About 100 of the 119 papers are background, comparisons or warnings. They belong
 - Model-merging theory is background for item 5 above.
 - Fairness audits are out of scope for this study.
 
-The full list is in `enhancements/2-RESEARCH-LOG.md` and `knowledge/papers/INVENTORY.md`.
+The full list is in `docs/enhancements/2-RESEARCH-LOG.md` and `docs/wiki/papers/INVENTORY.md`.
 
 ## 7. Kaggle run plan
 
@@ -103,9 +103,9 @@ The full list is in `enhancements/2-RESEARCH-LOG.md` and `knowledge/papers/INVEN
 
 ## 10. Files to read first
 
-- `enhancements/README.md` - index of the research folder.
-- `enhancements/4-MEMO.md` - the memo with two addenda.
-- `enhancements/5-PLAN.md` - the plan.
+- `docs/enhancements/README.md` - index of the research folder.
+- `docs/enhancements/4-MEMO.md` - the memo with two addenda.
+- `docs/enhancements/5-PLAN.md` - the plan.
 - `research/smallrl/v2/README.md` - the v2 module guide.
 - `research/smallrl/smallrl.py` - the tested engine.
 - `PROGRESS.md` - the running progress log (untracked on purpose).

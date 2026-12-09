@@ -29,8 +29,8 @@ git clone --depth 1 https://github.com/sumitjhaa/conformal-worst-class /tmp/cwc/
 export CONFORMAL_REPO=/tmp/cwc/repo
 
 cd ~/Desktop/CheXReport
-python -m pytest freebuff/code/test_conformal_decision.py -q          # 17 passed
-KERAS_BACKEND=torch SMOKE=1 python freebuff/code/check_repro.py       # 29/29 checks passed
+python -m pytest docs/crrgn/code/test_conformal_decision.py -q          # 17 passed
+KERAS_BACKEND=torch SMOKE=1 python docs/crrgn/code/check_repro.py       # 29/29 checks passed
 ```
 
 The repository's own suite also passes in this environment (11 tests, `reproduce/tests`), which is the

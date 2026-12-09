@@ -4,7 +4,7 @@ Reads the three research round files, takes every arXiv link, and writes one row
 id, short name (the link text), the rest of the row (method and numbers, trimmed), and the round it came from.
 Nothing is invented: a row is what the round file says, minus the prose.
 
-    python scripts/build_kb.py            # writes knowledge/papers/INVENTORY.md
+    python scripts/build_kb.py            # writes docs/wiki/papers/INVENTORY.md
 
 Run it after any edit to the round files; it is idempotent.
 """
@@ -14,9 +14,9 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCES = ["enhancements/2-RESEARCH-LOG.md", "enhancements/6-ROUND-7.md",
-           "enhancements/7-ROUND-8.md"]
-OUT = ROOT / "knowledge/papers/INVENTORY.md"
+SOURCES = ["docs/enhancements/2-RESEARCH-LOG.md", "docs/enhancements/6-ROUND-7.md",
+           "docs/enhancements/7-ROUND-8.md"]
+OUT = ROOT / "docs/wiki/papers/INVENTORY.md"
 # [Name](https://arxiv.org/abs/2402.03300) rest-of-row
 ROW = re.compile(r"\[([^\]]+)\]\(https?://arxiv\.org/(?:abs|html|pdf)/([0-9]{4}\.[0-9]{4,5})[^)]*\)(.*)")
 

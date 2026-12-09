@@ -531,7 +531,7 @@ Three controls that test whether the model truly uses the image:
 
 ## 15. The conformal bridge (planned)
 
-**Code**: `freebuff/code/conformal_decision.py` (existing, not yet connected)
+**Code**: `docs/crrgn/code/conformal_decision.py` (existing, not yet connected)
 
 - Per-class miss control on cached scores (FindingBands).
 - Per-site audit of the guarantee (pooled numbers hide violations).
@@ -568,7 +568,7 @@ These are planned but not coded. See `9-ROADMAP-PIPELINE.md` for the full list.
 4. Omission-aware labels.
 5. Adapter merge / checkpoint soup.
 6. QA-style primary metric.
-7. Conformal bridge to `freebuff/code/conformal_decision.py`.
+7. Conformal bridge to `docs/crrgn/code/conformal_decision.py`.
 8. Negation reward.
 9. Laterality reward.
 10. RL over controlled vocabulary.

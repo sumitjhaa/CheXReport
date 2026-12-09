@@ -11,7 +11,7 @@
 
 1. **Seven web searches**, listed below. Results were read as titles and snippets; papers were not opened unless marked.
 2. **The 198 unique papers** in [`../../PAPER-INDEX.md`](../../PAPER-INDEX.md) (both logs, before freebuff's round 5).
-3. **The 70 PDFs** in `freebuff/papers/pdf/`. A local model wrote a structured summary of each paper, with flags. Every paper flagged "generates recommendations" and "chest X-ray report generation" was read by hand: there were 2, and both flags were wrong.
+3. **The 70 PDFs** in `docs/crrgn/papers/pdf/`. A local model wrote a structured summary of each paper, with flags. Every paper flagged "generates recommendations" and "chest X-ray report generation" was read by hand: there were 2, and both flags were wrong.
 4. **Freebuff's round 5**, which ran in parallel: its ten 2026 competitors (Y1–Y10), read from their PAPER-LOG summaries.
 
 ## Searches and what they returned

@@ -160,7 +160,7 @@ This is the one stage that runs entirely on CPU and is already implemented and t
 | | |
 |---|---|
 | **Produces** | Per-finding three-way bands, a study gate, a report gate, an audit table |
-| **Code** | `freebuff/code/conformal_decision.py`; 17 tests in `test_conformal_decision.py` |
+| **Code** | `docs/crrgn/code/conformal_decision.py`; 17 tests in `test_conformal_decision.py` |
 | **Gate** | Every bound holds on `D_design` simulations across 100 random calibration splits, **before** `D_test` exists |
 
 ```python
@@ -340,7 +340,7 @@ marked **UNVERIFIED** is flagged in the caveat. A number here is a pointer, not 
 
 These are not background. The paper's R0 rung is RL-ACRGNet re-implemented, and R1–R4 replace exactly the
 blocks the two classification papers built. Structural facts below were verified by
-`freebuff/code/check_repro.py` (29/29 checks, `reproduce/REPRODUCE.md`).
+`docs/crrgn/code/check_repro.py` (29/29 checks, `reproduce/REPRODUCE.md`).
 
 ### P0a · MultiFusionNet (2024) — the multi-depth fusion head
 - **Ref:** Agarwal, Arya, Meena, *Soft Computing* 28(19):11535–11551, DOI 10.1007/s00500-024-09901-x; preprint arXiv:2401.00728. Code in `papers/1-multifusionnet/code/`.
@@ -1963,8 +1963,8 @@ with its source, and every miss with the identifier that was tried; `papers/pdf/
 data for scripts; `papers/fetch_pdfs.py` re-runs the fetch and skips what is already there.
 
 ```bash
-python3 freebuff/papers/fetch_pdfs.py      # retry the misses; safe to re-run
-open  freebuff/papers/pdf/MANIFEST.md
+python3 docs/crrgn/papers/fetch_pdfs.py      # retry the misses; safe to re-run
+open  docs/crrgn/papers/pdf/MANIFEST.md
 ```
 
 **Naming.** `<bibkey>__<slug>.pdf` — the bib key is the stable identifier, so `li2026revapo__*.pdf` is
@@ -1988,7 +1988,7 @@ page of the PDF you have.
 ## 14. What lives where
 
 ```
-freebuff/
+docs/crrgn/
     CRRGN-METHODS-AND-PLAN.md      THIS FILE — plan + all papers + code + ablations + evaluation
     README.md                      the round-3 index; keep it as the map, not the content
     MEMO.md                        the design memo (§0–§14). Authoritative for decisions; this file

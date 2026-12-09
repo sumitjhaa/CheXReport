@@ -7,8 +7,8 @@ research `C3` is an RL-algorithm paper, freebuff `C3` a conformal one. Cite a pa
 use this table to find both of its write-ups.
 
 - **Rounds 1–2 (research):** IDs link to the theme file in `research/research_notes/`.
-- **Rounds 3–4 (freebuff):** IDs are entries in `freebuff/papers/PAPER-LOG.md`.
-- **PDF:** a copy is in `freebuff/papers/pdf/` (all 95 checked against their printed titles on 2026-12-08).
+- **Rounds 3–4 (freebuff):** IDs are entries in `docs/crrgn/papers/PAPER-LOG.md`.
+- **PDF:** a copy is in `docs/crrgn/papers/pdf/` (all 95 checked against their printed titles on 2026-12-08).
 
 **Counts:** 254 entries → **221 unique papers**; 27 are written up in both logs; 29 rows have no identifier (claims or model cards without a link) and may duplicate another row.
 

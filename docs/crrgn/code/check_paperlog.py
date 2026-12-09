@@ -21,7 +21,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)                      # freebuff/
+ROOT = os.path.dirname(HERE)                      # docs/crrgn/
 LOG = os.path.join(ROOT, "papers", "PAPER-LOG.md")
 BIB = os.path.join(ROOT, "papers", "papers.bib")
 DOC = os.path.join(ROOT, "CRRGN-METHODS-AND-PLAN.md")

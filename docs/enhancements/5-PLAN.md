@@ -9,7 +9,7 @@ Steps 1–3 cost no GPU time.
 
 | | |
 |---|---|
-| Files | `enhancements/*`, `knowledge/nodes/third-paper-round-6.md`, `knowledge/INDEX.md`, `PROGRESS.md` |
+| Files | `docs/enhancements/*`, `docs/wiki/nodes/third-paper-round-6.md`, `docs/wiki/INDEX.md`, `PROGRESS.md` |
 | Check | every link in the folder resolves; `PROGRESS.md` is under 30 lines |
 
 ## Step 2 — Settle the T4 precision question (one Kaggle run)
@@ -59,10 +59,10 @@ Keep the existing 38 tests green. Add one test per change; do not rewrite the lo
 
 | | |
 |---|---|
-| File | new `research/smallrl/conformal_bridge.py`; imports `freebuff/code/conformal_decision.py` |
+| File | new `research/smallrl/conformal_bridge.py`; imports `docs/crrgn/code/conformal_decision.py` |
 | Work | take the finding head's cached per-finding scores, run `FindingBands.fit` on `D_design`, `classify` on `D_cal`/`D_test` |
 | New this round | a **per-site** split of the test set, because per-class control breaks under site shift (2608.18193, 2606.20115) |
-| Check | `freebuff/code/test_conformal_decision.py` still passes; the bridge test shows the guarantee holds in-distribution and fails per-site without recalibration. **The failure is the result.** |
+| Check | `docs/crrgn/code/test_conformal_decision.py` still passes; the bridge test shows the guarantee holds in-distribution and fails per-site without recalibration. **The failure is the result.** |
 
 ## Step 7 — The full method grid, in this order
 

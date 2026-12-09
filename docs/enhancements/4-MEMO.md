@@ -49,8 +49,8 @@ below 1B". Table 1 must include the CXRMate rows.
 | Latest architecture | frozen RAD-DINO, projector, decoder + DoRA | designed; DoRA is new this round |
 | Smaller + MoE + better + retention | routed LoRA experts, retention audit | MoE is an ablation; retention audit is new and mandatory |
 | Small models for trivial tasks | view/quality/lines-tubes heads on cached tokens | designed only |
-| Conformal worst-class | `freebuff/code/conformal_decision.py` | code exists and is tested; not connected to the study; needs a per-site audit |
-| Decision module / prescription | `freebuff/prescription/RL-PRESCRIPTION.md` | design only; belongs to paper 2 |
+| Conformal worst-class | `docs/crrgn/code/conformal_decision.py` | code exists and is tested; not connected to the study; needs a per-site audit |
+| Decision module / prescription | `docs/crrgn/prescription/RL-PRESCRIPTION.md` | design only; belongs to paper 2 |
 | Report generator as a prescription tool | same | research-mode design only |
 | Latest RL training techniques | 7 objectives + 6 repairs | 7 exist in code; the repairs do not |
 | "Same patterns as sir" | frozen encoder, cached features, idea above the backbone | held: `smallrl` does exactly this |

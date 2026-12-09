@@ -1,6 +1,6 @@
 # Finding a paper across both logs
 
-**Use `research/PAPER-INDEX.md`.** It has one row per unique paper, listing its rounds 1–2 ID (`research/`), its rounds 3–5 ID (`freebuff/`) and whether a PDF is on disk. Rebuild it after either log changes:
+**Use `research/PAPER-INDEX.md`.** It has one row per unique paper, listing its rounds 1–2 ID (`research/`), its rounds 3–5 ID (`docs/crrgn/`) and whether a PDF is on disk. Rebuild it after either log changes:
 
 ```
 python3 research/build_paper_index.py
@@ -8,7 +8,7 @@ python3 research/build_paper_index.py
 
 **Why it exists.** The two logs reuse ID letters for different themes, so an ID alone is ambiguous:
 
-| Letter | research/ means | freebuff/ means |
+| Letter | research/ means | docs/crrgn/ means |
 |---|---|---|
 | C | RL algorithms | conformal methods |
 | D | small models and MoE | decoders |
@@ -26,4 +26,4 @@ R, T and W collide too. Checked by listing the heading prefixes in both logs on 
 
 **Counts on 2026-12-08, after freebuff round 5 finished:** 254 entries, 221 unique papers, 27 written up in both logs, and 93 of the 95 PDFs mapped (the other 2 are the group's own papers).
 
-**The PDFs are genuine.** All 95 in `freebuff/papers/pdf/` match their claimed titles on page 1. Checked by script with pypdf on 2026-12-08: at least 0.87 word overlap each, the lowest ones because of superscripts such as H²-MRG. The 30 bib entries without a PDF were not checked. Freebuff's `freebuff/code/check_paperlog.py` checks that the log and the bib agree (8 of 8 pass); it is read-only.
+**The PDFs are genuine.** All 95 in `docs/crrgn/papers/pdf/` match their claimed titles on page 1. Checked by script with pypdf on 2026-12-08: at least 0.87 word overlap each, the lowest ones because of superscripts such as H²-MRG. The 30 bib entries without a PDF were not checked. Freebuff's `docs/crrgn/code/check_paperlog.py` checks that the log and the bib agree (8 of 8 pass); it is read-only.

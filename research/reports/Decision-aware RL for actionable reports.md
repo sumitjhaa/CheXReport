@@ -5,7 +5,7 @@
 **One line.** RL-ACRGNet rewarded a report for *describing the image*. This paper also rewards it for *leading a reader to the right next step*, writes that next step from the report text, and bounds how often an urgent one is missed.
 
 **What this memo is.** A thesis proposal, written 2026-12-08 alongside freebuff's round 5. That round adds papers; this memo changes the thesis. To avoid two "round 5"s, it is called the decision-aware proposal.
-- It keeps the round 3–4 components (`freebuff/MEMO.md`) that serve one thesis and cuts the rest (§9).
+- It keeps the round 3–4 components (`docs/crrgn/MEMO.md`) that serve one thesis and cuts the rest (§9).
 - It replaces the round-4 thesis, "a small model with a stated error budget", because that thesis is no longer new (§2.2).
 - Every claim has a link, or an ID you can look up in [`../PAPER-INDEX.md`](../PAPER-INDEX.md).
 - The searches behind the novelty claim are in [`../research_notes/Decision-aware RL novelty check/`](../research_notes/Decision-aware%20RL%20novelty%20check/novelty-check.md).
@@ -240,7 +240,7 @@ flowchart LR
 
 | Stage | Work | Gate before moving on |
 |---|---|---|
-| **S0 Data and labels** | Four-way patient split (train / design / cal / test). Extract action labels from every reference report with the local Qwen3.6-35B, so MIMIC text never leaves the machine. Two annotators hand-label 300 reports. Count positives per class. | Two agreements are reported: between the annotators (κ), and between the extractor and the annotators. If the extractor's agreement is low, fix the extraction first. The guideline rules' precision and recall against the hand labels are also reported. Enough calibration positives per class: with n<sub>a</sub> positives, a miss rate of α<sub>a</sub> is only reachable if n<sub>a</sub> ≥ 1/α<sub>a</sub> − 1 (19 at α = 0.05). `plan_calibration_positive_counts` in `freebuff/code/conformal_decision.py` gives the count for a PAC bound. Merge rare classes if not. |
+| **S0 Data and labels** | Four-way patient split (train / design / cal / test). Extract action labels from every reference report with the local Qwen3.6-35B, so MIMIC text never leaves the machine. Two annotators hand-label 300 reports. Count positives per class. | Two agreements are reported: between the annotators (κ), and between the extractor and the annotators. If the extractor's agreement is low, fix the extraction first. The guideline rules' precision and recall against the hand labels are also reported. Enough calibration positives per class: with n<sub>a</sub> positives, a miss rate of α<sub>a</sub> is only reachable if n<sub>a</sub> ≥ 1/α<sub>a</sub> − 1 (19 at α = 0.05). `plan_calibration_positive_counts` in `docs/crrgn/code/conformal_decision.py` gives the count for a PAC bound. Merge rare classes if not. |
 | **S1 Encoder cache** | As round 4 §2. | — |
 | **S2 Decision reader** | Train ℓ on the written labels of `D_train`, on stripped text. A second, different reader is the evaluation reader (the firewall): a zero-shot local LLM given the action schema. | ℓ's per-class accuracy and calibration on the stripped references, against the 300 hand labels, are reported. This is the ceiling: how much decision information the radiologist's own text carries. A class the reader can't infer from findings (likely A6 and A7, which are writing habits) leaves R<sub>dec</sub> but stays in the next-step adapter. E1b: ℓ changes its answer when the deciding attribute flips, and CheXbert does not. |
 | **S3 SFT** | The 2B writer and the small writer. Also re-implement RL-ACRGNet on the same split as the baseline (the supervisors' missing details are needed). | Both baselines run end to end. |
@@ -311,7 +311,7 @@ Output, for the reference report in §3.2:
 
 ## 6. The conformal layer: your repo, applied to actions
 
-**Reuse.** `freebuff/code/conformal_decision.py` already takes any (N, K) score matrix with (N, K) labels. So K findings become K actions with no change to the code.
+**Reuse.** `docs/crrgn/code/conformal_decision.py` already takes any (N, K) score matrix with (N, K) labels. So K findings become K actions with no change to the code.
 
 | Module class | Becomes | What it guarantees |
 |---|---|---|
@@ -381,7 +381,7 @@ Output, for the reference report in §3.2:
 | Tool-calling prescription agent | one text-only adapter with structured output | A one-step decision needs no tool loop. Research note L-rl-next-step-advice: a contextual bandit, not multi-step RL. |
 | Reward firewall, four-way patient split, worst-drop audit, RL-ACRGNet re-implementation | **kept** | They are what make the results trustworthy. |
 
-**Freebuff's round-5 technique decisions** (`knowledge/nodes/technique-integration.md`, written in parallel on 2026-12-08) fit this plan with three exceptions.
+**Freebuff's round-5 technique decisions** (`docs/wiki/nodes/technique-integration.md`, written in parallel on 2026-12-08) fit this plan with three exceptions.
 
 - **Keep as they are.** All of its evaluation controls:
   - laterality consistency;
@@ -451,7 +451,7 @@ Output, for the reference report in §3.2:
 |---|---|
 | CXRMate-2 [2604.18967](https://arxiv.org/abs/2604.18967); CURV; UR²-MLLM | PDF on disk; abstract read |
 | HalluCXR [2605.20469](https://arxiv.org/abs/2605.20469); EditGRPO [2509.22812](https://arxiv.org/abs/2509.22812) | PDF on disk; the quoted sentences found in the full text |
-| All 95 PDFs in `freebuff/papers/pdf/` (70, plus 25 from freebuff round 5) | Page 1 checked against the claimed title by script: all match |
+| All 95 PDFs in `docs/crrgn/papers/pdf/` (70, plus 25 from freebuff round 5) | Page 1 checked against the claimed title by script: all match |
 | RadFlag [2411.00299](https://arxiv.org/abs/2411.00299); CONRep [2602.03910](https://arxiv.org/abs/2602.03910); [2611.10288](https://arxiv.org/abs/2611.10288); CRIMSON [2603.06183](https://arxiv.org/abs/2603.06183); CARE-X [2608.03890](https://arxiv.org/abs/2608.03890); sentence-level PRM [2510.23217](https://arxiv.org/abs/2510.23217); Park et al. [2511.11867](https://arxiv.org/abs/2511.11867); GPT-4o follow-up ([doi](https://doi.org/10.1038/s41598-026-40317-9)); FiR-Rad ([doi](https://doi.org/10.1109/tmi.2026.3665561)) | Web search results only, not opened: read each before citing |
 | SCoRE [2603.24704](https://arxiv.org/abs/2603.24704); RadHiera [2511.10065](https://arxiv.org/abs/2511.10065) | PDF on disk (title check); summary from the local model |
 | "LoRA Without Regret" (Thinking Machines, 2025) | From memory; not checked |
