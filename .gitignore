@@ -1,3 +1,9 @@
 .DS_Store
+
 # IEEE copyright: personal use only; the remote repo is public
 papers/2-cnn-o-elmnet/paper.pdf
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/

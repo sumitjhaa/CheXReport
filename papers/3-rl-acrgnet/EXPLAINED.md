@@ -319,6 +319,7 @@ How to read it:
 9. **The comparison may not be like-for-like.** The baselines' numbers presumably come from their own papers, with their own splits and pre-processing. Only RL-ACRGNet is stated to follow Nguyen et al.'s splits.
 10. **Details needed to reproduce it are missing:** the off-policy specifics, the lookahead weighting, and everything listed under "Not reported" in §6.
 11. **CIDEr is promised but never reported.** §IV-A lists CIDEr among the evaluation metrics, but neither table includes it.
+12. **Our reproduction does not reach its numbers.** On a Kaggle T4, RL beat BASE and attention helped, but the final BLEU-4 was 0.172, not 0.276, and its METEOR matches a non-standard implementation. See [REPRODUCED](REPRODUCED.md).
 
 ---
 
