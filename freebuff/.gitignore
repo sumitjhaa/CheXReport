@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# fetched paper PDFs are large; keep them local only
+papers/pdf/*.pdf
+papers/fetch.log

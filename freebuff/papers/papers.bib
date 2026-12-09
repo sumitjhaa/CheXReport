@@ -1,0 +1,1148 @@
+% BibTeX for the CRRGN paper log (freebuff/papers/PAPER-LOG.md).
+%
+% Where an author list was captured while researching, it is here. Where it was not, the field is
+% omitted and the note says so -- a fabricated author is worse than a missing one. Every entry ends
+% with a `note` naming its PAPER-LOG id, so a citation in the paper can be traced back to the log.
+%
+% Checked 2026-12-08. Verify every volume, page and venue before submission.
+
+% ---------------------------------------------------------------------------- predecessors
+
+@article{agarwal2024multifusionnet,
+  title   = {{MultiFusionNet}: multilayer multimodal fusion of deep neural networks for chest {X}-ray image classification},
+  author  = {Agarwal, Saurabh and Arya, K. V. and Meena, Yogesh Kumar},
+  journal = {Soft Computing},
+  volume  = {28},
+  number  = {19},
+  pages   = {11535--11551},
+  year    = {2024},
+  doi     = {10.1007/s00500-024-09901-x},
+  note    = {Preprint arXiv:2401.00728. PAPER-LOG: predecessors}
+}
+
+@article{agarwal2024cnnoelmnet,
+  title   = {{CNN-O-ELMNet}: Optimized Lightweight and Generalized Model for Lung Disease Classification and Severity Assessment},
+  author  = {Agarwal, Saurabh and Arya, K. V. and Meena, Yogesh Kumar},
+  journal = {IEEE Transactions on Medical Imaging},
+  volume  = {43},
+  number  = {12},
+  pages   = {4200--4210},
+  year    = {2024},
+  doi     = {10.1109/TMI.2024.3416744},
+  note    = {PAPER-LOG: predecessors}
+}
+
+@misc{meena2026rlacrgnet,
+  title         = {{RL-ACRGNet}: Reinforcement Learning-Based Chest Radiology Report Generation Network},
+  author        = {Meena, Yogesh Kumar and Agarwal, Saurabh and Arya, K. V.},
+  year          = {2026},
+  eprint        = {2606.02035},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2606.02035},
+  note          = {PAPER-LOG: predecessors}
+}
+
+% ---------------------------------------------------------------------------- W: systems
+
+@inproceedings{li2026revapo,
+  title  = {{REVA-PO}: Stabilizing Reinforcement Learning for Chest X-ray Report Generation},
+  author = {Li, Guo and others},
+  year   = {2026},
+  eprint = {2607.10147},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2607.10147},
+  note   = {RER + VAPR; two RTX 4090s; code at github.com/LiGuo12/REVA_PO. PAPER-LOG: W2}
+}
+
+@misc{unirg2026,
+  title  = {Scaling medical imaging report generation with multimodal reinforcement learning},
+  year   = {2026},
+  eprint = {2601.17151},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2601.17151},
+  note   = {Authors not captured. UniRG-CXR, 9B, 1/RadCliQ-v1 1.18. PAPER-LOG: W3}
+}
+
+@article{cxrgsvlm2026,
+  title   = {{CXRG-SVLM}: a parameter-efficient small vision-language model for multi-view chest {X}-ray report generation in resource-constrained environments},
+  journal = {Scientific Reports},
+  year    = {2026},
+  note    = {Authors not captured. 1.99B loaded / 38.1M trainable; IU-Xray ROUGE-L 0.3527. PAPER-LOG: W4}
+}
+
+@article{medgemma2026,
+  title   = {An open vision-language model for diverse medical applications},
+  journal = {Nature Medicine},
+  year    = {2026},
+  url     = {https://www.nature.com/articles/s41591-026-04626-w},
+  note    = {MedGemma evaluation; 500-fold cost difference at competitive accuracy; 68% normal vs 49% abnormal equal-or-better. PAPER-LOG: W8}
+}
+
+@inproceedings{chexalign2025,
+  title     = {{CheXalign}: Preference fine-tuning in chest {X}-ray interpretation models without human feedback},
+  booktitle = {Proceedings of ACL 2025 (Long Papers)},
+  pages     = {27679--27702},
+  year      = {2025},
+  url       = {https://aclanthology.org/2025.acl-long.1342.pdf},
+  note      = {GREEN-only objective produced 2.51x longer reports; LC-GREEN 1.23x. PAPER-LOG: W9}
+}
+
+@article{clarifid2026,
+  title   = {{CLARIFID}: Improving radiology report generation by reinforcing clinically accurate impressions and enforcing detailed findings},
+  journal = {Expert Systems with Applications},
+  year    = {2026},
+  doi     = {10.1016/j.eswa.2025.124248},
+  note    = {PPO with Impression CheXbert F1 reward; multi-view ViT encoder. DOI reconstructed from the PII S0957417425042484 -- verify. PAPER-LOG: W10}
+}
+
+@inproceedings{grail2026,
+  title     = {{GRAIL}: Grounded Visual Alignment of Medical Vision-Language Models for Radiology Report Generation},
+  booktitle = {Findings of EMNLP 2026},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.findings-emnlp.536.pdf},
+  note      = {Covered F1 55.8 -> 57.2 with no uncovered-label drop. PAPER-LOG: W11}
+}
+
+@inproceedings{ur2mllm2026,
+  title     = {{UR$^2$-MLLM}: Uncertainty-aware Revisit Reasoning in Multimodal Large Language Models for Radiology Report Generation},
+  booktitle = {Findings of EMNLP 2026},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.findings-emnlp.696.pdf},
+  note      = {Three stages: uncertainty-aware perception, grounded reasoning, RL generation. PAPER-LOG: W12}
+}
+
+@misc{dobicvlm2026,
+  title  = {{DobicVLM}: Aligning Chest X-Ray Report Generation with Clinically-Grounded Programmatic Rewards via Group Relative Policy Optimization},
+  year   = {2026},
+  eprint = {2607.18988},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2607.18988},
+  note   = {MedGemma-4B + GRPO, 1,000 pairs, 69 held-out cases, blinded review. PAPER-LOG: W13}
+}
+
+@inproceedings{curv2025,
+  title     = {{CURV}: Coherent Uncertainty-Aware Reasoning in Vision-Language Models for X-Ray Report Generation},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025},
+  url       = {https://proceedings.neurips.cc/paper_files/paper/2025/file/86a99b74adac7c77998902371f53850d-Paper-Conference.pdf},
+  note      = {Coherence-driven RL; confidence expressed in text. PAPER-LOG: W14}
+}
+
+@inproceedings{apo2026,
+  title     = {Phrase-grounded {APO} for Improving Chest X-ray Report Generation},
+  booktitle = {Proceedings of CVPR 2026},
+  year      = {2026},
+  author    = {Mahmood, and others},
+  url       = {https://openaccess.thecvf.com/content/CVPR2026/papers/Mahmood_Phrase-grounded_APO_for_Improving_Chest_X-ray_Report_Generation_CVPR_2026_paper.pdf},
+  note      = {Improvements 8-42% across datasets, mean 39.98% on Chest ImaGenome Gold. PAPER-LOG: W15}
+}
+
+% ---------------------------------------------------------------------------- S: SFT and hybrids
+
+@inproceedings{editgrpo2025,
+  title     = {{EditGRPO}: Reinforcement Learning with Post-Rollout Edits for Clinically Accurate Chest X-Ray Report Generation},
+  author    = {Zhang, and others},
+  booktitle = {Proceedings of IJCNLP-AACL 2025},
+  year      = {2025},
+  eprint    = {2509.22812},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2509.22812},
+  note      = {Mixed groups: 0.4716 avg vs 0.4528 Dr. GRPO vs 0.4401 SFT; GRPO without SFT 0.1735. PAPER-LOG: S1}
+}
+
+@inproceedings{asft2026,
+  title     = {Anchored Supervised Fine-Tuning},
+  author    = {Zhu, and others},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  eprint    = {2509.23753},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2509.23753},
+  note      = {DFT weights + KL anchor; medical 42.03 vs SFT 33.44; ASFT->DAPO 44.10. PAPER-LOG: S2}
+}
+
+@misc{eaft2026,
+  title  = {Entropy-Adaptive Fine-Tuning: Resolving Confident Conflicts to Mitigate Forgetting},
+  author = {Diao, and others},
+  year   = {2026},
+  eprint = {2601.02151},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2601.02151},
+  note   = {General-skill drop -1.6 vs -4.8; tool calls -3.6 vs -6.3. PAPER-LOG: S3}
+}
+
+@misc{sdft2026,
+  title  = {Self-Distillation Enables Continual Learning},
+  author = {Shenfeld, and others},
+  year   = {2026},
+  eprint = {2601.19897},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2601.19897},
+  note   = {Medical 40.2 vs SFT 35.5 with prior skills at base level; TRL SDFTTrainer. PAPER-LOG: S4}
+}
+
+@inproceedings{beyondnll2026,
+  title     = {Beyond Log Likelihood: Probability-Based Objectives for Supervised Fine-Tuning across the Model Capability Continuum},
+  author    = {Li, and others},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2026},
+  eprint    = {2510.00526},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2510.00526},
+  note      = {Mean token probability decides the loss: maths 0.76-0.81, medical 0.50-0.59, puzzles 0.01-0.07. PAPER-LOG: S5}
+}
+
+@inproceedings{sftOrRlTools2026,
+  title     = {{SFT} or {RL} for Tool-Calling Agents? A Controlled Study Across Data, Method, and Scale},
+  author    = {Laskar, and others},
+  booktitle = {REALM Workshop at EMNLP},
+  year      = {2026},
+  eprint    = {2609.17848},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2609.17848},
+  note      = {LoRA SFT best in-distribution 15 of 18; SFT->GRPO rarely strongest. PAPER-LOG: S6}
+}
+
+@misc{grasp2026,
+  title  = {{GRASP}: Group-Adaptive Hybrid {RL-SFT} Post-Training for Medical {VQA} without Reasoning Annotations},
+  author = {Dong, and others},
+  year   = {2026},
+  eprint = {2610.34561},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2610.34561},
+  note   = {Per-update SFT+RL branch; 71.9 vs 63.9 staged, 1.17% trainable. PAPER-LOG: S7}
+}
+
+@inproceedings{dft2026,
+  title     = {On the Generalization of Supervised Fine-tuning: A Reinforcement Learning Perspective with Reward Rectification},
+  author    = {Wu, and others},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  eprint    = {2508.05629},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2508.05629},
+  note      = {Maths 18.01 -> 31.58; medical 25.97, below the untuned model. TRL loss_type="dft". PAPER-LOG: S8}
+}
+
+% ---------------------------------------------------------------------------- R: RL algorithms
+
+@inproceedings{gdpo2026,
+  title     = {{GDPO}: Group reward-Decoupled Normalization Policy Optimization for Multi-reward {RL} Optimization},
+  author    = {Liu, Shih-Yang and Dong, Xin and Lu, Ximing and Diao, Shizhe and Belcak, Peter and Liu, Mingjie and Chen, Min-Hung and Yin, Hongxu and Wang, Yu-Chia},
+  booktitle = {Proceedings of Machine Learning Research, vol. 306},
+  year      = {2026},
+  url       = {https://proceedings.mlr.press/v306/liu26aa.html},
+  note      = {Multi-reward advantages collapse into identical values under GRPO. PAPER-LOG: R3}
+}
+
+@inproceedings{g2rpo2026,
+  title     = {{G$^2$RPO}: Geometric {GRPO} Escaping {LLMs}' Reasoning Ruts to Break the Accuracy--Entropy Trade-off},
+  author    = {Rad, and others},
+  booktitle = {Proceedings of Machine Learning Research, vol. 306},
+  year      = {2026},
+  url       = {https://proceedings.mlr.press/v306/rad26a.html},
+  note      = {GRPO loses up to 57% of active correct modes; +172-205% coverage, pass@1 +1.4 to +7.9. PAPER-LOG: R8}
+}
+
+@inproceedings{gtpo2026,
+  title     = {{GTPO} and {GRPO-S}: Token and Sequence-Level Reward Shaping with Policy Entropy},
+  author    = {Tan, and others},
+  booktitle = {Proceedings of Machine Learning Research, vol. 306},
+  year      = {2026},
+  url       = {https://proceedings.mlr.press/v306/tan26e.html},
+  note      = {Dynamic entropy weighting at token and sequence level. PAPER-LOG: R9}
+}
+
+@inproceedings{mrpo2026,
+  title     = {{MRPO}: Magnitude-Regularized Policy Optimization via {L1} Constraints},
+  author    = {Han, and others},
+  booktitle = {Proceedings of Machine Learning Research, vol. 306},
+  year      = {2026},
+  url       = {https://proceedings.mlr.press/v306/han26r.html},
+  note      = {L1 constraint instead of KL; beats DAPO on maths, DPO offline. PAPER-LOG: R10}
+}
+
+@inproceedings{sdpo2026,
+  title     = {Reinforcement Learning via Self-Distillation},
+  author    = {H{\"u}botter, and others},
+  booktitle = {Proceedings of Machine Learning Research, vol. 306},
+  year      = {2026},
+  url       = {https://proceedings.mlr.press/v306/hubotter26a.html},
+  note      = {Self-Distillation Policy Optimization; feedback-conditioned self-teacher. PAPER-LOG: R11}
+}
+
+@inproceedings{scgrpo2026,
+  title     = {Learning from Own Solutions: Self-Conditioned Credit Assignment for Reinforcement Learning with Verifiable Rewards},
+  booktitle = {Findings of EMNLP 2026},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.findings-emnlp.1766},
+  note      = {+8.1% over GRPO, +5.9% over DAPO. PAPER-LOG: R12}
+}
+
+@inproceedings{januspo2026,
+  title     = {{JANUSPO}: Asymmetric Clip and {KL} for Entropy-Stable Group Policy Optimization in Tool-Augmented {LLM} Reasoning},
+  booktitle = {Proceedings of AACL 2026 (Long Papers)},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.aacl-long.200.pdf},
+  note      = {Qwen2.5-3B GSM8K 74.8 -> 84.3; turn-weighted reward for multi-turn. PAPER-LOG: R13}
+}
+
+@inproceedings{spire2026,
+  title     = {Unifying Partial Rollouts, Replay, and Asynchrony in {LLM} Reinforcement Learning via Segment-wise Prefix Importance Sampling},
+  booktitle = {Proceedings of EMNLP 2026},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.emnlp-main.1613.pdf},
+  note      = {SPIRE; +4.9 MATH-500 and +5.2 AIME-2024 over GRPO at 8B. PAPER-LOG: R14}
+}
+
+@inproceedings{owpo2026,
+  title     = {One-Way Policy Optimization for Self-Evolving {LLMs}},
+  author    = {Yang, and others},
+  booktitle = {Proceedings of Machine Learning Research, vol. 306},
+  year      = {2026},
+  url       = {https://proceedings.mlr.press/v306/yang26ay.html},
+  note      = {OWPO; asymmetric reweighting plus iterative references. PAPER-LOG: R15}
+}
+
+@misc{deepseekv32,
+  title  = {{DeepSeek-V3.2}: Pushing the Frontier of Open Large Language Models},
+  author = {{DeepSeek-AI}},
+  year   = {2025},
+  eprint = {2512.02556},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2512.02556},
+  note   = {Unbiased KL, off-policy sequence masking, Keep Routing, Keep Sampling Mask. PAPER-LOG: R16}
+}
+
+@article{deepseekr1,
+  title   = {{DeepSeek-R1}: Incentivizing Reasoning Capability in {LLMs} via Reinforcement Learning},
+  author  = {{DeepSeek-AI}},
+  journal = {Nature},
+  volume  = {645},
+  pages   = {633--638},
+  year    = {2025},
+  eprint  = {2501.12948},
+  archivePrefix = {arXiv},
+  url     = {https://arxiv.org/abs/2501.12948},
+  note    = {Reward hacking Suppl. B.5; distil before RL. PAPER-LOG: R17}
+}
+
+@misc{deepseekv4,
+  title  = {{DeepSeek-V4}: Towards Highly Efficient Million-Token Context Intelligence},
+  author = {{DeepSeek-AI}},
+  year   = {2026},
+  eprint = {2606.19348},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2606.19348},
+  note   = {Multi-teacher on-policy distillation; actor as generative reward model. PAPER-LOG: R22}
+}
+
+@misc{deepseekv41flash,
+  title  = {{DeepSeek-V4.1-Flash}: Pushing the Limits of {KV} Cache Compression},
+  author = {{DeepSeek-AI}},
+  year   = {2026},
+  eprint = {2609.19969},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2609.19969},
+  note   = {3x3 pixel-unshuffle; async length bias and stale-token fixes. PAPER-LOG: R23}
+}
+
+@misc{steprs2026,
+  title  = {Exploring More, Reasoning Better: Stepwise Risk-Sensitive {GRPO} for Diffusion Language Models},
+  year   = {2026},
+  eprint = {2610.00661},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2610.00661},
+  note   = {Diffusion LMs only. PAPER-LOG: R21}
+}
+
+% ---------------------------------------------------------------------------- M: MoE and PEFT
+
+@misc{mopet2026,
+  title  = {{MoPET}: Parameter-Efficient Mixture-of-Experts for Unified Medical Image Classification},
+  year   = {2026},
+  eprint = {2607.29462},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2607.29462},
+  note   = {Router over LoRA and BOFT experts; 12 medical datasets. PAPER-LOG: M4}
+}
+
+@inproceedings{moevie2026,
+  title     = {{MoE-ViE}: Mixture of Experts Vision Encoder for Efficient Image and Video Understanding},
+  booktitle = {Proceedings of ECCV 2026},
+  year      = {2026},
+  url       = {https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/12860.pdf},
+  note      = {Comparable to a 1.7x larger dense encoder at 76% latency. PAPER-LOG: M5}
+}
+
+@inproceedings{medqwen2026,
+  title     = {Sparse Spectral {LoRA}: Routed Experts for Medical {VLMs}},
+  booktitle = {Proceedings of CVPR 2026},
+  year      = {2026},
+  url       = {https://openaccess.thecvf.com/content/CVPR2026/papers/Nejatimanzari_Sparse_Spectral_LoRA_Routed_Experts_for_Medical_VLMs_CVPR_2026_paper.pdf},
+  note      = {MedQwen; 339x fewer trainable parameters; forgetting ~5% vs 20-50%. PAPER-LOG: M6}
+}
+
+@article{medlit2026,
+  title   = {Redefining lightweight vision models for healthcare {AI}},
+  journal = {PMC13267714},
+  year    = {2026},
+  url     = {https://pmc.ncbi.nlm.nih.gov/articles/PMC13267714},
+  note    = {MedLiT; MoE at ~2M parameters; embedding size beats expert count. PAPER-LOG: M2}
+}
+
+@misc{medvlmbench2026,
+  title  = {Can Generalist Vision Language Models ({VLMs}) Rival Specialist Medical {VLMs}? Benchmarking and Strategic Insights},
+  year   = {2026},
+  eprint = {2506.17337},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2506.17337},
+  note   = {Light fine-tuning makes generalists match specialists with better OOD transfer. PAPER-LOG: M7}
+}
+
+% ---------------------------------------------------------------------------- C: conformal
+
+@article{stratcp2026,
+  title   = {Error-Controlled Decision Policies for Medical Foundation Models},
+  author  = {Moon, Intae and Jin, Ying and Saleh, Mustafa and Gusev, Alexander and Zitnik, Marinka},
+  journal = {medRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.02.23.26346927},
+  note    = {StratCP: FDR-controlled selection plus coverage conditional on deferral. PAPER-LOG: C5}
+}
+
+@inproceedings{cap2026,
+  title     = {{CAP}: Conformalized Abstention Policies for Context-Adaptive Risk Management for {LLMs} and {VLMs}},
+  author    = {Tayebati, and others},
+  booktitle = {Proceedings of Machine Learning Research, vol. 304},
+  year      = {2026},
+  url       = {https://proceedings.mlr.press/v304/tayebati26a.html},
+  note      = {CP + deep RL; Policy-Calibrated Coverage; hallucination AUROC +22.2%. PAPER-LOG: C4}
+}
+
+@misc{score2026,
+  title  = {Conformal Selective Prediction with General Risk Control},
+  year   = {2026},
+  eprint = {2603.24704},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2603.24704},
+  note   = {SCoRE; e-values; graded asymmetric risk. PAPER-LOG: C6}
+}
+
+@misc{confguide2026,
+  title  = {Hybrid Decision Making via Conformal {VLM}-generated Guidance},
+  year   = {2026},
+  eprint = {2604.14980},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2604.14980},
+  note   = {ConfGuide; CRC prediction set then arguments for and against; chest X-ray. PAPER-LOG: C3}
+}
+
+@inproceedings{introconformal2026,
+  title     = {{IntroConformal}: Conformal Factuality Guarantees for Large Vision-Language Models via Introspective Signals},
+  booktitle = {Proceedings of EMNLP 2026},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.emnlp-main.2585.pdf},
+  note      = {Training-free; layer-wise semantic stability and verification probability. PAPER-LOG: C7}
+}
+
+@article{conformalreview2026,
+  title   = {Uncertainty-aware large language models: a scoping review of conformal prediction methods},
+  journal = {Philosophical Transactions of the Royal Society A},
+  volume  = {384},
+  number  = {2327},
+  pages   = {20260061},
+  year    = {2026},
+  url     = {https://royalsocietypublishing.org/rsta/article/384/2327/20260061},
+  note    = {EFDR table; Conformal Alignment on MIMIC-CXR 0.234 at target 0.2, power 0.604. PAPER-LOG: C8}
+}
+
+@article{deferral2026,
+  title   = {Conformal selective prediction with cost aware deferral for safe clinical triage under distribution shift},
+  author  = {Kwon, Hyun and Kim, Dae-Jin},
+  journal = {Scientific Reports},
+  volume  = {16},
+  pages   = {10016},
+  year    = {2026},
+  doi     = {10.1038/s41598-026-40637-w},
+  note    = {Mondrian + importance weighting + cost-minimising deferral; error on retained -49.6% ID, -46.7% OOD. PAPER-LOG: C2}
+}
+
+% ---------------------------------------------------------------------------- P: prescription
+
+@misc{radagent2026,
+  title  = {{RadAgent}: A tool-using {AI} agent for stepwise interpretation of chest computed tomography},
+  year   = {2026},
+  eprint = {2604.15231},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2604.15231},
+  note   = {14B, GRPO, ten tools, generator-first workflow. PAPER-LOG: P1}
+}
+
+@inproceedings{actor2026,
+  title     = {{ACTOR}: Agentic {CT} Reasoning with Radiologist-Aligned Actions},
+  booktitle = {Proceedings of EMNLP 2026},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.emnlp-main.2402.pdf},
+  note      = {7B SFT+GRPO; 108K trajectories; -33% reading time. PAPER-LOG: P2}
+}
+
+@inproceedings{lacdm2026,
+  title     = {Language Agents for Clinical Decision Making},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  url       = {https://proceedings.iclr.cc/paper_files/paper/2026/file/fcedb4cd8eea1ac0f139228376e4348d-Paper-Conference.pdf},
+  note      = {Two agents sharing weights; optimal policy gives perfectly calibrated confidence expressions. PAPER-LOG: P3}
+}
+
+@inproceedings{mmedagentrl2026,
+  title     = {{MMedAgent-RL}: Optimizing Multi-Agent Collaboration for Medical Multimodal Reasoning},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  url       = {https://proceedings.iclr.cc/paper_files/paper/2026/file/83e25d16305255ae61e2cfb34639e177-Paper-Conference.pdf},
+  note      = {Curriculum RL mimicking triage-and-referral; entropy regulation. PAPER-LOG: P4}
+}
+
+@article{gpt4ofollowup2026,
+  title   = {{GPT-4o} for Automated Determination of Follow-up Examinations Based on Radiology Reports from Clinical Routine},
+  journal = {Scientific Reports},
+  year    = {2026},
+  doi     = {10.1038/s41598-026-40317-9},
+  note    = {100-case test set; modality and timeframe. PAPER-LOG: P5}
+}
+
+% ---------- Round 4 (2026-12-08) ----------
+
+@article{sdr2026,
+  title   = {{SDR}: Set-Distance Rewards for Radiology Report Generation},
+  journal = {arXiv preprint arXiv:2606.00440},
+  year    = {2026},
+  note    = {Set-to-set rewards; +6.80 BERTScore, +7.82 RadGraph, +4.45 CheXbert relative; best-of-N +16.4\%; mid-generation pruning $>$50\% tokens. PAPER-LOG: T1}
+}
+
+@article{ccs2026,
+  title   = {{CCS}: Clinical Consensus Selection for Radiology Report Generation},
+  journal = {arXiv preprint arXiv:2605.30131},
+  year    = {2026},
+  note    = {Inference-time selection by pool consensus with a radiology-adapted embedder. PAPER-LOG: T2}
+}
+
+@article{transitionbon2026,
+  title   = {Transition-Aware best-of-$N$ Sampling for Longitudinal Chest X-ray Reports},
+  journal = {arXiv preprint arXiv:2606.28393},
+  year    = {2026},
+  note    = {Training-free longitudinal selection; four set-to-set directional distances; largest gains on Impression. PAPER-LOG: T3}
+}
+
+@mastersthesis{bonverify2026,
+  title  = {Best-of-{N} Verification for Radiology Report Generation},
+  author = {Hofmann, Jakob},
+  school = {University of Stuttgart},
+  year   = {2026},
+  note   = {Oracle best-of-N ceiling on LLaVA-Rad pools; verifier, not generator, is the bound. PAPER-LOG: T4}
+}
+
+@inproceedings{flexive2026,
+  title     = {Solve-Detect-Verify: Inference-Time Scaling with Flexible Generative Verifier},
+  booktitle = {Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.acl-long.2190.pdf},
+  note      = {Beats GenPRM-32B on ProcessBench with $\sim$2.3x fewer TFLOPS and 15x less data. PAPER-LOG: T5}
+}
+
+@article{smkrrg2026,
+  title   = {Radiology Report Generation via Self-Critical Multisource Knowledge Reasoning with Large Language Models},
+  author  = {Allaberdiev et al.},
+  journal = {IET Software},
+  year    = {2026},
+  doi     = {10.1049/sfw2/5529107},
+  note    = {Self-critical thought prompting; CheXbert-guided selection. PAPER-LOG: T6}
+}
+
+@article{drrg2026,
+  title   = {{DRRG}: A Discrete Diffusion Framework for Radiology Report Generation},
+  journal = {arXiv preprint arXiv:2608.24105},
+  year    = {2026},
+  note    = {Masked-token denoising; BLEU-4 0.210, CheXpert-F1 0.549, RadGraph-F1 0.281, GREEN 0.360, RaTE 0.604 with a smaller decoder. PAPER-LOG: K1}
+}
+
+@inproceedings{echo2026,
+  title     = {{ECHO}: Efficient Chest X-ray Report Generation with One-step Block Diffusion},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year      = {2026},
+  url       = {https://github.com/midea-ai/ECHO},
+  note      = {Direct Conditional Distillation; RaTE +64.33\%, SemScore +60.58\%, 8x speedup, training FLOPs $-$72.3\%. PAPER-LOG: K2}
+}
+
+@article{sedrrg2026,
+  title   = {Structured evidence-guided discrete diffusion for image-conditioned radiology report generation},
+  journal = {Scientific Reports},
+  year    = {2026},
+  doi     = {10.1038/s41598-026-60948-2},
+  note    = {Swin-V2 global+patch evidence with denoising-time gating. PAPER-LOG: K3}
+}
+
+@article{diffgemma2026,
+  title   = {Discrete Diffusion Language Models for Interactive Radiology Report Drafting},
+  journal = {arXiv preprint arXiv:2607.01436},
+  year    = {2026},
+  note    = {MoE diffusion LM 26B/3.8B active; matches or beats AR sibling; 3.5--4.4x faster; any-order infill. PAPER-LOG: K4}
+}
+
+@article{roentmod2026,
+  title   = {{RoentMod}: a synthetic chest X-ray modification model to identify and correct image interpretation model shortcuts},
+  journal = {npj Digital Medicine},
+  year    = {2026},
+  doi     = {10.1038/s41746-026-02497-6},
+  note    = {Text-guided CXR editing as a shortcut test. PAPER-LOG: K5}
+}
+
+@inproceedings{padchestgr2026,
+  title     = {Does Grounding Improve Radiology Report Generation? An Empirical Study on {PadChest-GR}},
+  booktitle = {Proceedings of Machine Learning Research, v315},
+  year      = {2026},
+  note      = {Grounding improves all six metrics; noisy grounding still helps. PAPER-LOG: U1}
+}
+
+@inproceedings{cure2026,
+  title     = {{CURE}: Curriculum-guided Multi-task Training for Reliable Anatomy Grounded Report Generation},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2026},
+  note      = {+0.35 IoU, +0.192 CXRFEScore, $-$18.6\% hallucination, no extra data. PAPER-LOG: U2}
+}
+
+@article{anatomygrounded2026,
+  title   = {Binding Text to Pixels: A Narrative Review of Supervision Granularity in Language-Guided Chest Radiograph Segmentation and Grounding},
+  journal = {PMC13804931},
+  year    = {2026},
+  note    = {PadChest-GR composition: 4,555 studies, 7,037 positive and 3,422 negative sentences; region proposals a poor spatial primitive. PAPER-LOG: U1}
+}
+
+@article{h2mrg2026,
+  title     = {{H$^2$-MRG}: Hierarchical Heterogeneous Graph-Based Medical Report Generation with Fine-Grained Disease-Specific Modeling},
+  booktitle = {Findings of EMNLP},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.findings-emnlp.2374.pdf},
+  note      = {H$^2$-GAT over spatial/diagnostic/co-occurrence relations; anatomy-level contrastive sampling. PAPER-LOG: U4}
+}
+
+@inproceedings{mmrad22k2026,
+  title     = {{MMRad-22K}: A Structured Multimodal Evidence Dataset for Chest X-ray Report Generation},
+  booktitle = {Findings of EMNLP},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.findings-emnlp.1618.pdf},
+  note      = {Oracle-trace comparison of four evidence formats. PAPER-LOG: U5}
+}
+
+@inproceedings{radscr2026,
+  title     = {Learning Self-Critiquing Mechanisms for Region-Guided Chest X-ray Report Generation},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  note      = {Self-critiqued region proposals before reporting. PAPER-LOG: U6}
+}
+
+@inproceedings{trace2026,
+  title     = {{TRACE}: Temporal Radiology with Anatomical Change Explanation for Grounded X-Ray Report Generation},
+  booktitle = {Springer LNCS},
+  year      = {2026},
+  url       = {https://github.com/UTSA-VIRLab/TRACE},
+  note      = {$>$90\% grounding accuracy; change detection emerges only with joint temporal+grounding training. PAPER-LOG: U7}
+}
+
+@article{cxrmate2_2026,
+  title   = {{CXRMate-2}: Structured Multimodal Temporal Embeddings and Tractable Reinforcement Learning for Clinically Acceptable Chest X-ray Radiology Report Generation},
+  journal = {arXiv preprint arXiv:2604.18967},
+  year    = {2026},
+  note    = {GRPO made tractable with priors; +11.2\% GREEN, +24.4\% RadGraph-XL vs MedGemma 1.5 4B; blinded radiologist evaluation. Closest competitor. PAPER-LOG: L1}
+}
+
+@article{cpvbrg2026,
+  title   = {{CPVB-RG}: Cross-Prior Visual Bridging for Prior-Aware Chest X-Ray Report Generation},
+  journal = {arXiv preprint arXiv:2610.28289},
+  year    = {2026},
+  note    = {82M decoder: F1RadGraph 0.2847, VLScore 0.6692. PAPER-LOG: L2}
+}
+
+@article{strive2026,
+  title   = {{STRIVE}: Multi-Agent Structured Temporal Reasoning with Integrated Verification for Longitudinal Radiology Report Generation},
+  journal = {arXiv preprint arXiv:2608.24237},
+  year    = {2026},
+  note    = {Ordered progression states; task decomposition against interference. PAPER-LOG: L3}
+}
+
+@article{star3_2026,
+  title   = {Spatio-Temporal and Clinical Conditioning for Fine-Grained Radiology Report Retrieval},
+  journal = {arXiv preprint arXiv:2607.02024},
+  year    = {2026},
+  note    = {Region retrieval conditioned on indication and interval change. PAPER-LOG: L4}
+}
+
+@article{ragreview2026,
+  title   = {Retrieval-Augmented Generation in Radiology: A Scoping Review of Architectures, Imaging Applications, and Directions for Equitable Deployment},
+  journal = {Journal of Imaging Informatics in Medicine},
+  year    = {2026},
+  doi     = {10.1007/s10278-026-02150-4},
+  note    = {45 studies; no coverage or error-rate guarantee. PAPER-LOG: L5}
+}
+
+@article{agenticqa2026,
+  title   = {Multi-agent {AI} system for radiology report structuring and quality assurance with independent radiologist evaluation},
+  journal = {Frontiers in Radiology},
+  year    = {2026},
+  doi     = {10.3389/fradi.2026.1961438},
+  note    = {638 CT reports; 14.1\% flagged, mostly section mismatch 12.5\%; 69\% agreement. PAPER-LOG: L6}
+}
+
+@inproceedings{rsgrpo2026,
+  title     = {Risk-Sensitive {RL} for Alleviating Exploration Collapse},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  note      = {Mean-to-max reward interpolation; improves pass@k, keeps pass@1; drop-in advantage change. PAPER-LOG: J1}
+}
+
+@inproceedings{depo2026,
+  title     = {Towards High Data Efficiency in Reinforcement Learning with Verifiable Reward},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  note      = {20\% of data matches full-dataset RLVR training. PAPER-LOG: J2}
+}
+
+@inproceedings{mracl2026,
+  title     = {{MRACL}: Multi-Reward Space Guided Adaptive Curriculum Reinforcement Learning for {LLMs}},
+  booktitle = {AAAI Conference on Artificial Intelligence},
+  year      = {2026},
+  note      = {1.62x faster convergence vs best curriculum, 2.55x vs non-curriculum; multi-objective. PAPER-LOG: J3}
+}
+
+@inproceedings{pac2026,
+  title     = {{PAC}: Progress-Augmented Advantage Curriculum for Multi-Task Reinforcement Learning of {LLMs}},
+  booktitle = {Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.emnlp-main.1127.pdf},
+  note      = {Thompson-sampled rollout allocation over tasks. PAPER-LOG: J4}
+}
+
+@inproceedings{hiper2026,
+  title     = {{HiPER}: Hierarchical Plan--Execute {RL} for Multi-Turn {LLM} Agents},
+  booktitle = {Proceedings of Machine Learning Research, v306},
+  year      = {2026},
+  note      = {Hierarchical Advantage Estimation, two timescales. PAPER-LOG: J5}
+}
+
+@inproceedings{stephl2026,
+  title     = {Hierarchical Reinforcement Learning with Augmented Step-Level Transitions for {LLM} Agents},
+  booktitle = {Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.acl-long.318.pdf},
+  note      = {Step-level offline RL with a local progress module. PAPER-LOG: J6}
+}
+
+@inproceedings{toolcure2026,
+  title     = {{TOOL-CURE}: Tool Selection via Curriculum-Enhanced Reinforcement Learning with Sample Screening for {LLMs}},
+  booktitle = {ACM International Conference on Web Search and Data Mining (WSDM)},
+  year      = {2026},
+  doi       = {10.1145/3773966.3777952},
+  note      = {Proficiency-scaled curriculum + online sample screening. PAPER-LOG: J7}
+}
+
+@article{rlscarcity2026,
+  title   = {A Survey of Reinforcement Learning for Large Language Models under Data Scarcity: Challenges and Solutions},
+  journal = {Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year    = {2026},
+  url     = {https://aclanthology.org/2026.acl-long.1045.pdf},
+  note    = {Taxonomy of data pruning and curriculum for RL. PAPER-LOG: J8}
+}
+
+@article{radhiera2026,
+  title   = {{RadHiera}: Semantic Hierarchical Reinforcement Learning for Medical Report Generation},
+  journal = {arXiv preprint arXiv:2511.10065},
+  year    = {2026},
+  note    = {Severity-aware Impression reward; subset-constrained cross-section consistency; transfers to ultrasound. PAPER-LOG: J9}
+}
+
+@article{selfconsistent2026,
+  title   = {Aligning Findings with Diagnosis: A Self-Consistent Reinforcement Learning Framework for Trustworthy Radiology Reporting},
+  journal = {arXiv preprint arXiv:2601.03321},
+  year    = {2026},
+  note    = {Self-Check Clinical F1 between narrative and conclusion; five-term reward. PAPER-LOG: J10}
+}
+
+@article{prcontrol2026,
+  title   = {Precision Recall Controllable Radiology Report Generation via Hybrid Natural Language and Clinical Reward Learning},
+  journal = {arXiv preprint arXiv:2606.21447},
+  year    = {2026},
+  note    = {Continuous P/R knob at inference, no retraining. PAPER-LOG: J11}
+}
+
+@article{medpruner2026,
+  title   = {{MedPruner}: Training-Free Hierarchical Token Pruning for Efficient 3D Medical Image Understanding in Vision-Language Models},
+  journal = {arXiv preprint arXiv:2603.11625},
+  year    = {2026},
+  note    = {MedGemma-1.5 keeps $<$5\% of visual tokens at or above baseline. PAPER-LOG: Q1}
+}
+
+@article{medstp2026,
+  title   = {{MedSTP}: Preserving Subspace and Transition Evidence for Medical {VQA} Token Pruning},
+  journal = {arXiv preprint arXiv:2610.22751},
+  year    = {2026},
+  note    = {10\% retention: prefill 38.0\% faster, peak memory $-$49.5\%, end-to-end $-$6.7\%. PAPER-LOG: Q2}
+}
+
+@article{rlselector2026,
+  title   = {{RLSelector}: Downstream-aligned discrete visual token selection for efficient large vision-language models},
+  journal = {Knowledge-Based Systems},
+  year    = {2026},
+  doi     = {10.1016/j.knosys.2026.1120897},
+  note    = {Policy-gradient token selection; +4.5/+5.4 pp at aggressive compression, $-$48.3\% TTFT. PAPER-LOG: Q3}
+}
+
+@inproceedings{adaptivetr2026,
+  title     = {Adaptive Inference for Medical Vision Transformers: Token Reduction or Early Exit?},
+  booktitle = {Proceedings of Machine Learning Research, v315},
+  year      = {2026},
+  note      = {71.4\% FLOPs reduction at 0.1 pp loss. PAPER-LOG: Q4}
+}
+
+@inproceedings{visiontrim2026,
+  title     = {{VisionTrim}: Unified Vision Token Compression},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  note      = {Dominant token selection + text-guided complement merging. PAPER-LOG: Q5}
+}
+
+@article{hallucxr2026,
+  title   = {{HalluCXR}: Benchmarking and Mitigating Hallucinations in Medical Vision-Language Models for Chest Radiograph Interpretation},
+  journal = {arXiv preprint arXiv:2605.20469},
+  year    = {2026},
+  note    = {61.9--82.3\% hallucinate; normals attract the worst; length predicts risk, AUC 0.908. PAPER-LOG: N1}
+}
+
+@inproceedings{radeval2025,
+  title     = {{RadEval}: A framework for radiology text evaluation},
+  booktitle = {EMNLP System Demonstrations},
+  year      = {2025},
+  url       = {https://aclanthology.org/2025.emnlp-demos.40.pdf},
+  note      = {Unified metric framework incl. CheXbert, RadGraph, RaTEScore, GREEN. PAPER-LOG: N2}
+}
+
+@inproceedings{reevalmed2026,
+  title     = {Beyond Scalar Scores: Exploring {LLM}-based Metrics for Clinical Significance Evaluation in Radiology Reports},
+  booktitle = {Findings of EMNLP},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.findings-emnlp.1788.pdf},
+  note      = {GREEN 53.5 D / 41.5 R; RadFact gap 24.0; CRIMSON gap 5.5. PAPER-LOG: N3}
+}
+
+@article{edcomparison2026,
+  title   = {Comparative evaluation of generative {AI} models for chest radiograph report generation in the emergency department},
+  journal = {European Radiology},
+  year    = {2026},
+  doi     = {10.1007/s00330-026-12648-8},
+  note    = {478 patients; RADPEER 3b 5.3\% vs 13.9\%; acceptability 84.5\% vs 74.3\%. PAPER-LOG: N4}
+}
+
+@article{jmirsysrev2026,
+  title   = {Effectiveness, Safety, and Workflow Burden of Large Language Model-Based Medical Report Generation: Systematic Review},
+  journal = {Journal of Medical Internet Research},
+  year    = {2026},
+  doi     = {10.2196/97007},
+  note    = {101 studies; no low-risk-of-bias study; false negatives 18.5\% vs 17.8\%. PAPER-LOG: N5}
+}
+
+@inproceedings{ctfinebench2026,
+  title     = {{CT-FineBench}: A Diagnostic Fidelity Benchmark for Fine-Grained Evaluation of {CT} Report Generation},
+  booktitle = {Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.acl-long.2038.pdf},
+  note    = {Aggregate metrics hide diagnostic failure; 4.4 vs 74.5 on CT-FineBench. PAPER-LOG: N6}
+}
+
+@article{radcot2026,
+  title   = {{RadCoT}: a Radiological Chain-of-Thought framework for enhanced error detection in radiology reports},
+  journal = {European Radiology Experimental},
+  year    = {2026},
+  doi     = {10.1186/s41747-026-00804-0},
+  note    = {Six-step CoT; section-consistency errors a real family; open models approach commercial. PAPER-LOG: N7}
+}
+% ---------------------------------------------------------------------------- ROUND 5 (2026-12-08)
+% Y: direct competitors (2026) | Z: classical baselines | R24-R28: base-algorithm primary sources.
+% Every identifier below was opened at arxiv.org/abs/<id> on 2026-12-08 and the title matched.
+
+% ---------------------------------------------------------------------------- Y: competitors
+
+@misc{lu2026ditpo,
+  title         = {Rethinking the Efficiency and Effectiveness of Reinforcement Learning for Radiology Report Generation},
+  author        = {Lu, Zilin and Yuan, Ruifeng and Cao, Weiwei and Chang, Wanxing and Wei, Zhongyu and Wang, Sinuo and Xia, Yong and Zhang, Ling and Zhang, Jianpeng},
+  year          = {2026},
+  eprint        = {2603.04022},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2603.04022},
+  note          = {DiTPO: diagnostic-diversity sampling + diagnostic-token-weighted policy optimisation; MIMIC-CXR diagnostic F1 0.516 on 20\% of RL samples. PAPER-LOG: Y1}
+}
+
+@misc{zhou2026escrl,
+  title         = {Enhancing Reinforcement Learning for Radiology Report Generation with Evidence-aware Rewards and Self-correcting Preference Learning},
+  author        = {Zhou, Qin and Liang, Guoyan and Yang, Qianyi and Chen, Jingyuan and Wu, Sai and Yao, Chang and Wang, Zhe},
+  year          = {2026},
+  eprint        = {2604.13598},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2604.13598},
+  note          = {GEAR group-wise evidence-aware reward + SPL self-correcting preference learning. PAPER-LOG: Y2}
+}
+
+@misc{baba2026marlrad,
+  title         = {Multi-Modal Multi-Agent Reinforcement Learning for Radiology Report Generation},
+  author        = {Baba, Kaito and Kishikawa, Risa and Kodera, Satoshi},
+  year          = {2026},
+  eprint        = {2603.16876},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2603.16876},
+  note          = {MARL-Rad: region agents + global integrator trained on-policy; laterality consistency; blinded clinician evaluation. PAPER-LOG: Y3}
+}
+
+@misc{wang2025mrgr1,
+  title         = {{MRG-R1}: Reinforcement Learning for Clinically Aligned Medical Report Generation},
+  author        = {Wang, Pengyu and Ye, Shuchang and Naseem, Usman and Kim, Jinman},
+  year          = {2025},
+  eprint        = {2512.16145},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2512.16145},
+  note          = {Semantic-driven RL with a clinically grounded report-level reward. PAPER-LOG: Y4}
+}
+
+@misc{jing2025boxmedrl,
+  title         = {Reason Like a Radiologist: Chain-of-Thought and Reinforcement Learning for Verifiable Report Generation},
+  author        = {Jing, Peiyuan and Lee, Kinhei and Zhang, Zhenxuan and Zhou, Huichi and Yuan, Zhengqing and Gao, Zhifan and Zhu, Lei and Papanastasiou, Giorgos and Fang, Yingying and Yang, Guang},
+  year          = {2025},
+  eprint        = {2504.18453},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2504.18453},
+  note          = {BoxMed-RL: CoT supervision + spatially verifiable RL; +7\% METEOR/ROUGE-L (abstract). PAPER-LOG: Y5}
+}
+
+@misc{zuo2026beyondlang,
+  title         = {Beyond Language Optimization: Enhancing Visual Representations for Radiology Report Generation},
+  author        = {Zuo, Rui and Tong, Qinyue and Lu, Ziqian and Lu, Zheming},
+  year          = {2026},
+  eprint        = {2611.29783},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2611.29783},
+  note          = {GRPO improves text more than vision; selective regional visual distillation + SGRA. PAPER-LOG: Y6}
+}
+
+@misc{baniharouni2026conrad,
+  title         = {Calibrated Confidence Expression for Radiology Report Generation},
+  author        = {Bani-Harouni, David and Pellegrini, Chantal and L{\"u}ers, Julian and Kim, Su Hwan and Baalmann, Markus and Wiestler, Benedikt and Braren, Rickmer and Navab, Nassir and Keicher, Matthias},
+  year          = {2026},
+  eprint        = {2603.29492},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2603.29492},
+  note          = {ConRad: GRPO with a log-scoring-rule reward for report- and sentence-level calibrated verbalized confidence. PAPER-LOG: Y7}
+}
+
+@misc{xie2026dualread,
+  title         = {Separating Capability from Confidence: Grounded Dual-State Calibration for {GRPO}-Trained Medical Vision-Language Models},
+  author        = {Xie, Yangyang and Hao, Ke and Liu, Jiaqi and Gu, Yun and Zhang, Xinglin},
+  year          = {2026},
+  eprint        = {2609.06419},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2609.06419},
+  note          = {DualRead: freeze the GRPO actor, read confidence from internal states; introduces CCG-AUC. PAPER-LOG: Y8}
+}
+
+@misc{jingxin2026audit,
+  title         = {From Reward Signal to Visual Utility: A Controlled Audit of Medical {VLM} Post-Training},
+  author        = {Jingxin, Wang},
+  year          = {2026},
+  eprint        = {2609.31450},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2609.31450},
+  note          = {Qwen2.5-VL-3B on PMC-VQA: LLM-LoRA SFT +1.10pp accuracy but visual-benefit $-2.40$pp and image sensitivity $-5.60$pp; canonical vs generated token path differ. PAPER-LOG: Y9}
+}
+
+@misc{gundersen2025radvlmrl,
+  title         = {Enhancing Radiology Report Generation and Visual Grounding using Reinforcement Learning},
+  author        = {Gundersen, Benjamin and Deperrois, Nicolas and Ruiperez-Campillo, Samuel and Sutter, Thomas M. and Vogt, Julia E. and Moor, Michael and Nooralahzadeh, Farhad and Krauthammer, Michael},
+  year          = {2025},
+  eprint        = {2512.10691},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2512.10691},
+  note          = {RadVLM on Qwen3-VL; GRPO for reports and grounding; explicit thinking does not further help. PAPER-LOG: Y10}
+}
+
+% ---------------------------------------------------------------------------- Z: classical baselines
+
+@inproceedings{chen2020r2gen,
+  title     = {Generating Radiology Reports via Memory-driven Transformer},
+  author    = {Chen, Zhihong and Song, Yan and Chang, Tsung-Hui and Wan, Xiang},
+  booktitle = {Proceedings of EMNLP},
+  pages     = {1439--1449},
+  year      = {2020},
+  eprint    = {2010.16056},
+  archivePrefix = {arXiv},
+  url       = {https://aclanthology.org/2020.emnlp-main.112.pdf},
+  note      = {Relational memory; the first strong end-to-end CXR reporter. PAPER-LOG: Z1}
+}
+
+@inproceedings{chen2021r2gencmn,
+  title     = {Cross-modal Memory Networks for Radiology Report Generation},
+  author    = {Chen, Zhihong and Shen, Yaling and Song, Yan and Wan, Xiang},
+  booktitle = {Proceedings of ACL-IJCNLP},
+  pages     = {5904--5914},
+  year      = {2021},
+  eprint    = {2204.13258},
+  archivePrefix = {arXiv},
+  url       = {https://aclanthology.org/2021.acl-long.459.pdf},
+  note      = {Shared image-text alignment memory. PAPER-LOG: Z2}
+}
+
+@inproceedings{nooralahzadeh2021m2tr,
+  title     = {Progressive Transformer-Based Generation of Radiology Reports},
+  author    = {Nooralahzadeh, Farhad and Perez Gonzalez, Nicolas and Frauenfelder, Thomas and Fujimoto, Koji and Krauthammer, Michael},
+  booktitle = {Findings of EMNLP},
+  pages     = {2824--2832},
+  year      = {2021},
+  eprint    = {2102.09777},
+  archivePrefix = {arXiv},
+  url       = {https://aclanthology.org/2021.findings-emnlp.241.pdf},
+  note      = {Cited as ``M2TR'' in many RRG tables; two-stage image->concepts->text. PAPER-LOG: Z3}
+}
+
+@inproceedings{huang2023kiut,
+  title     = {{KiUT}: Knowledge-injected {U}-Transformer for Radiology Report Generation},
+  author    = {Huang, Zhongzhen and Zhang, Xiaowei and Zhang, Shaoting},
+  booktitle = {Proceedings of CVPR},
+  year      = {2023},
+  eprint    = {2306.11345},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2306.11345},
+  note      = {Knowledge-guided localisation of visual tokens. Author list to confirm from the PDF. PAPER-LOG: Z4}
+}
+
+@inproceedings{wang2023metransformer,
+  title     = {{METransformer}: Radiology Report Generation by Transformer with Multiple Learnable Expert Tokens},
+  author    = {Wang, Zhanyu and Liu, Lingqiao and Wang, Lei and Zhou, Luping},
+  booktitle = {Proceedings of CVPR},
+  pages     = {11558--11567},
+  year      = {2023},
+  eprint    = {2304.02211},
+  archivePrefix = {arXiv},
+  url       = {https://openaccess.thecvf.com/content/CVPR2023/papers/Wang_METransformer_Radiology_Report_Generation_by_Transformer_With_Multiple_Learnable_Expert_CVPR_2023_paper.pdf},
+  note      = {Expert tokens in encoder and decoder; the baseline the MoE ablation must beat. PAPER-LOG: Z5}
+}
+
+@inproceedings{liu2021ppked,
+  title     = {Exploring and Distilling Posterior and Prior Knowledge for Radiology Report Generation},
+  author    = {Liu, Fenglin and Wu, Xian and Ge, Shen and Fan, Wei and Zou, Yuexian},
+  booktitle = {Proceedings of CVPR},
+  year      = {2021},
+  eprint    = {2106.06963},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2106.06963},
+  note      = {Posterior (disease) + prior (graph) knowledge distilled into the generator; ancestor of the finding heads. PAPER-LOG: Z6}
+}
+
+@inproceedings{you2021aligntransformer,
+  title     = {{AlignTransformer}: Hierarchical Alignment of Visual Regions and Disease Tags for Medical Report Generation},
+  author    = {You, Di and Liu, Fenglin and Ge, Shen and Xie, Xiaoxia and Zhang, Jing and Wu, Xian},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention (MICCAI)},
+  pages     = {72--82},
+  year      = {2021},
+  eprint    = {2203.10095},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2203.10095},
+  note      = {AHA region-tag alignment + MGT; prior art for attention pooling over finding queries. PAPER-LOG: Z7}
+}
+
+@inproceedings{li2024cofe,
+  title     = {Contrastive Learning with Counterfactual Explanations for Radiology Report Generation},
+  author    = {Li, Mingjie and Lin, Haokun and Qiu, Liang and Liang, Xiaodan and Chen, Ling and Elsaddik, Abdulmotaleb and Chang, Xiaojun},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year      = {2024},
+  eprint    = {2407.14474},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2407.14474},
+  note      = {CoFE = CounterFactual Explanations, not ``feature-level evidence''; its Table 1 is the second-hand source for R2Gen/PPKED/RGRG numbers. PAPER-LOG: Z8}
+}
+
+@inproceedings{jeong2024xrem,
+  title     = {Multimodal Image-Text Matching Improves Retrieval-based Chest X-Ray Report Generation},
+  author    = {Jeong, Jaehwan and Tian, Katherine and Li, Andrew and Hartung, Sina and Behzadi, Fardad and Calle, Juan and Osayande, David and Pohlen, Michael and Adithan, Subathra and Rajpurkar, Pranav},
+  booktitle = {Medical Imaging with Deep Learning (MIDL)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {227},
+  pages     = {978--990},
+  year      = {2024},
+  eprint    = {2303.17579},
+  archivePrefix = {arXiv},
+  url       = {https://proceedings.mlr.press/v227/jeong24a/jeong24a.pdf},
+  note      = {Retrieval baseline; the floor a generative system must beat and the right comparison for the prior branch. PAPER-LOG: Z9}
+}
+
+@article{yang2023rgrg,
+  title   = {Radiology report generation with a learned knowledge base and multi-modal alignment},
+  author  = {Yang, Shuxin and Wu, Xian and Ge, Shen and Zhou, S. Kevin and Xiao, Li},
+  journal = {Medical Image Analysis},
+  volume  = {86},
+  pages   = {102798},
+  year    = {2023},
+  doi     = {10.1016/j.media.2023.102798},
+  eprint  = {2112.15011},
+  archivePrefix = {arXiv},
+  url     = {https://arxiv.org/abs/2112.15011},
+  note    = {Learned knowledge base + text-guided visual alignment; CIDEr 0.495 on MIMIC without RL. PAPER-LOG: Z10}
+}
+
+% ---------------------------------------------------------------------------- R24-R28: base algorithms
+
+@misc{shao2024deepseekmath,
+  title         = {{DeepSeekMath}: Pushing the Limits of Mathematical Reasoning in Open Language Models},
+  author        = {Shao, Zhihong and Wang, Peiyi and Zhu, Qihao and Xu, Runxin and Song, Junxiao and Bi, Xiao and Zhang, Haowei and Zhang, Mingchuan and Li, Y. K. and Wu, Y. and Guo, Daya},
+  year          = {2024},
+  eprint        = {2402.03300},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2402.03300},
+  note          = {GRPO: group-relative baseline, no critic; 51.7\% MATH. The primary source every GRPO variant patches. PAPER-LOG: R24}
+}
+
+@misc{ahmadian2024rloo,
+  title         = {Back to Basics: Revisiting {REINFORCE} Style Optimization for Learning from Human Feedback in {LLMs}},
+  author        = {Ahmadian, Arash and Cremer, Chris and Gall{\'e}, Matthias and Fadaee, Marzieh and Kreutzer, Julia and Pietquin, Olivier and {\"U}st{\"u}n, Ahmet and Hooker, Sara},
+  year          = {2024},
+  eprint        = {2402.14740},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2402.14740},
+  note          = {RLOO: leave-one-out baseline over k samples, no critic. PAPER-LOG: R25}
+}
+
+@misc{hu2025reinforcepp,
+  title         = {{REINFORCE++}: Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization},
+  author        = {Hu, Jian and Liu, Jason Klein and Xu, Haotian and Shen, Wei},
+  year          = {2025},
+  eprint        = {2501.03262},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2501.03262},
+  note          = {Global (batch) advantage normalisation; argues prompt-local normalisation is biased. PAPER-LOG: R26}
+}
+
+@inproceedings{kazemnejad2025vineppo,
+  title     = {{VinePPO}: Refining Credit Assignment in {RL} Training of {LLMs}},
+  author    = {Kazemnejad, Amirhossein and Aghajohari, Milad and Portelance, Eva and Sordoni, Alessandro and Reddy, Siva and Courville, Aaron and Le Roux, Nicolas},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2025},
+  eprint    = {2410.01679},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2410.01679},
+  note      = {Monte-Carlo value estimates by re-sampling; unaffordable for report rollouts, right for tool trajectories. PAPER-LOG: R27}
+}
+
+@misc{kimi2025k15,
+  title         = {{Kimi} k1.5: Scaling Reinforcement Learning with {LLMs}},
+  author        = {{Kimi Team}},
+  year          = {2025},
+  eprint        = {2501.12599},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2501.12599},
+  note          = {Long-CoT RL with length penalty and curriculum; the recipe CRRGN deliberately does not use. PAPER-LOG: R28}
+}
