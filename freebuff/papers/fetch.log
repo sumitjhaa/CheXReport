@@ -1,0 +1,119 @@
+[1/100] OK   agarwal2024multifusionnet__multifusionnet-multilayer-multimodal-fusion-of-deep-neural-n.pdf (1819 KB)
+[2/100] MISS agarwal2024cnnoelmnet :: CNN-O-ELMNet: Optimized Lightweight and Generalized Model for Lung Dis
+[3/100] OK   meena2026rlacrgnet__rl-acrgnet-reinforcement-learning-based-chest-radiology-repo.pdf (1986 KB)
+[4/100] OK   li2026revapo__reva-po-stabilizing-reinforcement-learning-for-chest-x-ray-r.pdf (2851 KB)
+[5/100] OK   unirg2026__scaling-medical-imaging-report-generation-with-multimodal-re.pdf (21692 KB)
+[6/100] MISS cxrgsvlm2026 :: CXRG-SVLM: a parameter-efficient small vision-language model for multi
+[1/100] HAVE agarwal2024multifusionnet__multifusionnet-multilayer-multimodal-fusion-of-deep-neural-n.pdf
+[2/100] MISS agarwal2024cnnoelmnet :: CNN-O-ELMNet: Optimized Lightweight and Generalized Model for Lung Dis
+[3/100] HAVE meena2026rlacrgnet__rl-acrgnet-reinforcement-learning-based-chest-radiology-repo.pdf
+[4/100] HAVE li2026revapo__reva-po-stabilizing-reinforcement-learning-for-chest-x-ray-r.pdf
+[5/100] HAVE unirg2026__scaling-medical-imaging-report-generation-with-multimodal-re.pdf
+[6/100] MISS cxrgsvlm2026 :: CXRG-SVLM: a parameter-efficient small vision-language model for multi
+[7/100] OK   medgemma2026__an-open-vision-language-model-for-diverse-medical-applicatio.pdf (3333 KB)
+[8/100] OK   chexalign2025__chexalign-preference-fine-tuning-in-chest-x-ray-interpretati.pdf (4516 KB)
+[9/100] clarifid2026: doi HTTP 404
+[9/100] OK   clarifid2026__clarifid-improving-radiology-report-generation-by-reinforcin.pdf (926 KB)
+[10/100] OK   grail2026__grail-grounded-visual-alignment-of-medical-vision-language-m.pdf (18495 KB)
+[11/100] OK   ur2mllm2026__ur-mllm-uncertainty-aware-revisit-reasoning-in-multimodal-la.pdf (2577 KB)
+[12/100] OK   dobicvlm2026__dobicvlm-aligning-chest-x-ray-report-generation-with-clinica.pdf (326 KB)
+[13/100] OK   curv2025__curv-coherent-uncertainty-aware-reasoning-in-vision-language.pdf (11291 KB)
+[14/100] OK   apo2026__phrase-grounded-apo-for-improving-chest-x-ray-report-generat.pdf (3590 KB)
+[15/100] OK   editgrpo2025__editgrpo-reinforcement-learning-with-post-rollout-edits-for.pdf (843 KB)
+[16/100] OK   asft2026__anchored-supervised-fine-tuning.pdf (538 KB)
+[17/100] OK   eaft2026__entropy-adaptive-fine-tuning-resolving-confident-conflicts-t.pdf (15129 KB)
+[18/100] OK   sdft2026__self-distillation-enables-continual-learning.pdf (1076 KB)
+[19/100] OK   beyondnll2026__beyond-log-likelihood-probability-based-objectives-for-super.pdf (800 KB)
+[20/100] OK   sftOrRlTools2026__sft-or-rl-for-tool-calling-agents-a-controlled-study-across.pdf (202 KB)
+[21/100] OK   grasp2026__grasp-group-adaptive-hybrid-rl-sft-post-training-for-medical.pdf (1287 KB)
+[22/100] OK   dft2026__on-the-generalization-of-supervised-fine-tuning-a-reinforcem.pdf (480 KB)
+[23/100] gdpo2026: pmlr HTTP 404
+[23/100] OK   gdpo2026__gdpo-group-reward-decoupled-normalization-policy-optimizatio.pdf (2125 KB)
+[24/100] g2rpo2026: pmlr HTTP 404
+[24/100] MISS g2rpo2026 :: G RPO: Geometric GRPO Escaping LLMs' Reasoning Ruts to Break the Accur
+[25/100] gtpo2026: pmlr HTTP 404
+[25/100] OK   gtpo2026__gtpo-and-grpo-s-token-and-sequence-level-reward-shaping-with.pdf (2290 KB)
+[26/100] mrpo2026: pmlr HTTP 404
+[26/100] MISS mrpo2026 :: MRPO: Magnitude-Regularized Policy Optimization via L1 Constraints
+[27/100] sdpo2026: pmlr HTTP 404
+[27/100] OK   sdpo2026__reinforcement-learning-via-self-distillation.pdf (1273 KB)
+[28/100] OK   scgrpo2026__learning-from-own-solutions-self-conditioned-credit-assignme.pdf (2540 KB)
+[29/100] OK   januspo2026__januspo-asymmetric-clip-and-kl-for-entropy-stable-group-poli.pdf (752 KB)
+[30/100] OK   spire2026__unifying-partial-rollouts-replay-and-asynchrony-in-llm-reinf.pdf (444 KB)
+[31/100] owpo2026: pmlr HTTP 404
+[31/100] OK   owpo2026__one-way-policy-optimization-for-self-evolving-llms.pdf (2910 KB)
+[32/100] OK   deepseekv32__deepseek-v3-2-pushing-the-frontier-of-open-large-language-mo.pdf (957 KB)
+[33/100] OK   deepseekr1__deepseek-r1-incentivizing-reasoning-capability-in-llms-via-r.pdf (4916 KB)
+[34/100] OK   deepseekv4__deepseek-v4-towards-highly-efficient-million-token-context-i.pdf (4602 KB)
+[35/100] OK   deepseekv41flash__deepseek-v4-1-flash-pushing-the-limits-of-kv-cache-compressi.pdf (1624 KB)
+[36/100] OK   steprs2026__exploring-more-reasoning-better-stepwise-risk-sensitive-grpo.pdf (1627 KB)
+[37/100] OK   mopet2026__mopet-parameter-efficient-mixture-of-experts-for-unified-med.pdf (1182 KB)
+[38/100] OK   moevie2026__moe-vie-mixture-of-experts-vision-encoder-for-efficient-imag.pdf (1396 KB)
+[39/100] OK   medqwen2026__sparse-spectral-lora-routed-experts-for-medical-vlms.pdf (1236 KB)
+[40/100] MISS medlit2026 :: Redefining lightweight vision models for healthcare AI
+[41/100] OK   medvlmbench2026__can-generalist-vision-language-models-vlms-rival-specialist.pdf (4443 KB)
+[42/100] MISS stratcp2026 :: Error-Controlled Decision Policies for Medical Foundation Models
+[43/100] cap2026: pmlr HTTP 404
+[43/100] MISS cap2026 :: CAP: Conformalized Abstention Policies for Context-Adaptive Risk Manag
+[44/100] OK   score2026__conformal-selective-prediction-with-general-risk-control.pdf (3075 KB)
+[45/100] OK   confguide2026__hybrid-decision-making-via-conformal-vlm-generated-guidance.pdf (560 KB)
+[46/100] OK   introconformal2026__introconformal-conformal-factuality-guarantees-for-large-vis.pdf (1086 KB)
+[47/100] MISS conformalreview2026 :: Uncertainty-aware large language models: a scoping review of conformal
+[48/100] MISS deferral2026 :: Conformal selective prediction with cost aware deferral for safe clini
+[49/100] OK   radagent2026__radagent-a-tool-using-ai-agent-for-stepwise-interpretation-o.pdf (16541 KB)
+[50/100] OK   actor2026__actor-agentic-ct-reasoning-with-radiologist-aligned-actions.pdf (2405 KB)
+[51/100] OK   lacdm2026__language-agents-for-clinical-decision-making.pdf (597 KB)
+[52/100] OK   mmedagentrl2026__mmedagent-rl-optimizing-multi-agent-collaboration-for-medica.pdf (3087 KB)
+[53/100] MISS gpt4ofollowup2026 :: GPT-4o for Automated Determination of Follow-up Examinations Based on 
+[54/100] OK   sdr2026__sdr-set-distance-rewards-for-radiology-report-generation.pdf (2991 KB)
+[55/100] OK   ccs2026__ccs-clinical-consensus-selection-for-radiology-report-genera.pdf (3406 KB)
+[56/100] MISS transitionbon2026 :: Transition-Aware best-of- Sampling for Longitudinal Chest X-ray Report
+[57/100] MISS bonverify2026 :: Best-of-N Verification for Radiology Report Generation
+[58/100] OK   flexive2026__solve-detect-verify-inference-time-scaling-with-flexible-gen.pdf (1675 KB)
+[59/100] smkrrg2026: doi HTTP 403
+[59/100] MISS smkrrg2026 :: Radiology Report Generation via Self-Critical Multisource Knowledge Re
+[60/100] OK   drrg2026__drrg-a-discrete-diffusion-framework-for-radiology-report-gen.pdf (5912 KB)
+[61/100] MISS echo2026 :: ECHO: Efficient Chest X-ray Report Generation with One-step Block Diff
+[62/100] MISS sedrrg2026 :: Structured evidence-guided discrete diffusion for image-conditioned ra
+[63/100] OK   diffgemma2026__discrete-diffusion-language-models-for-interactive-radiology.pdf (6691 KB)
+[64/100] OK   roentmod2026__roentmod-a-synthetic-chest-x-ray-modification-model-to-ident.pdf (4110 KB)
+[65/100] MISS padchestgr2026 :: Does Grounding Improve Radiology Report Generation? An Empirical Study
+[66/100] OK   cure2026__cure-curriculum-guided-multi-task-training-for-reliable-anat.pdf (9339 KB)
+[67/100] MISS anatomygrounded2026 :: Binding Text to Pixels: A Narrative Review of Supervision Granularity 
+[68/100] OK   h2mrg2026__h-mrg-hierarchical-heterogeneous-graph-based-medical-report.pdf (4556 KB)
+[69/100] OK   mmrad22k2026__mmrad-22k-a-structured-multimodal-evidence-dataset-for-chest.pdf (3165 KB)
+[70/100] MISS radscr2026 :: Learning Self-Critiquing Mechanisms for Region-Guided Chest X-ray Repo
+[71/100] MISS trace2026 :: TRACE: Temporal Radiology with Anatomical Change Explanation for Groun
+[72/100] OK   cxrmate2_2026__cxrmate-2-structured-multimodal-temporal-embeddings-and-trac.pdf (4902 KB)
+[73/100] OK   cpvbrg2026__cpvb-rg-cross-prior-visual-bridging-for-prior-aware-chest-x.pdf (4233 KB)
+[74/100] OK   strive2026__strive-multi-agent-structured-temporal-reasoning-with-integr.pdf (4697 KB)
+[75/100] OK   star3_2026__spatio-temporal-and-clinical-conditioning-for-fine-grained-r.pdf (1097 KB)
+[76/100] MISS ragreview2026 :: Retrieval-Augmented Generation in Radiology: A Scoping Review of Archi
+[77/100] OK   agenticqa2026__multi-agent-ai-system-for-radiology-report-structuring-and-q.pdf (851 KB)
+[78/100] MISS rsgrpo2026 :: Risk-Sensitive RL for Alleviating Exploration Collapse
+[79/100] OK   depo2026__towards-high-data-efficiency-in-reinforcement-learning-with.pdf (1282 KB)
+[80/100] MISS mracl2026 :: MRACL: Multi-Reward Space Guided Adaptive Curriculum Reinforcement Lea
+[81/100] OK   pac2026__pac-progress-augmented-advantage-curriculum-for-multi-task-r.pdf (1792 KB)
+[82/100] MISS hiper2026 :: HiPER: Hierarchical Plan--Execute RL for Multi-Turn LLM Agents
+[83/100] OK   stephl2026__hierarchical-reinforcement-learning-with-augmented-step-leve.pdf (1365 KB)
+[84/100] toolcure2026: doi HTTP 403
+[84/100] MISS toolcure2026 :: TOOL-CURE: Tool Selection via Curriculum-Enhanced Reinforcement Learni
+[85/100] OK   rlscarcity2026__a-survey-of-reinforcement-learning-for-large-language-models.pdf (4335 KB)
+[86/100] OK   radhiera2026__radhiera-semantic-hierarchical-reinforcement-learning-for-me.pdf (1272 KB)
+[87/100] MISS selfconsistent2026 :: Aligning Findings with Diagnosis: A Self-Consistent Reinforcement Lear
+[88/100] OK   prcontrol2026__precision-recall-controllable-radiology-report-generation-vi.pdf (4475 KB)
+[89/100] OK   medpruner2026__medpruner-training-free-hierarchical-token-pruning-for-effic.pdf (1115 KB)
+[90/100] OK   medstp2026__medstp-preserving-subspace-and-transition-evidence-for-medic.pdf (8583 KB)
+[91/100] rlselector2026: doi HTTP 404
+[91/100] MISS rlselector2026 :: RLSelector: Downstream-aligned discrete visual token selection for eff
+[92/100] MISS adaptivetr2026 :: Adaptive Inference for Medical Vision Transformers: Token Reduction or
+[93/100] MISS visiontrim2026 :: VisionTrim: Unified Vision Token Compression
+[94/100] OK   hallucxr2026__hallucxr-benchmarking-and-mitigating-hallucinations-in-medic.pdf (394 KB)
+[95/100] OK   radeval2025__radeval-a-framework-for-radiology-text-evaluation.pdf (275 KB)
+[96/100] OK   reevalmed2026__beyond-scalar-scores-exploring-llm-based-metrics-for-clinica.pdf (3766 KB)
+[97/100] OK   edcomparison2026__comparative-evaluation-of-generative-ai-models-for-chest-rad.pdf (2638 KB)
+[98/100] MISS jmirsysrev2026 :: Effectiveness, Safety, and Workflow Burden of Large Language Model-Bas
+[99/100] OK   ctfinebench2026__ct-finebench-a-diagnostic-fidelity-benchmark-for-fine-graine.pdf (1295 KB)
+[100/100] MISS radcot2026 :: RadCoT: a Radiological Chain-of-Thought framework for enhanced error d
+
+fetched 70/100

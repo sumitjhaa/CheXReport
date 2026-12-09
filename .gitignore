@@ -1,9 +1,13 @@
+# One ignore file for the whole repo. It ignores caches and OS noise only.
+# Papers, PDFs, notes and results are tracked on purpose: this repo is the record.
+
 .DS_Store
-
-# IEEE copyright: personal use only; the remote repo is public
-papers/2-cnn-o-elmnet/paper.pdf
-
-# Python caches
 __pycache__/
 *.pyc
+*.pyo
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.freebuff/

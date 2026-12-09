@@ -1,6 +1,8 @@
 # Knowledge index (CheXReport)
 One line per note: [[slug]] - the question it answers. Keep it under 150 lines. General notes live in ~/local-ai/knowledge/INDEX.md.
 
+[[third-paper-round-6]] - what did the 48-paper audit of 2026-12-09 find, and which four findings change the design?
+[[paper-knowledge-base]] - where is every paper read for the third paper, and how is the inventory kept true? (`knowledge/papers/`)
 [[third-paper-survey]] - where is the third-paper research (72 papers, Dec 2026), what was decided, and which findings change the design?
 [[rrg-competitors-2026]] - who else does RL chest X-ray reporting in 2026, and which CRRGN claim does each one take away?
 [[rrg-baseline-genealogy]] - which classical RRG baselines must be in the main table, what does each contribute, and which numbers are second-hand?
