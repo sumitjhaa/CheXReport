@@ -46,6 +46,7 @@ Start here for the current plan of work.
 | `research/smallrl/PAPER-OUTLINE.md` | Outline of the paper. |
 | `research/smallrl/EXPLAINED.md` | Plain-language explainer of the study. |
 | `PROGRESS.md` | Current status, done, next, open questions. |
+| `PAPERS.md` | Serial-numbered catalog of all 152 papers: architecture, results, findings, use. |
 
 ## 3. Literature rounds
 

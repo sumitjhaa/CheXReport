@@ -39,6 +39,7 @@ and put the new idea on top (fusion head, ELM classifier, RL-trained decoder).
 | Document | What it is |
 |---|---|
 | `INDEX.md` | Full index of plans, papers, code and tests. |
+| `PAPERS.md` | Serial-numbered catalog of all 152 papers: architecture, results, findings, use. |
 | `PROGRESS.md` | Current status, done, next, open questions. |
 | `GLOSSARY.md` | General jargon (X-ray terms, CNNs, metrics, LSTMs, RL). |
 | `DATASETS.md` | Every dataset used and how to get it. |
