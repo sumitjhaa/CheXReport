@@ -11,9 +11,12 @@ Short, so the next session does not re-read 48 papers. Facts are in `1-GAP-AUDIT
 and a 2026 RL objective matches 2–8B published models on clinical metrics, and the gain can be shown to
 come from seeing, not from wording.**
 
-That sentence survives this round. The literature check now makes the gap sharper: **no 2025–2026
-RL-for-CXR-report paper that could be verified runs under 1B.** The smallest are 2B (BoxMed-RL) and 3B
-(OraPO, RadHiera, DiTPO, EditGRPO, UR²-MLLM, CURV). So this is an open slot, not a re-run.
+That sentence survives this round, but the gap is narrower than written here. **CORRECTION (round 9,
+`8-ROUND-9.md`): a sub-1B RL report generator does exist.** CXRMate-RRG24 (0.2B, SCST with a RadGraph
+reward) reports CheXbert-F1 59.18 and RadGraph-F1 29.46, and CXRMate-ED (0.2B, SCST) reports GREEN 0.327.
+What is still untested is the **2025–26 group-RL family under 1B**: every GRPO-era system is 3B–7B. The
+claim is therefore "the newer objectives and rewards have never been tried at 0.2–1B", not "no RL exists
+below 1B". Table 1 must include the CXRMate rows.
 
 ## 2. What changed in this round
 

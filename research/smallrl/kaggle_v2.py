@@ -19,8 +19,8 @@ DATASET = "raddar/chest-xrays-indiana-university"
 PINS = ["transformers==4.57.6", "peft==0.18.1", "huggingface_hub<1.0", "f1chexbert==0.0.2", "radgraph==0.1.18",
         "pycocoevalcap"]
 SOURCES = ["smallrl.py"] + [f"v2/{name}" for name in
-                            ("__init__.py", "config.py", "algos.py", "rewards.py", "drivers.py", "evals.py",
-                             "checks.py", "entry.py")]
+                            ("__init__.py", "config.py", "algos.py", "rewards.py", "scorers.py", "drivers.py",
+                             "evals.py", "checks.py", "entry.py")]
 
 
 def slug(text: str) -> str:

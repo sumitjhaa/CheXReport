@@ -10,8 +10,11 @@ trained or run in this round.**
 
 ## The four findings that matter
 
-1. **The gap is confirmed.** No verifiable 2025–2026 RL-for-CXR-report paper runs under 1B. Smallest are
-   2B (BoxMed-RL, 2504.18453) and 3B (OraPO, RadHiera, DiTPO, EditGRPO, UR²-MLLM, CURV).
+1. **The gap is confirmed, with one correction (round 9).** No 2025–2026 group-RL paper runs under 1B; the
+   smallest GRPO-era systems are 2B (BoxMed-RL) and 3B (OraPO, RadHiera, DiTPO, EditGRPO, UR²-MLLM). **But
+   a sub-1B RL generator does exist**: CXRMate-RRG24 and CXRMate-ED, both 0.2B, both SCST-trained, with
+   CheXbert-F1 59.18 / RadGraph-F1 29.46 and GREEN 0.327. So the claim is "the new objectives are untested
+   at this size", not "no RL below 1B". See `enhancements-2026-12/8-ROUND-9.md`.
 2. **The reward should change.** Set-distance rewards (SDR, 2606.00440) beat token/entity F1 by +6.80
    BERTScore / +7.82 RadGraph / +4.45 CheXbert relative, and exact-match GRPO scored **below SFT** at 2B.
 3. **Two papers say RL may not work at 0.6B.** S-GRPO (2504.20834) found full-token GRPO under LoRA failed

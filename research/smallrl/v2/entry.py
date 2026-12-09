@@ -15,7 +15,7 @@ import numpy as np
 import torch
 
 import smallrl as base
-from . import checks, config, drivers, evals, rewards
+from . import checks, config, drivers, evals, rewards, scorers
 
 
 def _splits(cfg):
@@ -34,7 +34,7 @@ def _splits(cfg):
 def _book(cfg):
     """The reward terms named in `REWARD`, with the scorer and the encoder loaded only if they are used."""
     need = set(cfg.rewards)
-    scorer = base.Scorer(need & {"chexbert", "radgraph"}) if need & {"chexbert", "radgraph"} else None
+    scorer = scorers.make(need, cfg)
     embedder = rewards.Embedder(base.DEV if base.CUDA else "cpu") if "setdist" in need else None
     return rewards.Book(cfg.rewards, scorer, embedder, seed=cfg.seed), scorer
 

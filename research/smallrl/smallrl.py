@@ -251,14 +251,18 @@ class Writer(nn.Module):
     def __init__(self, lm, d_img=768):
         super().__init__()
         self.lm = lm
-        d = lm.get_input_embeddings().embedding_dim
+        emb = lm.get_input_embeddings().weight
+        d = emb.shape[1]
         self.proj = nn.Sequential(nn.Linear(d_img, d), nn.GELU(), nn.Linear(d, d))
         self.view = nn.Embedding(2, d)
+        nn.init.zeros_(self.view.weight)   # the N(0,1) default made image tokens 8-33x word-vector size: fp16 inf on T4
+        self.register_buffer("e_rms", emb.detach().float().pow(2).mean().sqrt())
 
     def prefix(self, f, p_ids):
         """f (B, 2, P, 768) -> embeddings of [view-1 tokens, view-2 tokens, prompt]: (B, 2P + Lp, d)."""
         with amp():
             vis = (self.proj(f) + self.view.weight[None, :, None, :]).flatten(1, 2)
+        vis = F.rms_norm(vis.float(), (vis.shape[-1],)) * self.e_rms   # image tokens at word-vector scale, always
         e = self.lm.get_input_embeddings()(p_ids.expand(len(f), -1))
         return torch.cat([vis.to(e.dtype), e], 1)
 
@@ -275,6 +279,8 @@ def build_writer(sft_dir=None):
         DECODER, dtype=torch.float16 if CUDA and PRECISION == "fp16" else torch.float32).to(DEV)
     if sft_dir:
         lm = PeftModel.from_pretrained(lm, str(sft_dir)).merge_and_unload()
+    # SFT at batch 16 x ~440 tokens needed more than a T4's 14.5 GB; recomputing activations costs ~1/3 more compute
+    lm.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     lm = get_peft_model(lm, LoraConfig(r=LORA_R, lora_alpha=2 * LORA_R, lora_dropout=0.0, target_modules="all-linear",
                                        task_type="CAUSAL_LM"))
     w = Writer(lm).to(DEV)

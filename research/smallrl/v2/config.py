@@ -60,6 +60,7 @@ class Config:
     # rejection-sampling baseline
     rft_samples: int
     rft_keep: float
+    radgraph_model: str   # "radgraph" fits a 15 GB card; "radgraph-xl" does not
     # guards
     guard_length: float  # penalty when a report exceeds this multiple of the reference length
     audit: bool          # log the hacking curves (reward, length, entity count)
@@ -100,6 +101,7 @@ def load() -> Config:
         n_boot=_int("N_BOOT", 20 if smoke else 1000),
         rft_samples=_int("RFT_SAMPLES", 2 if smoke else 6),
         rft_keep=_float("RFT_KEEP", 0.5),
+        radgraph_model=_str("RADGRAPH_MODEL", "radgraph"),
         guard_length=_float("GUARD_LENGTH", 1.6),
         audit=_bool("AUDIT", True),
     )

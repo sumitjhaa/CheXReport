@@ -1,8 +1,10 @@
 """Can a T4 (fp16, no bf16) train each decoder, and at what cost? One decoder and precision per process.
 
 The M0 spike saw SmolLM2-360M turn inf at layer 30 on a T4 in fp16, with fp16 and with fp32 weights. The same
-model stays finite in fp16 on Apple's GPU, and its fp32 peaks are ~20k (fp16 max 65,504). Suspect: cuBLAS summing
-partial products in fp16, which PyTorch allows by default (allow_fp16_reduced_precision_reduction).
+model stays finite in fp16 on Apple's GPU, and its fp32 peaks are ~20k (fp16 max 65,504). First suspect: cuBLAS
+summing partial products in fp16 (allow_fp16_reduced_precision_reduction). T4 run 1 (2026-12-09) refuted it: in fp32
+the visual prefix gave 83,047. The N(0,1) view vector made image tokens 8-33x the word vectors' scale, and the Mac
+reproduces this with the same seed. Fixed in smallrl.Writer (zero init, image tokens RMS-scaled to word vectors).
 
 Parent (no PROBE_CHILD): runs every decoder x config below as a child and writes results.json after each.
 Child: PROBE_CHILD=1 DECODER=... PRECISION=fp16|fp32w|fp32 NO_FP16_REDUCTION=0|1 fp16_probe.py FEATS.pt OUT.json
@@ -30,7 +32,7 @@ import smallrl  # noqa: E402
 FP16_MAX = 65504.0
 N_REPORTS = 16
 DECODERS = ["HuggingFaceTB/SmolLM2-360M", "Qwen/Qwen3-0.6B-Base", "Qwen/Qwen3-1.7B-Base"]
-CONFIGS = [("fp16", "0"), ("fp16", "1"), ("fp32w", "1"), ("fp32", "0")]   # (PRECISION, NO_FP16_REDUCTION)
+CONFIGS = [("fp16", "0"), ("fp32w", "0")]   # (PRECISION, NO_FP16_REDUCTION); run 1 also tried fp16 reduction off, and fp32
 
 
 def forward_probe(w, tok, p_ids, feats, reports):
@@ -64,7 +66,7 @@ def forward_probe(w, tok, p_ids, feats, reports):
                 t = torch.tensor([x + [pad] * (n - len(x)) for x in ids], device=dev)
                 m = (torch.arange(n, device=dev)[None] < torch.tensor([len(x) for x in ids], device=dev)[:, None]).long()
                 pre = w.prefix(feats[:len(ids)].to(dev), p_ids)
-                lm(inputs_embeds=torch.cat([pre, emb_of(t)], 1),
+                lm(inputs_embeds=torch.cat([pre, emb_of(t)], 1), logits_to_keep=1,
                    attention_mask=torch.cat([torch.ones(pre.shape[:2], dtype=torch.long, device=dev), m], 1))
             for i, r in enumerate(reports[:N_REPORTS] if mode != "padded_batch" else []):
                 ids = tok(r, add_special_tokens=False, return_tensors="pt").input_ids.to(dev)
@@ -73,10 +75,10 @@ def forward_probe(w, tok, p_ids, feats, reports):
                 else:
                     ids = torch.cat([ids, eos], 1) if mode == "eos_run" else ids
                     emb = torch.cat([w.prefix(feats[i:i + 1].to(dev), p_ids), emb_of(ids)], 1)
-                lm(inputs_embeds=emb)
+                lm(inputs_embeds=emb, logits_to_keep=1)
         finite = [v for v in peak.values() if v < float("inf")]
         out[mode] = {"first_nonfinite": first_bad[0] if first_bad else None, "max_finite": round(max(finite, default=0)),
-                     "over_fp16": {k: round(v) for k, v in peak.items() if v > FP16_MAX}}
+                     "over_fp16": {k: round(v) if v < float("inf") else "inf" for k, v in peak.items() if v > FP16_MAX}}
     for h in handles:
         h.remove()
     return out
