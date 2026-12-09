@@ -1,5 +1,7 @@
 # CheXReport: study notes on three chest X-ray papers
 
+**Start here for navigation:** [INDEX.md](INDEX.md) — the full index of plans, papers, code and tests.
+
 Three papers by **Saurabh Agarwal, K. V. Arya and Yogesh Kumar Meena**, explained from zero, with intuition and pictures, alongside their PDFs and the code that exists for them.
 
 ## Start here
