@@ -9,7 +9,7 @@ Steps 1–3 cost no GPU time.
 
 | | |
 |---|---|
-| Files | `enhancements-2026-12/*`, `knowledge/nodes/third-paper-round-6.md`, `knowledge/INDEX.md`, `PROGRESS.md` |
+| Files | `enhancements/*`, `knowledge/nodes/third-paper-round-6.md`, `knowledge/INDEX.md`, `PROGRESS.md` |
 | Check | every link in the folder resolves; `PROGRESS.md` is under 30 lines |
 
 ## Step 2 — Settle the T4 precision question (one Kaggle run)

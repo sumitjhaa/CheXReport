@@ -6,8 +6,8 @@ summing partial products in fp16 (allow_fp16_reduced_precision_reduction). T4 ru
 the visual prefix gave 83,047. The N(0,1) view vector made image tokens 8-33x the word vectors' scale, and the Mac
 reproduces this with the same seed. Fixed in smallrl.Writer (zero init, image tokens RMS-scaled to word vectors).
 
-Parent (no PROBE_CHILD): runs every decoder x config below as a child and writes results.json after each.
-Child: PROBE_CHILD=1 DECODER=... PRECISION=fp16|fp32w|fp32 NO_FP16_REDUCTION=0|1 fp16_probe.py FEATS.pt OUT.json
+Parent (no PROBE_CHILD): runs each of RUNS below as a child and writes results.json after each.
+Child: PROBE_CHILD=1 DECODER=... PRECISION=fp16|fp32w|fp32 fp16_probe.py FEATS.pt OUT.json
   1. forward: largest |value| per sublayer, first non-finite sublayer, for four inputs:
      text (prompt + report), visual (RAD-DINO prefix, random projector), eos_run (visual + report + 40 end-of-text
      tokens, as a finished row sees while others still sample), padded_batch (16 right-padded reports, as in SFT);
@@ -31,8 +31,10 @@ import smallrl  # noqa: E402
 
 FP16_MAX = 65504.0
 N_REPORTS = 16
-DECODERS = ["HuggingFaceTB/SmolLM2-360M", "Qwen/Qwen3-0.6B-Base", "Qwen/Qwen3-1.7B-Base"]
-CONFIGS = [("fp16", "0"), ("fp32w", "0")]   # (PRECISION, NO_FP16_REDUCTION); run 1 also tried fp16 reduction off, and fp32
+# (DECODER, PRECISION). Run 1 also tried fp16 with cuBLAS's fp16 reduction off: no effect. SmolLM2 still peaks at
+# 60-80k in fp32 with word-scale image tokens (3 seeds), so on a T4 it can only run in fp32.
+RUNS = [("Qwen/Qwen3-0.6B-Base", "fp16"), ("Qwen/Qwen3-0.6B-Base", "fp32w"), ("Qwen/Qwen3-1.7B-Base", "fp16"),
+        ("HuggingFaceTB/SmolLM2-360M", "fp32")]
 
 
 def forward_probe(w, tok, p_ids, feats, reports):
@@ -85,13 +87,11 @@ def forward_probe(w, tok, p_ids, feats, reports):
 
 
 def child(feats_path, out_path):
-    torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = os.environ.get("NO_FP16_REDUCTION") != "1"
     data = torch.load(feats_path, weights_only=True)
     studies = [{"uid": f"s{i}", "report": r} for i, r in enumerate(data["reports"])]
     feats = {s["uid"]: data["feats"][i] for i, s in enumerate(studies)}
     splits = {"train": studies, "val": studies[:32]}
-    res = {"decoder": smallrl.DECODER, "precision": smallrl.PRECISION,
-           "fp16_reduction_allowed": torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction}
+    res = {"decoder": smallrl.DECODER, "precision": smallrl.PRECISION}
     save = lambda: Path(out_path).write_text(json.dumps(res, indent=1, default=str))  # noqa: E731
     torch.manual_seed(0)
     w, tok, p_ids = smallrl.build_writer()
@@ -116,11 +116,11 @@ def child(feats_path, out_path):
 def parent(feats_path):
     out_dir, results = smallrl.OUT_DIR, {}
     out_dir.mkdir(parents=True, exist_ok=True)
-    for dec in DECODERS:
-        for prec, nored in CONFIGS:
-            key = f"{dec} | {prec} | no_fp16_reduction={nored}"
-            out = out_dir / f"probe_{dec.split('/')[-1]}_{prec}_{nored}.json"
-            env = {**os.environ, "PROBE_CHILD": "1", "DECODER": dec, "PRECISION": prec, "NO_FP16_REDUCTION": nored,
+    for dec, prec in RUNS:
+        if True:
+            key = f"{dec} | {prec}"
+            out = out_dir / f"probe_{dec.split('/')[-1]}_{prec}.json"
+            env = {**os.environ, "PROBE_CHILD": "1", "DECODER": dec, "PRECISION": prec,
                    "RL_STEPS": os.environ.get("RL_STEPS", "2"), "ALGO": "dapo", "REWARD": "chexbert+radgraph"}
             t0 = time.time()
             try:

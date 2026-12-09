@@ -14,8 +14,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCES = ["enhancements-2026-12/2-RESEARCH-LOG.md", "enhancements-2026-12/6-ROUND-7.md",
-           "enhancements-2026-12/7-ROUND-8.md"]
+SOURCES = ["enhancements/2-RESEARCH-LOG.md", "enhancements/6-ROUND-7.md",
+           "enhancements/7-ROUND-8.md"]
 OUT = ROOT / "knowledge/papers/INVENTORY.md"
 # [Name](https://arxiv.org/abs/2402.03300) rest-of-row
 ROW = re.compile(r"\[([^\]]+)\]\(https?://arxiv\.org/(?:abs|html|pdf)/([0-9]{4}\.[0-9]{4,5})[^)]*\)(.*)")

@@ -1,6 +1,6 @@
 # Round 6 (2026-12-09): the 48-paper audit, and what it changes
 
-**Where it is.** All of it is in `enhancements-2026-12/`: `README.md` (index), `1-GAP-AUDIT.md`,
+**Where it is.** All of it is in `enhancements/`: `README.md` (index), `1-GAP-AUDIT.md`,
 `2-RESEARCH-LOG.md` (48 papers), `3-TECHNIQUE-MATRIX.md`, `4-MEMO.md`, `5-PLAN.md`.
 
 **How this is known.** The 48 papers were found on the web and read at their abstract or HTML page on
@@ -14,7 +14,7 @@ trained or run in this round.**
    smallest GRPO-era systems are 2B (BoxMed-RL) and 3B (OraPO, RadHiera, DiTPO, EditGRPO, UR²-MLLM). **But
    a sub-1B RL generator does exist**: CXRMate-RRG24 and CXRMate-ED, both 0.2B, both SCST-trained, with
    CheXbert-F1 59.18 / RadGraph-F1 29.46 and GREEN 0.327. So the claim is "the new objectives are untested
-   at this size", not "no RL below 1B". See `enhancements-2026-12/8-ROUND-9.md`.
+   at this size", not "no RL below 1B". See `enhancements/8-ROUND-9.md`.
 2. **The reward should change.** Set-distance rewards (SDR, 2606.00440) beat token/entity F1 by +6.80
    BERTScore / +7.82 RadGraph / +4.45 CheXbert relative, and exact-match GRPO scored **below SFT** at 2B.
 3. **Two papers say RL may not work at 0.6B.** S-GRPO (2504.20834) found full-token GRPO under LoRA failed
@@ -34,7 +34,7 @@ trained or run in this round.**
 
 ## Round 7 (second sweep, same day)
 
-`enhancements-2026-12/6-ROUND-7.md`: 30 more items on cheap RL hardware, reward hacking, preference
+`enhancements/6-ROUND-7.md`: 30 more items on cheap RL hardware, reward hacking, preference
 baselines, test-time selection, metric validity, data traps, priors and fairness. Six findings:
 
 1. **The T4 has a 2026 answer.** QeRL fits 7B RL in 5.9 GB with NF4 weights; Unsloth ran Qwen3-4B GRPO on
@@ -50,7 +50,7 @@ CheXpert-F1 caused policy collapse. Log training reward, held-out judge, length 
 
 ## Round 8 (third sweep, same day) — the statistics problem
 
-`enhancements-2026-12/7-ROUND-8.md`: 32 items on seed variance, simple baselines, decoding, merging and
+`enhancements/7-ROUND-8.md`: 32 items on seed variance, simple baselines, decoding, merging and
 the newest objectives. The headline finding:
 
 1. **Seed noise is bigger than the method ranking.** A 30-run, 10-seed-per-method study found run-to-run

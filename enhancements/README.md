@@ -20,6 +20,9 @@ It reads them, audits them, and adds the newest literature.
 | 5 | [`5-PLAN.md`](5-PLAN.md) | The work in order, with the file each step touches. |
 | 6 | [`6-ROUND-7.md`](6-ROUND-7.md) | The second sweep: cheap-RL hardware, reward hacking, preference baselines, test-time selection, metric validity, data traps, priors and fairness. |
 | 7 | [`7-ROUND-8.md`](7-ROUND-8.md) | The third sweep: seed variance and the random-reward control, simple baselines, decoding-time gains, merging, and the newest objectives. **Read §1 first — it changes the study design.** |
+| 8 | [`8-ROUND-9.md`](8-ROUND-9.md) | The fourth sweep: correction to the "no RL under 1B" claim, negation/laterality/structured-choice gaps. |
+| 9 | [`9-ROADMAP-PIPELINE.md`](9-ROADMAP-PIPELINE.md) | The roadmap and pipeline: goal, stages, techniques coded vs planned, Kaggle plan, order of work. |
+| 10 | [`10-ARCHITECTURE.md`](10-ARCHITECTURE.md) | The full end-to-end architecture: data flow, components, RL loop, config knobs, jargon glossary. |
 
 ## The one-screen result
 

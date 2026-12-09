@@ -53,3 +53,28 @@ def test_floors(nb):
               "test": [{"uid": 3, "report": "?"}]}
     floors = nb["floor_reports"](feats, splits)
     assert floors["nearest_neighbour"] == ["A"] and floors["most_common"] == ["B"]
+
+
+def test_image_tokens_sit_at_word_vector_scale(nb):
+    """Image tokens are RMS-scaled to the LM's word vectors, whatever the projector does. Unscaled, a N(0,1) view
+    vector made them 8-33x larger, and SmolLM2's activations then overflowed fp16 on a T4."""
+    class TinyLM(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.emb = torch.nn.Embedding(50, 16)
+            torch.nn.init.normal_(self.emb.weight, std=0.03)
+
+        def get_input_embeddings(self):
+            return self.emb
+
+    torch.manual_seed(0)
+    w = nb["Writer"](TinyLM(), d_img=8)
+    assert torch.all(w.view.weight == 0)
+    w.proj[2].weight.data *= 100.0                       # a projector that has drifted far from word scale
+    f = torch.randn(3, 2, 4, 8) * 7
+    out = w.prefix(f, torch.tensor([[1, 2]]))
+    assert out.shape == (3, 2 * 4 + 2, 16)
+    vis_rms = out[:, :8].pow(2).mean(-1).sqrt()          # per image token
+    word_rms = w.lm.emb.weight.pow(2).mean().sqrt()
+    assert torch.allclose(vis_rms, word_rms.expand_as(vis_rms), rtol=1e-3)
+    assert torch.equal(out[:, 8:], w.lm.emb(torch.tensor([[1, 2]])).expand(3, -1, -1))   # prompt untouched
