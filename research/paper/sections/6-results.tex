@@ -1,0 +1,154 @@
+\section{Results}
+\label{sec:results}
+% Every \tbd below is filled by the evaluation scripts from D_test, run once. Never type a number by hand.
+% Write the prose of this section only after the tables are filled: each paragraph states what was found against H1-H4.
+
+\subsection{Existing generators lose decisions (E1, E1b)}
+
+Table~\ref{tab:e1} reports the actionability gap of existing generators. Clinical metrics and decision agreement correlate at $\rho=\tbd$ per report. In the attribute-flip test (Table~\ref{tab:e1b}), $\Rdec$ detects \tbd\% of flips, against \tbd\% for CheXbert.
+
+\begin{table*}[t]
+\centering
+\caption{E1: the actionability gap $\Delta$ (lower is better) and urgent-action recall of existing generators on $D_{\mathrm{test}}$, next to held-out clinical metrics. $\rho$: per-report Spearman correlation between GREEN and decision agreement. $\dagger$ uses prior studies.}
+\label{tab:e1}
+\footnotesize
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Model & Params & GREEN$\uparrow$ & CRIMSON$\uparrow$ & RaTEScore$\uparrow$ & $\Delta\downarrow$ & Urgent recall$\uparrow$ & $\rho$ \\
+\midrule
+RL-ACRGNet (re-implemented)~\cite{meena2026rlacrgnet} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+MAIRA-2~\cite{bannur2024maira2} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+CheXagent~\cite{chen2024chexagent} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+LLaVA-Rad~\cite{chaves2024llavarad} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+MedGemma~\cite{medgemma2026} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+CXRMate-2$^\dagger$~\cite{cxrmate2_2026} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\sys-SFT (ours) & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\midrule
+Radiologist report (ceiling) & -- & -- & -- & -- & 0 & \tbd & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{E1b: share of 200 attribute flips that change each score in the right direction.}
+\label{tab:e1b}
+\footnotesize
+\begin{tabular}{@{}lc@{}}
+\toprule
+Score & Flips detected (\%) \\
+\midrule
+CheXbert labels~\cite{smit2020chexbert} & \tbd \\
+RadGraph-F1~\cite{jain2021radgraph} & \tbd \\
+GREEN~\cite{ostmeier2024green} & \tbd \\
+$\Rdec$ (ours) & \tbd \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Decision-aware RL closes the gap (E2)}
+
+Table~\ref{tab:e2}. Against GRPO with $\Rclin$ alone, adding $\Rdec$ changes $\Delta$ by \tbd{} and urgent-action recall by \tbd{}, with GREEN within \tbd{} (H1). $\Rclin$ alone closes \tbd\% of the gap left by SFT (H2). The auxiliary action head reaches $\Delta=\tbd$, so the reward, and not merely the labels, accounts for \tbd{} of the gain.
+
+\begin{table*}[t]
+\centering
+\caption{E2: writers on $D_{\mathrm{test}}$. Clinical metrics are held out from every reward. Length-matched results are in the appendix.}
+\label{tab:e2}
+\footnotesize
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Writer & GREEN$\uparrow$ & CRIMSON$\uparrow$ & RaTEScore$\uparrow$ & CheXbert-F1$\uparrow$ & BLEU-4$\uparrow$ & $\Delta\downarrow$ & Urgent recall$\uparrow$ & Words \\
+\midrule
+SFT & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+SFT + auxiliary action head & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+GRPO, $\Rclin$ & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\quad $+\Rdec$ & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\quad $+\Rimg$ & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\quad $+$prefix restarts (\sys) & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{\Rxs (E3)}
+
+Table~\ref{tab:e3}. The GRPO adapter reaches weighted $F_\beta=\tbd$ on signed text and \tbd{} on drafts (H3). The image-only head reaches \tbd{}. The forbidden-class rate is \tbd.
+
+\begin{table}[t]
+\centering
+\caption{E3: next steps against written labels. Ref.: stripped reference text; Draft: stripped \sys draft.}
+\label{tab:e3}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Method & Input & $F_{\beta,w}\uparrow$ & Urgent rec.$\uparrow$ & Attr.$\uparrow$ & Evid.$\uparrow$ \\
+\midrule
+Rule baseline & Ref. & \tbd & \tbd & \tbd & -- \\
+Zero-shot LLM & Ref. & \tbd & \tbd & \tbd & \tbd \\
+Image-side head & image & \tbd & \tbd & -- & -- \\
+SFT adapter & Ref. & \tbd & \tbd & \tbd & \tbd \\
+SFT adapter & Draft & \tbd & \tbd & \tbd & \tbd \\
+GRPO adapter & Ref. & \tbd & \tbd & \tbd & \tbd \\
+GRPO adapter & Draft & \tbd & \tbd & \tbd & \tbd \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Guarantees hold and are useful (E4)}
+
+Table~\ref{tab:e4}. Across 100 re-splits, the worst per-class miss rate is \tbd{} (target $\alpha_a$, H4). The routing gate sends \tbd\% of studies to the small writer, with a decision loss of \tbd{} on those studies. Without recalibration, the worst miss rate on CheXpert Plus rises to \tbd.
+
+\begin{table}[t]
+\centering
+\caption{E4: per-class miss rates of the action-level conformal layer (mean $\pm$ s.d.\ over 100 re-splits), and routing.}
+\label{tab:e4}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Class & $n_a$ & $\alpha_a$ & Miss rate & Mean $|C|$ \\
+\midrule
+$A_1$ urgent & \tbd & 0.05 & \tbd & \multirow{8}{*}{\tbd} \\
+$A_2$ repeat & \tbd & \tbd & \tbd & \\
+$A_3$ views & \tbd & \tbd & \tbd & \\
+$A_4$ CT & \tbd & \tbd & \tbd & \\
+$A_5$ other imaging & \tbd & \tbd & \tbd & \\
+$A_6$ tests & \tbd & \tbd & \tbd & \\
+$A_7$ prior & \tbd & \tbd & \tbd & \\
+$A_8$ referral & \tbd & \tbd & \tbd & \\
+\midrule
+\multicolumn{3}{@{}l}{Worst class, simultaneous version} & \tbd & \\
+\multicolumn{3}{@{}l}{Routed share / decision loss on routed} & \multicolumn{2}{c}{\tbd{} / \tbd} \\
+\multicolumn{3}{@{}l}{Deferral rate} & \multicolumn{2}{c}{\tbd} \\
+\multicolumn{3}{@{}l}{CheXpert Plus, worst class, no recalibration} & \multicolumn{2}{c}{\tbd} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablations, image control and cost (E5, E5b, E6)}
+
+Table~\ref{tab:e5}. With a blank image, $\Delta$ rises from \tbd{} to \tbd{} (E5b). The system runs at \tbd{} seconds per report with \tbd\,GB peak memory (E6).
+
+\begin{table}[t]
+\centering
+\caption{E5: one change at a time from the full \sys writer; E5b: image ablation.}
+\label{tab:e5}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Choice & Variant & $\Delta\downarrow$ & Urgent rec.$\uparrow$ & GREEN$\uparrow$ \\
+\midrule
+Weights $w$ & uniform & \tbd & \tbd & \tbd \\
+$\kappa$ & 0.5 & \tbd & \tbd & \tbd \\
+Reader & co-trained & \tbd & \tbd & \tbd \\
+LoRA rank & 1 / 8 & \tbd & \tbd & \tbd \\
+Experts & learned router (4) & \tbd & \tbd & \tbd \\
+Encoder & DINOv3 / DenseNet & \tbd & \tbd & \tbd \\
+Ratio & sequence-level & \tbd & \tbd & \tbd \\
+Inference & decision best-of-$N$ & \tbd & \tbd & \tbd \\
+\midrule
+Image (E5b) & blank / shuffled & \tbd & \tbd & \tbd \\
+\bottomrule
+\end{tabular}
+\end{table}

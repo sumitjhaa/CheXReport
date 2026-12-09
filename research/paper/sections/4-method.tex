@@ -1,0 +1,281 @@
+\section{\sys}
+\label{sec:method}
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=5mm and 7mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=10mm, inner sep=3pt},
+  int/.style={box, dashed},
+  gate/.style={box, fill=gray!12},
+  arr/.style={-{Stealth[length=2mm]}, semithick},
+  lab/.style={font=\scriptsize, midway, fill=white, inner sep=1pt}]
+% row 1: image to draft
+\node[box] (cxr) {Chest X-ray\\+ indication};
+\node[box, right=of cxr] (enc) {Frozen RAD-DINO\\patch tokens, cached};
+\node[int, right=of enc] (head) {Image-side\\action head $h$\\(internal)};
+\node[gate, right=of head] (route) {Routing gate\\(Prop.~\ref{prop:route})};
+\node[box, right=10mm of route, yshift=8mm] (small) {Small writer\\0.8B};
+\node[box, right=10mm of route, yshift=-8mm] (main) {Main writer\\2B + report LoRA};
+\node[box, right=10mm of main, yshift=8mm] (draft) {Draft\\report};
+% row 2: signed text to next steps, right to left
+\node[box, below=14mm of draft] (sign) {Radiologist\\edits and signs};
+\node[box, left=of sign] (adapter) {Next-step adapter\\same base + next-step LoRA\\reads $\strip(\text{signed text})$ only};
+\node[gate, left=of adapter] (conf) {Action-level\\conformal sets $C(x)$\\(Prop.~\ref{prop:miss})};
+\node[box, left=of conf] (out) {Next steps with evidence\\sentence, urgency, interval\\$\rightarrow$ clinician approves};
+\node[box, below=5mm of conf, font=\scriptsize] (flag) {urgent flag if $A_1\in C(x)$; defer if $|C(x)|>c_{\max}$};
+\draw[arr] (cxr) -- (enc);
+\draw[arr] (enc) -- (head);
+\draw[arr] (head) -- (route);
+\draw[arr] (route) -- node[lab]{certified routine} (small);
+\draw[arr] (route) -- node[lab]{otherwise} (main);
+\draw[arr] (small) -- (draft);
+\draw[arr] (main) -- (draft);
+\draw[arr] (draft) -- (sign);
+\draw[arr] (sign) -- (adapter);
+\draw[arr] (adapter) -- (conf);
+\draw[arr] (conf) -- (out);
+\draw[arr] (conf) -- (flag);
+\end{tikzpicture}}
+\caption{\sys at deployment. Both writers read the cached image tokens. The image-side action head is used only inside the system (routing and an optional best-of-$N$) and is never shown to clinicians. The next-step adapter reads only text the radiologist has signed, with the recommendation and communication sentences removed. The radiologist's own recommendation, if any, is shown beside the adapter's for comparison.}
+\label{fig:system}
+\end{figure*}
+
+\subsection{Overview}
+
+\sys has four parts that share one frozen backbone (Fig.~\ref{fig:system}):
+\begin{itemize}
+\item a \textbf{writer}, trained with decision-aware group RL (Secs.~\ref{sec:writer}--\ref{sec:prefix});
+\item a \textbf{next-step adapter}, trained with verifiable rewards (Sec.~\ref{sec:adapter});
+\item an \textbf{action-level conformal layer}, which certifies the next-step sets and routes routine studies (Sec.~\ref{sec:conformal});
+\item a \textbf{small writer}, for studies the routing gate certifies as routine.
+\end{itemize}
+Table~\ref{tab:lineage} maps each block of RL-ACRGNet to its counterpart.
+
+\begin{table}[t]
+\centering
+\caption{From RL-ACRGNet~\cite{meena2026rlacrgnet} to \sys.}
+\label{tab:lineage}
+\footnotesize
+\begin{tabular}{@{}p{2.6cm}p{5.3cm}@{}}
+\toprule
+RL-ACRGNet & \sys \\
+\midrule
+DenseNet (ImageNet), frozen, one pooled vector & RAD-DINO~\cite{perezgarcia2024raddino}, frozen, patch tokens, cached once \\
+Two LSTMs & 2B decoder with LoRA experts~\cite{hu2021lora} \\
+Reward network $r_1$ (image--report match) & Kept as $\Rimg$, one term of four \\
+$r_2$: BLEU, METEOR, ROUGE-L & Removed from the reward; replaced by RadGraph-F1 ($\Rclin$) and $\Rdec$; BLEU is reported only for comparison \\
+Value network & Group baseline (no critic)~\cite{shao2024deepseekmath} \\
+Curriculum: last words first & Reference-prefix restarts for groups in which every draft fails \\
+Lookahead beam search & Decision-consistent best-of-$N$ (ablation) \\
+-- & Next-step adapter; action-level conformal layer; small writer \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Backbone and writers}
+\label{sec:writer}
+
+\textbf{Image encoder.} Radiographs are encoded once by a frozen RAD-DINO encoder~\cite{perezgarcia2024raddino}, and the patch tokens are cached, as RL-ACRGNet cached its CNN features. Patch tokens replace RL-ACRGNet's single pooled vector, because pooled embeddings discard small-lesion signal: for nodules, a linear probe on RAD-DINO reaches an AUC of 0.836 from the class token and 0.964 from patch-local features~\cite{muthyala2026smalllesion}. MultiFusionNet fused features from several depths for the same reason~\cite{agarwal2024multifusionnet}.
+
+\textbf{Main writer.} A trained projector maps the tokens into a 2B-parameter decoder. The decoder is adapted by a \emph{report} LoRA expert, and the next-step module is a second LoRA expert on the same frozen base. These two experts are the default mixture of experts. A learned router over four experts is an ablation.
+
+\textbf{Small writer.} A 0.8B decoder with the same projector design. It is trained by SFT on routine studies, then by sequence-level distillation from the RL-trained main writer.
+
+\textbf{Image-side action head.} $h(x)\in[0,1]^8$ is an attention-pooling classifier on the cached tokens, trained on written labels. Two alternatives come from our earlier classifiers and are ablated: multi-depth feature fusion~\cite{agarwal2024multifusionnet}, and an optimised extreme learning machine, whose closed-form training makes refitting at a new site cheap~\cite{agarwal2024cnnoelmnet}. It is internal: it drives the routing gate and the optional best-of-$N$, and it is the image-only baseline of the next-step experiments.
+
+\subsection{Decision-aware group RL for the writer}
+\label{sec:writer-rl}
+
+After SFT, the writer $\pi_\theta$ samples $G=8$ drafts $o_1,\dots,o_G$ per study and is updated without a critic. Table~\ref{tab:rewards} lists the reward terms and the metrics held out from the reward.
+
+\begin{table}[t]
+\centering
+\caption{Writer reward terms and held-out metrics (the reward firewall). Metrics used in the reward are never headline results.}
+\label{tab:rewards}
+\footnotesize
+\begin{tabular}{@{}p{2.2cm}p{4.3cm}c@{}}
+\toprule
+Term & What it checks & In reward \\
+\midrule
+$\Rclin$: RadGraph-F1~\cite{jain2021radgraph} & findings: entities and relations & yes \\
+$\Rdec$ (Eq.~\ref{eq:rdec}) & the same decision as the reference & yes (new) \\
+$\Rimg$ & RL-ACRGNet's $r_1$: image--report match & yes \\
+Guard & length ratio; required sections present & yes \\
+\midrule
+\multicolumn{3}{@{}p{8.4cm}@{}}{\emph{Held out:} GREEN~\cite{ostmeier2024green}, CRIMSON~\cite{baharoon2026crimson}, RaTEScore~\cite{zhao2024ratescore}, CheXbert-F1~\cite{smit2020chexbert}, the gap $\Delta$ with $\ell_E$; BLEU, METEOR and ROUGE-L for comparison only.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{$\Rimg$, kept from RL-ACRGNet.} An image embedding and a report embedding are trained with RL-ACRGNet's bidirectional ranking loss~\cite{meena2026rlacrgnet,ren2017embedreward}, here on the cached patch tokens. $\Rimg$ is their cosine similarity.
+
+\textbf{Per-term group normalisation.} Four rewards on different scales are normalised separately within the group and then summed~\cite{gdpo2026}:
+\begin{equation}
+A_i=\sum_{k}\frac{r_{ik}-\operatorname{mean}_j r_{jk}}{\operatorname{std}_j r_{jk}+\epsilon}.
+\label{eq:gdpo}
+\end{equation}
+\begin{itemize}
+\item A term on which every draft scores the same contributes nothing.
+\item Normalising only the summed reward, as GRPO does, lets a term with a large spread drown out the others. With Eq.~\ref{eq:gdpo}, a single missed urgent action moves $\Rdec$ by only $0.21$, yet still yields a full-size advantage.
+\end{itemize}
+
+\textbf{Policy loss.} We use a token-level clipped surrogate~\cite{yu2025dapo,liu2025drgrpo}:
+\begin{multline}
+\mathcal{J}(\theta)=\mathbb{E}\Bigg[\frac{1}{\sum_i|T_i|}\sum_{i=1}^{G}\sum_{t\in T_i}\min\big(\rho_{i,t}A_i,\\
+\operatorname{clip}(\rho_{i,t},1-\varepsilon_{\mathrm{lo}},1+\varepsilon_{\mathrm{hi}})A_i\big)\Bigg]
+-\beta\,D_{\mathrm{KL}}\!\left(\pi_\theta\,\|\,\pi_{\mathrm{SFT}}\right),
+\label{eq:loss-pg}
+\end{multline}
+where $\rho_{i,t}$ is the probability ratio between $\pi_\theta$ and the sampling policy for token $t$ of draft $i$, and $T_i$ is the set of token positions the loss covers.
+\begin{itemize}
+\item Token-level aggregation removes GRPO's length bias, which matters here because response length alone predicts hallucination~\cite{hallucxr2026}.
+\item The clip-higher bound $\varepsilon_{\mathrm{hi}}>\varepsilon_{\mathrm{lo}}$ counters entropy collapse into boilerplate normal reports.
+\item The top-$p$ mask used at sampling time is reapplied when ratios are computed~\cite{deepseekv32}.
+\item RL batches are stratified by written action label, so actionable studies are not drowned out by normal ones~\cite{lu2026ditpo}.
+\end{itemize}
+
+\textbf{Reward gaming and its guards.}
+\begin{itemize}
+\item \emph{Appending advice to earn $\Rdec$.} The reader sees only stripped text.
+\item \emph{Over-calling with alarming text.} The invention term of Eq.~\ref{eq:loss}, $\Rclin$'s penalty for invented findings, and held-out CRIMSON.
+\item \emph{Drifting into phrasing that fools the frozen reader.} A different evaluation reader, the KL term, and the fluency guard. Because the reader is trained on radiologists' text and then frozen, the writer is kept close to the language radiologists use~\cite{lee2019languagedrift,lazaridou2020multiagentcomm}.
+\end{itemize}
+
+\subsection{Reference-prefix restarts}
+\label{sec:prefix}
+
+On rare actionable studies, every draft in a group may miss the action. The group then carries no learning signal about it.
+
+\textbf{When a restart triggers.} A draft \emph{fails} if it misses an action the reference implies: $q_a\ge\tfrac12>p_a$ for some $a$. When all $G$ drafts fail, we resample the group from a prefix $y_{\le m}$ of the reference report, with $m=\lceil\lambda|y|\rceil$.
+
+\textbf{The schedule.} $\lambda$ decreases from $0.9$ to $0.3$ over training. Early restarts complete only the last words of the reference; later ones write most of the report. This is RL-ACRGNet's curriculum, used only where it is needed, and the modern form of off-policy guidance and prefix sampling~\cite{yan2025luffy,huang2025prefixrft}.
+
+\textbf{What the loss sees.}
+\begin{itemize}
+\item Rewards score the full text.
+\item In Eq.~\ref{eq:loss-pg}, $T_i$ covers only the generated continuation, never the prefix tokens.
+\item Prefixes come from training-split references only.
+\end{itemize}
+
+\subsection{Next-step adapter with verifiable rewards}
+\label{sec:adapter}
+
+\textbf{Input and output.} The adapter is the next-step LoRA expert on the shared base. It is text only. Its input is $\strip(t)$ for a report $t$, and its output is a JSON list of next steps:
+
+\begin{figure}[t]
+\footnotesize
+\begin{verbatim}
+{"next_steps": [
+ {"action": "urgent_communication",
+  "urgency": "now", "evidence": [1],
+  "reason": "ET tube tip 1 cm above carina"},
+ {"action": "repeat_radiograph",
+  "interval": "after repositioning",
+  "evidence": [1]}]}
+\end{verbatim}
+\caption{Next-step output for the reference report ``Endotracheal tube tip 1\,cm above the carina.'' Each action cites the sentence it rests on.}
+\label{fig:json}
+\end{figure}
+
+\textbf{Training.} SFT on $(\strip(y),z(y))$ pairs, then on writer drafts paired with their reference labels, so the adapter copes with imperfect text. Then GRPO, with Eq.~\ref{eq:gdpo} over the terms of Table~\ref{tab:rx-rewards}.
+
+\begin{table}[t]
+\centering
+\caption{Verifiable rewards of the next-step adapter. A sample that fails a gate gets the minimum of every term.}
+\label{tab:rx-rewards}
+\footnotesize
+\begin{tabular}{@{}p{1.4cm}p{4.5cm}p{1.6cm}@{}}
+\toprule
+Term & Check (code, no learned judge) & Kind \\
+\midrule
+Schema & the output parses & gate \\
+Forbidden & no medication or treatment class or wording & gate \\
+Actions & weighted $F_\beta$ with $\beta^2=3$ against $z(y)$ & main \\
+Attributes & urgency correct; interval within tolerance & partial \\
+Evidence & on the cited sentence alone, $\ell_a\ge\tfrac12$ & partial \\
+Guideline & unit-tested tube, pneumothorax and nodule rules & if a rule applies \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The action term.} With action weights $w_a$, $\mathrm{TP}_w=\sum_{a\in\hat S\cap S}w_a$, and $\mathrm{FN}_w$, $\mathrm{FP}_w$ defined likewise,
+\begin{equation}
+F_{\beta,w}=\frac{(1+\beta^2)\,\mathrm{TP}_w}{(1+\beta^2)\,\mathrm{TP}_w+\beta^2\,\mathrm{FN}_w+\mathrm{FP}_w},
+\end{equation}
+where $\hat S$ is the set of predicted actions and $S$ the set of labelled ones. With $\beta^2=3$, a miss costs three times as much as a false alarm, matching $\kappa=0.75$. We set $F=1$ when both sets are empty.
+
+\textbf{No reward for abstaining.} Abstention is not rewarded, because rewarding it invites over-abstaining. Deciding when to defer is the conformal layer's job.
+
+\textbf{Deployment rule.} In clinician-facing use, the adapter reads only the radiologist-signed report, never the image or the draft.
+\begin{itemize}
+\item Every suggestion can be checked against text the clinician can see.
+\item It is stripped exactly as in training, so the adapter cannot simply copy what the radiologist already wrote.
+\item In research mode the adapter also runs on drafts. The difference between next steps from drafts and from signed text is itself a result (Sec.~\ref{sec:exp}).
+\end{itemize}
+
+\subsection{Action-level conformal layer}
+\label{sec:conformal}
+
+\textbf{Scores and thresholds.}
+\begin{itemize}
+\item \emph{Score.} For a study $x$, $s_a(x)$ is the fraction of $M$ sampled adapter outputs that include action $a$.
+\item \emph{Calibration positives.} $P_a=\{i\in D_{\mathrm{cal}}:z_a(y_i)=1\}$, with $n_a=|P_a|$, taken after every model is frozen.
+\item \emph{Threshold.} $\tau_a$ is the $k_a$-th smallest score in $P_a$ ($\tau_a=-\infty$ if $k_a=0$).
+\item \emph{Next-step set.} $C(x)=\{a:s_a(x)\ge\tau_a\}$.
+\end{itemize}
+Two choices of $k_a$ give two guarantees:
+\begin{align}
+k_a^{\mathrm{marg}}&=\lfloor (n_a+1)\alpha_a\rfloor,\label{eq:k}\\
+k_a^{\mathrm{sim}}&=\max\{k: F_{\mathrm{Bin}}(k-1;n_a,\alpha_a)\le\delta/|\A|\},\nonumber
+\end{align}
+where $F_{\mathrm{Bin}}(\cdot;n,\alpha)$ is the binomial CDF.
+
+\begin{proposition}[Per-class and worst-class miss control]
+\label{prop:miss}
+Assume all models are fixed before calibration.
+\begin{enumerate}
+\item[(i)] If the positives of class $a$ in $D_{\mathrm{cal}}$ and a test positive are exchangeable, then $k_a^{\mathrm{marg}}$ gives
+\[\Pr\big(a\notin C(X)\mid z_a=1\big)\le\frac{\lfloor(n_a+1)\alpha_a\rfloor}{n_a+1}\le\alpha_a .\]
+\item[(ii)] If they are i.i.d., then $k_a^{\mathrm{sim}}$ gives, with probability at least $1-\delta$ over $D_{\mathrm{cal}}$, a miss rate $\Pr(a\notin C(X)\mid z_a=1,D_{\mathrm{cal}})\le\alpha_a$ for \emph{every} $a\in\A$ simultaneously. This holds under any dependence between classes.
+\end{enumerate}
+\end{proposition}
+
+The proof (Appendix~\ref{app:proofs}) uses ranks for (i), and for (ii) a binomial tail with a union bound. Ties among sampled frequencies make both bounds conservative but do not break them. Actions co-occur, so product-form (\v{S}id\'ak) corrections, which assume independence, are not used.
+
+\textbf{How many positives each class needs.} A guarantee is informative only with enough positives in each class:
+\begin{itemize}
+\item (i) needs $n_a\ge 1/\alpha_a-1$: 19 at $\alpha_a=0.05$;
+\item (ii) needs $(1-\alpha_a)^{n_a}\le\delta/|\A|$: 86 at $\alpha_a=0.05$, $\delta=0.1$, $|\A|=8$.
+\end{itemize}
+Classes with fewer positives are merged before calibration (Sec.~\ref{sec:exp}). This extends our worst-class analysis~\cite{conformalworstclass} from single-label prediction to co-occurring actions.
+
+\textbf{Routing.} A study goes to the small writer only if it passes two checks:
+\begin{itemize}
+\item every class of the image-side head is below its threshold, $h_a(x)<\tau'_a$, with $\tau'_a$ calibrated as above on $h$'s scores;
+\item the study score is below a threshold, $\max_a h_a(x)<\tau_0$, with $\tau_0$ calibrated in the same way, at level $\alpha_0$, on the studies of $D_{\mathrm{cal}}$ that need any action ($z\neq0$).
+\end{itemize}
+
+\begin{proposition}[Routing]
+\label{prop:route}
+Under the assumptions of Prop.~\ref{prop:miss}(i),
+\begin{gather*}
+\Pr(\text{routed}\mid z_a=1)\le\alpha_a\quad\text{for every } a,\\
+\Pr(\text{routed}\mid z\neq0)\le\alpha_0 .
+\end{gather*}
+\end{proposition}
+Proof: the routing event is contained in $\{h_a(X)<\tau'_a\}$ and in $\{\max_a h_a(X)<\tau_0\}$, so Prop.~\ref{prop:miss}(i) applies to each.
+
+\textbf{Flags and deferral.} If $A_1\in C(x)$, the radiologist is flagged. If $|C(x)|>c_{\max}$, with $c_{\max}$ fixed on the design split, the study is deferred to the radiologist.
+
+\textbf{What the guarantee does and does not say.}
+\begin{itemize}
+\item It is relative to radiologist-written action labels.
+\item It holds for data exchangeable with $D_{\mathrm{cal}}$: the same hospital and period. A new site, scanner or protocol needs recalibration on its own labelled sample.
+\item It says nothing about patient outcomes.
+\end{itemize}
+
+\subsection{Decision-consistent best-of-\texorpdfstring{$N$}{N}}
+
+RL-ACRGNet searched with a value network at inference. Our counterpart is optional, and is evaluated only as an ablation: sample $N$ drafts and keep the one whose implied decision agrees best with the image-side head, $\arg\min_n L\big(\ell(\strip\hat y_n),h(x)\big)$.

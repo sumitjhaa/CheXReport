@@ -1,0 +1,112 @@
+\section{From Findings to Decisions}
+\label{sec:problem}
+
+\subsection{Next-step actions}
+
+Let $x$ be a study (frontal and lateral radiographs and the indication), $y$ the radiologist's report and $\hat y$ a generated one. The next steps a report can imply form the action set $\A=\{A_1,\dots,A_8\}$ of Table~\ref{tab:actions}. Each action carries three attributes:
+\begin{itemize}
+\item an urgency: now, within 24\,h, or routine;
+\item an interval, for repeat imaging;
+\item the report sentence it rests on.
+\end{itemize}
+$A_0$ (no action) is not a class of its own: it is the empty set. Medication and treatment form a forbidden class that \sys never outputs. This scope follows the radiologist's role: radiology reports recommend imaging, tests and communication, and leave treatment to the treating clinician.
+
+\begin{table}[t]
+\centering
+\caption{The action space. Written labels come from the reference report's own recommendation and communication sentences. Weights $w_a$ enter the decision loss (Eq.~\ref{eq:loss}).}
+\label{tab:actions}
+\footnotesize
+\begin{tabular}{@{}lp{3.1cm}c@{}}
+\toprule
+Action & Typical trigger & $w_a$ \\
+\midrule
+$A_1$ urgent communication & misplaced tube or line; large or tension pneumothorax; free air & 3 \\
+$A_2$ repeat radiograph & after a line is adjusted; resolution of consolidation & 2 \\
+$A_3$ additional views & lateral, decubitus or expiratory views & 2 \\
+$A_4$ CT chest & nodule or mass; suspected embolism & 2 \\
+$A_5$ other imaging & ultrasound of an effusion; echocardiography & 2 \\
+$A_6$ tests or clinical correlation & correlate for infection & 1 \\
+$A_7$ comparison with prior & obtain outside films & 1 \\
+$A_8$ referral & pulmonology; thoracic surgery & 1 \\
+\midrule
+$A_0$ none & normal study; stable chronic findings & -- \\
+forbidden & any medication or treatment & gate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Three label sources, kept apart}
+\label{sec:labels}
+
+\begin{itemize}
+\item \textbf{Written labels} $z(y)\in\{0,1\}^8$ (the main source). The reference report's recommendation and communication sentences (``recommend CT'', ``discussed with Dr.~\dots{} at 14:05''), mapped to $\A$ by a locally run language model. They train the decision reader. An all-zero $z$ means \emph{nothing was written}, which is not the same as \emph{nothing was needed}.
+\item \textbf{Guideline labels} (a check). A small set of unit-tested rules applied to the reference findings: tube and line position, pneumothorax size, nodule work-up. They feed one term of the next-step reward (Sec.~\ref{sec:adapter}), and they measure how often written advice follows guidelines.
+\item \textbf{Realised labels} (evaluation only). What was actually done next, from MIMIC-IV~\cite{johnson2023mimiciv,johnson2023mimicivnote}: later imaging, consults and orders after the study. They record one centre's practice, and follow-up done elsewhere is invisible. For both reasons they never enter a reward.
+\end{itemize}
+
+\subsection{The decision reader}
+
+Let $\strip(t)$ remove the recommendation and communication sentences from a report $t$. The \emph{decision reader} $\ell:t\mapsto[0,1]^8$ is a text classifier that predicts the written labels from the stripped text. It is trained on $\{(\strip(y),z(y))\}$ from the training split and then frozen.
+
+\textbf{Why strip?} The reader must infer the action from what the report \emph{describes}: the tube position, the size, the change since the prior study. Without stripping, a writer could raise its reward by appending ``CT recommended'' instead of describing the nodule properly.
+
+\textbf{The ceiling.} The accuracy of $\ell$ on stripped reference reports measures how much decision information the radiologist's own description carries. Classes that cannot be inferred from the description (likely $A_6$ and $A_7$, which reflect writing habits) are dropped from the reward but kept in the next-step module.
+
+\textbf{A firewall.} A second, different reader $\ell_E$ (a zero-shot language model given the action schema, from a different model family than both $\ell$ and the label extractor) is used only for evaluation, never for training.
+
+\subsection{Decision loss, decision reward and the actionability gap}
+
+For action probabilities $p,q\in[0,1]^8$, weights $w_a>0$ and $\kappa\in[\tfrac12,1)$, define the weighted asymmetric decision loss
+\begin{equation}
+L(p,q)=\frac{\sum_{a\in\A} w_a\left[\kappa\,(q_a-p_a)^+ + (1-\kappa)\,(p_a-q_a)^+\right]}{\kappa\sum_{a\in\A} w_a}.
+\label{eq:loss}
+\end{equation}
+\begin{itemize}
+\item $(q_a-p_a)^+$ is a \emph{missed} action and $(p_a-q_a)^+$ an \emph{invented} one.
+\item With $\kappa=0.75$, a miss costs three times as much as an invention.
+\item The weights (3 for urgent communication, 2 for imaging, 1 otherwise; $\sum_a w_a=14$) are fixed on the design split.
+\end{itemize}
+$A_0$ is not scored: scoring it as a class would count every invented action twice, once as ``$A_0$ missed'' and once as invented.
+
+\begin{definition}[Decision-consistency reward]
+For a generated report $\hat y$ and its reference $y$,
+\begin{equation}
+\Rdec(\hat y,y)=1-L\big(\ell(\strip\hat y),\,\ell(\strip y)\big).
+\label{eq:rdec}
+\end{equation}
+\end{definition}
+
+\textbf{Why compare with the reader's view of the reference, $q=\ell(\strip y)$, and not with $z(y)$?}
+\begin{itemize}
+\item $q$ exists for every report, whereas written labels exist only where the radiologist wrote a recommendation.
+\item $q$ uses probabilities, so the reward is dense.
+\end{itemize}
+
+\begin{proposition}[Range and asymmetry]
+\label{prop:range}
+Let $p=\ell(\strip\hat y)$, $q=\ell(\strip y)$ and $\kappa\in[\tfrac12,1)$.
+\begin{enumerate}
+\item[(i)] $0\le L(p,q)\le 1$, so $\Rdec\in[0,1]$, and $\Rdec=1$ if and only if $p=q$.
+\item[(ii)] If the generated report only adds actions ($p\ge q$ elementwise), then $\Rdec\ge (2\kappa-1)/\kappa$, which is $2/3$ at $\kappa=0.75$.
+\item[(iii)] With all other classes equal, fully missing action $a$ ($q_a=1$, $p_a=0$) lowers $\Rdec$ by $w_a/\sum_b w_b$. Fully inventing it lowers $\Rdec$ by $\frac{1-\kappa}{\kappa}\,w_a/\sum_b w_b$, a ratio of $\kappa/(1-\kappa)$.
+\end{enumerate}
+\end{proposition}
+The proof is in Appendix~\ref{app:proofs}.
+
+\textbf{The scale of $\Rdec$ does not matter for training.} One missed urgent action lowers $\Rdec$ by only $3/14\approx0.21$. But advantages are normalised per reward term within each group (Sec.~\ref{sec:writer-rl}), so this difference still produces a full-size advantage.
+
+\begin{definition}[Actionability gap]
+For a generator $G$ on an evaluation set $D$ with written labels,
+\begin{equation}
+\Delta(G;D)=\mathbb{E}_{D}\big[L(\ell_E(\strip\hat y),z)\big]-\mathbb{E}_{D}\big[L(\ell_E(\strip y),z)\big],
+\label{eq:gap}
+\end{equation}
+where $\hat y=G(x)$, and $\ell_E$ is the evaluation reader, which never takes part in training.
+\end{definition}
+
+\begin{itemize}
+\item $\Delta=0$ means the generated reports carry as much decision information as the radiologists' reports, as far as the reader can tell.
+\item Because both terms use the same labels and the same reader, label noise from documentation habits affects both, and partly cancels in the difference.
+\item We also report \emph{urgent-action recall}, $\Pr\big(\ell_E(\strip\hat y)_{A_1}\ge\tfrac12 \mid z_{A_1}=1\big)$, because a missed urgent communication is the costliest single error.
+\item The gap needs no access to the generator's weights, so it can be measured on any report generator, open or closed.
+\end{itemize}

@@ -1,0 +1,110 @@
+\section{Experimental Setup}
+\label{sec:exp}
+
+\subsection{Data and splits}
+
+\textbf{Main data.} MIMIC-CXR~\cite{johnson2019mimiccxr,johnson2019mimiccxrjpg} with reports, split by patient into four sets:
+\begin{itemize}
+\item $D_{\mathrm{train}}$, for all training;
+\item $D_{\mathrm{design}}$, for every choice of weights, thresholds, targets and hypotheses;
+\item $D_{\mathrm{cal}}$, used once, for conformal calibration after all models are frozen;
+\item $D_{\mathrm{test}}$, the official test split, opened once.
+\end{itemize}
+$D_{\mathrm{design}}$ and $D_{\mathrm{cal}}$ are disjoint patient samples of the official training split. They are sized so that each retained action class has enough calibration positives for Prop.~\ref{prop:miss}(ii) (sizes: \tbd).
+
+\textbf{Realised next steps.} Later imaging, consults and orders come from linked MIMIC-IV records~\cite{johnson2023mimiciv,johnson2023mimicivnote}, for evaluation only.
+
+\textbf{External test.} CheXpert Plus~\cite{chambon2024chexpertplus} is used for a distribution-shift test of the calibrated thresholds.
+
+\subsection{Labels and their validation}
+
+\textbf{Extraction.} Written action labels are extracted from every reference report by a locally run open-weight language model, so no report text is sent to an external service.\todo{name and cite the extractor model}
+
+\textbf{Validation.} Two annotators label 300 reports. We report:
+\begin{itemize}
+\item agreement between the annotators (Cohen's $\kappa$);
+\item agreement between the extractor and the annotators;
+\item the precision and recall of the guideline rules;
+\item the number of positives per class.
+\end{itemize}
+
+\textbf{Merging.} A class whose calibration positives fall below the count required in Sec.~\ref{sec:conformal} is merged with its nearest class before any model is trained (merges: \tbd).
+
+\subsection{Models and baselines}
+
+\textbf{Our models.}
+\begin{itemize}
+\item \emph{Main writer.} Qwen3.5-2B\todo{cite the model card; fall back to Qwen3-VL-2B~\cite{bai2025qwen3vl} if external visual tokens do not train stably}, with LoRA (rank 32 unless stated) on every linear layer and a fully trained projector.
+\item \emph{Small writer.} The 0.8B model of the same family.
+\item \emph{Decision reader $\ell$.} A 100--400M text encoder, temperature-scaled on $D_{\mathrm{design}}$.
+\item \emph{Evaluation reader $\ell_E$.} A zero-shot local language model from a different model family than both $\ell$ and the label extractor.
+\end{itemize}
+
+\textbf{Baselines.}
+\begin{itemize}
+\item RL-ACRGNet, re-implemented on our splits~\cite{meena2026rlacrgnet}. Its published numbers are reported separately, because its encoder is ambiguous (1{,}536-dimensional features match no DenseNet) and several training details are unreported;
+\item MAIRA-2~\cite{bannur2024maira2}, CheXagent~\cite{chen2024chexagent}, LLaVA-Rad~\cite{chaves2024llavarad} and MedGemma~\cite{medgemma2026};
+\item CXRMate-2~\cite{cxrmate2_2026}, if its weights are released. It uses prior studies, so its numbers appear in a separate column.
+\end{itemize}
+
+\subsection{Metrics and protocol}
+
+\textbf{Held-out metrics.} GREEN, CRIMSON, RaTEScore and CheXbert-F1 are held out from every reward. BLEU-4, METEOR and ROUGE-L are reported for comparison with RL-ACRGNet. RadGraph-F1 is in the reward, so it appears only in the appendix.
+
+\textbf{Decision metrics.} The actionability gap $\Delta$ (Eq.~\ref{eq:gap}) with the evaluation reader, urgent-action recall, per-class decision F1, and agreement with realised next steps.
+
+\textbf{Leaderboard.} The final writer is also submitted to ReXrank~\cite{zhang2024rexrank}, for comparison on its private test set.
+
+\textbf{Length.} Response length alone predicts hallucination~\cite{hallucxr2026}, so every metric is also reported on length-matched subsets.
+
+\textbf{Statistics.} Patient-level bootstrap confidence intervals (1{,}000 resamples), and paired tests between adjacent rows.
+
+\textbf{Pre-registration.} Hypotheses H1--H4 and their margins are fixed on $D_{\mathrm{design}}$ before $D_{\mathrm{test}}$ is opened:
+\begin{itemize}
+\item[\textbf{H1}] $\Rdec$ shrinks the actionability gap and raises urgent-action recall, without lowering held-out GREEN or CRIMSON beyond a pre-set margin.
+\item[\textbf{H2}] Finding-level rewards alone ($\Rclin$) leave most of the gap.
+\item[\textbf{H3}] Next steps from drafts come within a pre-set margin of next steps from signed text.
+\item[\textbf{H4}] Every per-class miss rate stays at or below $\alpha_a$ on $D_{\mathrm{test}}$, with a routed share large enough to matter.
+\end{itemize}
+
+\subsection{Experiments}
+
+\begin{description}
+\item[E1: the gap of existing generators.] Every baseline and our SFT model, with no training. Per report, we correlate each standard metric with decision agreement. A weak correlation is the motivating claim in numbers.
+\item[E1b: attribute flips.] In 200 reference reports we flip the attribute that decides the action (tube position, size, new or stable). We test whether CheXbert, RadGraph, GREEN and $\Rdec$ change. A reward that cannot see the flip cannot teach the model to get it right.
+\item[E2: main comparison.] Six writers:
+  \begin{itemize}
+  \item SFT;
+  \item SFT with an auxiliary action-classification head (action labels without $\Rdec$);
+  \item GRPO with $\Rclin$;
+  \item $+\Rdec$;
+  \item $+\Rimg$;
+  \item $+$prefix restarts.
+  \end{itemize}
+  The auxiliary-head row separates the effect of the reward from the effect of simply adding action labels.
+\item[E3: next steps.] Five methods:
+  \begin{itemize}
+  \item a rule baseline (the most common action per finding);
+  \item a zero-shot local LLM with a guideline prompt;
+  \item the image-side head alone;
+  \item the SFT adapter;
+  \item the GRPO adapter.
+  \end{itemize}
+  The text-based methods run on both reference text and drafts. If the image-only head beats the adapter reading drafts, information is being lost in the writing.
+\item[E4: guarantees.] Over 100 random re-splits of $D_{\mathrm{cal}}\cup D_{\mathrm{test}}$ we measure per-class miss rates against $\alpha_a$, set size, deferral rate, routed share, and decision loss on routed studies. The MIMIC thresholds are then applied unchanged to CheXpert Plus, to show what breaks without recalibration.
+\item[E5: ablations.] One row per design choice: the weights $w$; $\kappa$; a frozen against a co-trained reader (drift); the reader type; LoRA rank (1, 8, 32); base size; the four-expert router; the encoder (RAD-DINO, DINOv3~\cite{simeoni2025dinov3}, RL-ACRGNet's DenseNet); the image-side head (attention pooling, multi-depth fusion~\cite{agarwal2024multifusionnet}, optimised ELM~\cite{agarwal2024cnnoelmnet}); sequence-level ratios~\cite{zheng2025gspo}; and decision-consistent best-of-$N$.
+\item[E5b: image ablation.] We rerun the writer with a blank or shuffled image, and measure image-side abnormality recognition before and after RL~\cite{zuo2026beyondlang,lotfinia2026needimage}. If actionability does not drop without the image, the decisions come from text habits, not from the radiograph.
+\item[E6: efficiency and retention.] Parameters, peak memory, seconds per report, and the worst drop on held-out tasks after RL.
+\end{description}
+
+\subsection{Implementation}
+
+\textbf{Hardware.} \todo{GPU model and count actually used}. MIMIC-CXR and MIMIC-IV are processed only on local or institutional hardware, because the PhysioNet license forbids using the data on online platforms or giving third parties access. Public IU-Xray~\cite{demnerfushman2016iuxray} is used for development on free notebook GPUs.
+
+\textbf{Defaults.} The defaults below are starting points, tuned on $D_{\mathrm{design}}$ only (full list in Appendix~\ref{app:hparams}):
+\begin{itemize}
+\item $G=8$; $\varepsilon_{\mathrm{lo}}=0.2$, $\varepsilon_{\mathrm{hi}}=0.28$;
+\item $\beta\in\{0,10^{-3}\}$; $\kappa=0.75$;
+\item $\alpha_{A_1}=0.05$; $\delta=0.1$; $M=16$ adapter samples.
+\end{itemize}
+\todo{record the training framework and versions}

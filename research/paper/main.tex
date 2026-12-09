@@ -1,0 +1,81 @@
+\documentclass[journal]{IEEEtran}
+% Draft written 2026-12-08. Every \tbd is a number that only an experiment can supply: never fill one by hand.
+% Build: tectonic main.tex   (or latexmk -pdf main.tex)
+
+\usepackage{iftex}
+\ifXeTeX  % tectonic and xelatex: Times-like text font (pdfLaTeX uses IEEEtran's Times)
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\fi
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{xspace}
+\usepackage{cite}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% ---- names that are still open decisions: change them here once ----
+\newcommand{\sys}{CRRGN\xspace}                      % system name (the user's own term)
+\newcommand{\rx}{next-step recommendation\xspace}     % the "prescription"; never medication
+\newcommand{\rxs}{next-step recommendations\xspace}
+\newcommand{\Rxs}{Next-step recommendations\xspace}  % sentence start
+
+% ---- draft markers (remove before submission; grep for them) ----
+\newcommand{\tbd}{\textcolor{red}{\textbf{??}}}
+\newcommand{\todo}[1]{\textcolor{orange}{[TODO: #1]}}
+
+% ---- notation ----
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\strip}{\operatorname{strip}}
+\newcommand{\Rdec}{R_{\mathrm{dec}}}
+\newcommand{\Rclin}{R_{\mathrm{clin}}}
+\newcommand{\Rimg}{R_{\mathrm{img}}}
+\newcommand{\Rrx}{R_{\mathrm{rx}}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+
+\begin{document}
+
+\title{Does the Report Lead to the Right Next Step? Decision-Aware Reinforcement Learning for Chest X-ray Reports and Next-Step Recommendations}
+
+\author{\todo{authors and affiliations}%
+\thanks{Draft of 2026-12-08. Planned study: the numbers marked \tbd{} are filled from experiment scripts.}}
+
+\markboth{Draft, not for distribution}{\sys: decision-aware RL for chest X-ray reporting}
+
+\maketitle
+
+\begin{abstract}
+A chest X-ray report is read to decide what to do next. Yet every reward used to train report generators with reinforcement learning (RL), from n-gram overlap to finding labels and error counts, asks whether a generated report \emph{mentions the same findings} as the radiologist's, not whether it \emph{leads to the same decision}. ``Tube tip 5\,cm above the carina'' and ``tube tip just above the carina'' share a finding label, but only the second requires urgent communication with the intensive-care team.
+We present \sys, a chest radiology report generation network trained, evaluated and certified at the level of decisions.
+(i)~The \emph{actionability gap} measures how much worse a text-only decision reader infers the next step from a generated report than from the radiologist's, for any generator.
+(ii)~A small vision--language writer is trained with critic-free group RL on a decision-consistency reward beside a finding-level one. As in RL-ACRGNet's curriculum, groups that all fail restart from a reference prefix.
+(iii)~A text-only adapter on the same base writes \rxs (urgent communication, further imaging, tests, referral; never medication), each linked to its supporting sentence and trained with code-verifiable rewards.
+(iv)~Action-level conformal risk control bounds how often a needed action is missed, for every action class and for the worst one, and routes certified-routine studies to a smaller writer.
+On MIMIC-CXR, \sys reduces the actionability gap by \tbd{} and raises urgent-action recall from \tbd{} to \tbd{} without degrading held-out GREEN (\tbd{}) or CRIMSON (\tbd{}). Every per-class miss rate stays below target (worst \tbd{} at $\alpha=0.05$) while \tbd\% of studies go to a \tbd$\times$ smaller writer.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Radiology report generation, reinforcement learning, GRPO, clinical decision support, follow-up recommendation, conformal prediction, vision--language models, chest X-ray.
+\end{IEEEkeywords}
+
+\input{sections/1-introduction}
+\input{sections/2-related-work}
+\input{sections/3-problem}
+\input{sections/4-method}
+\input{sections/5-experiments}
+\input{sections/6-results}
+\input{sections/7-discussion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\appendices
+\input{sections/A-appendix}
+
+\end{document}

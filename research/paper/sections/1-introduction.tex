@@ -1,0 +1,49 @@
+\section{Introduction}
+\label{sec:intro}
+
+\IEEEPARstart{A}{} chest X-ray report is written to be acted on. The ward team reads it and decides what happens next:
+\begin{itemize}
+\item call the intensive-care unit about a misplaced endotracheal tube;
+\item order a CT for a new nodule;
+\item repeat the film after a line is adjusted;
+\item or do nothing, because a known abnormality is unchanged.
+\end{itemize}
+Radiology formalised this through \emph{actionable findings}: results that require a change in management, communicated with an urgency matched to the finding~\cite{larson2014actionable}. A report that describes the image well but obscures the action has failed its reader.
+
+Automatic radiology report generation (RRG) has not been trained or judged this way.
+
+\textbf{The rewards.} Early reinforcement learning (RL) for reports optimised n-gram metrics with self-critical sequence training~\cite{rennie2016scst}. The predecessor of this work, RL-ACRGNet~\cite{meena2026rlacrgnet}, combined an actor--critic with an image--report embedding reward~\cite{ren2017embedreward} and BLEU, METEOR and ROUGE-L. Clinical rewards then replaced n-grams:
+\begin{itemize}
+\item finding labels~\cite{smit2020chexbert} and entity--relation graphs~\cite{jain2021radgraph};
+\item error counts from language-model judges~\cite{ostmeier2024green};
+\item and, since 2025, critic-free group RL~\cite{shao2024deepseekmath,deepseekr1} on small vision--language models~\cite{editgrpo2025,wang2025mrgr1,li2026revapo,cxrmate2_2026,ranjit2026carex,lu2026ditpo,zhou2026escrl,radhiera2026}.
+\end{itemize}
+On the public ReXrank leaderboard~\cite{zhang2024rexrank}, small RL-tuned models score above much larger generalist ones: CXRMate-RRG24 has 0.2B parameters~\cite{nicolson2024cxrmaterrg24}, and CARE-X adds auxiliary heads and RL to a 4B model~\cite{ranjit2026carex}.
+% evidence: freebuff PAPER-LOG W1, W5 (ReXrank rows read 2026-12-07); re-check rexrank.ai before submission
+
+\textbf{What they all share.} Every one of these rewards compares \emph{findings}: does the generated report mention the observations the radiologist mentioned? None asks whether the generated report \emph{leads to the decision} the radiologist's report leads to. The two questions come apart:
+\begin{itemize}
+\item ``Endotracheal tube tip 5\,cm above the carina'' and ``endotracheal tube terminates just above the carina'' receive the same finding label. A word-overlap reward prefers the first, which copies more of a reference reading ``1\,cm above the carina'', yet only the second triggers the right action.
+\item The same holds for ``4\,mm nodule, stable since 2019'' against ``new 15\,mm nodule'', and for an unchanged small pneumothorax against a new large one.
+\item The harm of a report error is carried by the action it triggers. A recent benchmark of medical vision--language models found that normal radiographs attract the most severe hallucinations, noting that ``a fabricated pneumothorax on a normal radiograph could trigger an unnecessary chest tube insertion''~\cite{hallucxr2026}.
+\end{itemize}
+CRIMSON grades errors by clinical significance~\cite{baharoon2026crimson}, but as an evaluator, not a training signal. RadHiera weights impression errors by severity~\cite{radhiera2026}, but still at the level of findings.
+
+\textbf{Two adjacent gaps.} The step from report to action has been studied only as text processing: detecting follow-up recommendations in finished reports~\cite{park2025followup}, or determining their timing and modality with a general-purpose model~\cite{gpt4ofollowup2026}. No system generates them, and none is trained with RL. Uncertainty quantification for RRG, now an active area, flags or bounds hallucinated sentences or findings~\cite{zhang2024radflag,elyassirad2026conrep,score2026,kontogeorgis2026cpclinical} or calibrates verbalised confidence~\cite{baniharouni2026conrad}. None bounds the risk that matters to the reader: a needed action that is never suggested.
+
+\textbf{This paper.} We present \sys, which moves the training signal, the output and the guarantee of a report generator from findings to decisions. Our contributions:
+\begin{enumerate}
+\item \textbf{Actionability, measured.} We define the \emph{actionability gap} (Sec.~\ref{sec:problem}): the loss of decision information between a radiologist's report and a generated one, as judged by a text-only decision reader. We derive next-step labels for MIMIC-CXR from the radiologists' own recommendation and communication sentences, and validate them against human annotation. An attribute-flip test measures whether a reward can see the attributes that decide the action: CheXbert labels change for \tbd\% of flips, $\Rdec$ for \tbd\%.
+\item \textbf{Decision-aware RL.} A small vision--language writer is trained with critic-free group RL. Its reward is a decision-consistency term computed by a frozen text-only reader, alongside finding-level and image--report terms, normalised per term within each group~\cite{gdpo2026}. RL-ACRGNet's curriculum and lookahead decoding~\cite{meena2026rlacrgnet} return as reference-prefix restarts for groups in which every rollout fails, and as decision-consensus selection.
+\item \textbf{\Rxs with verifiable rewards.} A text-only adapter on the same base model writes structured next steps, each tied to the report sentence that supports it, and abstains from medication by construction. It is trained by SFT and then by RL on rewards that code can check. In clinician-facing use it reads only the radiologist-signed report.
+\item \textbf{Action-level guarantees.} Building on our conformal worst-class analysis~\cite{conformalworstclass}, class-conditional conformal risk control bounds the miss rate of every action class, with a simultaneous worst-class version. The same thresholds route studies certified as routine to a smaller writer, with a stated bound on how often a study that needs action is routed there.
+\end{enumerate}
+
+\textbf{The lineage.} \sys continues our group's work on chest radiographs: multi-depth fusion of frozen CNN features for classification~\cite{agarwal2024multifusionnet}, a lightweight optimised extreme learning machine for lung-disease classification and severity grading~\cite{agarwal2024cnnoelmnet}, and RL report generation~\cite{meena2026rlacrgnet}. All three keep the image backbone frozen, and so does \sys. RL-ACRGNet's reward asked whether a report \emph{describes its image}. \sys keeps that question and adds a second one: whether the report \emph{leads to the right next step}. Every other block of RL-ACRGNet has a 2025--2026 counterpart:
+\begin{itemize}
+\item the ImageNet CNN becomes a chest X-ray foundation encoder~\cite{perezgarcia2024raddino};
+\item the LSTM becomes a 2B-parameter decoder;
+\item the value network gives way to a group baseline;
+\item and BLEU leaves the reward for the held-out evaluation.
+\end{itemize}
+Sec.~\ref{sec:related} places each choice in the RL literature of 2025--2026, and Table~\ref{tab:rl-advances} lists which recent advances \sys adopts and which it deliberately leaves out.

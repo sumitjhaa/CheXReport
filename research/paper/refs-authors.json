@@ -1,0 +1,166 @@
+{
+ "radagent2026": {
+  "author": "Mélanie Roschewitz and Kenneth Styppa and Yitian Tao and Jiwoong Sohn and Jean-Benoit Delbrouck and Benjamin Gundersen and Nicolas Deperrois and Christian Bluethgen and Julia E. Vogt and Bjoern Menze and others",
+  "source": "arXiv API 2604.15231, title: RadAgent: A tool-using AI agent for stepwise interpretation of chest computed to"
+ },
+ "score2026": {
+  "author": "Tian Bai and Ying Jin",
+  "source": "arXiv API 2603.24704, title: Conformal Selective Prediction with General Risk Control"
+ },
+ "selfconsistent2026": {
+  "author": "Kun Zhao and Guodong Liu and Hui Ji and Siyuan Dai and Pan Wang and Jifeng Song and Heng Huang and Chenghua Lin and Liang Zhan and Haoteng Tang",
+  "source": "arXiv API 2601.03321, title: HERO: Hierarchical Evidential Reasoning Optimization for Radiology Report Genera"
+ },
+ "confguide2026": {
+  "author": "Debodeep Banerjee and Burcu Sayin and Stefano Teso and Andrea Passerini",
+  "source": "arXiv API 2604.14980, title: Hybrid Decision Making via Conformal VLM-generated Guidance"
+ },
+ "cxrmate2_2026": {
+  "author": "Aaron Nicolson and Elizabeth J. Cooper and Hwan-Jin Yoon and Claire McCafferty and Ramya Krishnan and Michelle Craigie and Nivene Saad and Jason Dowling and Ian A. Scott and Bevan Koopman",
+  "source": "arXiv API 2604.18967, title: CXRMate-2: Structured Multimodal Temporal Embeddings and Tractable Reinforcement"
+ },
+ "medpruner2026": {
+  "author": "Shengyuan Liu and Zanting Ye and Yunrui Lin and Chen Hu and Wanting Geng and Xu Han and Bulat Ibragimov and Yefeng Zheng and Yixuan Yuan",
+  "source": "arXiv API 2603.11625, title: MedPruner: Training-Free Hierarchical Token Pruning for Efficient 3D Medical Ima"
+ },
+ "unirg2026": {
+  "author": "Qianchu Liu and Sheng Zhang and Guanghui Qin and Yu Gu and Ying Jin and Sam Preston and Yanbo Xu and Sid Kiblawi and Wen-wai Yim and Timothy Ossowski and others",
+  "source": "arXiv API 2601.17151, title: Scaling medical imaging report generation with multimodal reinforcement learning"
+ },
+ "mopet2026": {
+  "author": "Sebastian Doerrich and Daniel Würtinger and Francesco Di Salvo and Shyam Nandan Rai and Christian Ledig",
+  "source": "arXiv API 2607.29462, title: MoPET: Parameter-Efficient Mixture-of-Experts for Unified Medical Image Classifi"
+ },
+ "medstp2026": {
+  "author": "Mengchen Fan and Qizhen Lan and Xi Xiao and Lin Zhao and Liang He and Tianyang Wang and Xiaoqian Jiang and Pulin Che and Baocheng Geng",
+  "source": "arXiv API 2610.22751, title: MedSTP: Preserving Subspace and Transition Evidence for Medical VQA Token Prunin"
+ },
+ "radhiera2026": {
+  "author": "Bodong Du and Honglong Yang and Xiaomeng Li",
+  "source": "arXiv API 2511.10065, title: RadHiera: Semantic Hierarchical Reinforcement Learning for Medical Report Genera"
+ },
+ "sdr2026": {
+  "author": "Halil Ibrahim Gulluk and Max Van Puyvelde and Wim Van Criekinge and Olivier Gevaert",
+  "source": "arXiv API 2606.00440, title: SDR: Set-Distance Rewards for Radiology Report Generation"
+ },
+ "hallucxr2026": {
+  "author": "Haoyu Wang and Zitong Li",
+  "source": "arXiv API 2605.20469, title: HalluCXR: Benchmarking and Mitigating Hallucinations in Medical Vision-Language "
+ },
+ "star3_2026": {
+  "author": "P. Sloan and E. Simpson and M. Mirmehdi",
+  "source": "arXiv API 2607.02024, title: Spatio-Temporal and Clinical Conditioning for Fine-Grained Radiology Report Retr"
+ },
+ "transitionbon2026": {
+  "author": "Halil Ibrahim Gulluk and Max Van Puyvelde and Wim Van Criekinge and Olivier Gevaert",
+  "source": "arXiv API 2606.28393, title: Transition-Aware best-of-N sampling for Longitudinal Chest X-ray Reports"
+ },
+ "diffgemma2026": {
+  "author": "Max Van Puyvelde and Halil Ibrahim Gulluk and Wim Van Criekinge and Olivier Gevaert",
+  "source": "arXiv API 2607.01436, title: Discrete Diffusion Language Models for Interactive Radiology Report Drafting"
+ },
+ "medvlmbench2026": {
+  "author": "Yuan Zhong and Ruinan Jin and Qi Dou and Xiaoxiao Li",
+  "source": "arXiv API 2506.17337, title: Can Generalist Vision Language Models (VLMs) Rival Specialist Medical VLMs? Benc"
+ },
+ "dobicvlm2026": {
+  "author": "Thanni Adewuyi and Angelica Obayi and Andem Aniekan and Samuel Okoko and Angel Ezendu and Ephraim Usani and Ademide Animasaun and Philip Chibundu and Christian Maurice and Mary Donald Essien and others",
+  "source": "arXiv API 2607.18988, title: DobicVLM: Aligning Chest X-Ray Report Generation with Clinically-Grounded Progra"
+ },
+ "prcontrol2026": {
+  "author": "Ling Chen and Ruinan Jin and Jun Luo and Hanliang Chen and Quirin Strotzer and Rongkai Yan and Yuan Xue and Luciano Prevedello and Dufan Wu",
+  "source": "arXiv API 2606.21447, title: Precision Recall Controllable Radiology Report Generation via Hybrid Natural Lan"
+ },
+ "strive2026": {
+  "author": "Junyeong Maeng and Eunsong Kang and Heung-Il Suk",
+  "source": "arXiv API 2608.24237, title: STRIVE: Multi-Agent Structured Temporal Reasoning with Integrated Verification f"
+ },
+ "drrg2026": {
+  "author": "Shaoyang Zhoua and Yingshu Li and Yunyi Liu and Lijun Pu and Lingqiao Liu and Lei Wang and Luping Zhou",
+  "source": "arXiv API 2608.24105, title: DRRG: A Discrete Diffusion Framework for Radiology Report Generation"
+ },
+ "ccs2026": {
+  "author": "Xi Zhang and Yingshu Li and Zaiqiao Meng and Jake Lever and Edmond S. L. Ho",
+  "source": "arXiv API 2605.30131, title: CCS: Clinical Consensus Selection for Radiology Report Generation"
+ },
+ "steprs2026": {
+  "author": "Yue Yu and Bowen Zuo and David Crandall and Yinglun Zhu and Dongruo Zhou",
+  "source": "arXiv API 2610.00661, title: Exploring More, Reasoning Better: Stepwise Risk-Sensitive GRPO for Diffusion Lan"
+ },
+ "cpvbrg2026": {
+  "author": "Sike Xiang and Shuang Chen and Julie Cox and Amir Atapour-Abarghouei",
+  "source": "arXiv API 2610.28289, title: CPVB-RG: Cross-Prior Visual Bridging for Prior-Aware Chest X-Ray Report Generati"
+ },
+ "gpt4ofollowup2026": {
+  "author": "Kaya, Kenan and Müller, Lukas and Persigehl, Thorsten and Zopfs, David and Nelles, Christian and Dratsch, Thomas and Iuga, Andra-Iza and Janssen, Jan Paul and Schömig, Thomas and Kottlors, Jonathan and Gietzen, Carsten and Maintz, David and Pennig, Lenhard and Jorg, Tobias and Beste, Nedim and Terzis, Robert",
+  "source": "Crossref 10.1038/s41598-026-40317-9, title: GPT-4o for Automated Determination of Follow-up Examinations Based on Radiology "
+ },
+ "sedrrg2026": {
+  "author": "Sun, Shuifa and Li, Ronghang and Su, Zhanglin and Wang, Ben and Wang, Yanlong and Sun, Yan",
+  "source": "Crossref 10.1038/s41598-026-60948-2, title: Structured evidence-guided discrete diffusion for image-conditioned radiology re"
+ },
+ "roentmod2026": {
+  "author": "Cooke, Lauren H. and Jung, Matthias and Brendel, Jan M. and Kerkovits, Nora M. and Foldyna, Borek and Lu, Michael T. and Raghu, Vineet K.",
+  "source": "Crossref 10.1038/s41746-026-02497-6, title: RoentMod: a synthetic chest X-ray modification model to identify and correct ima"
+ },
+ "ragreview2026": {
+  "author": "Wong, Matthew Yu Heng and Li, Huitao and Langlotz, Curtis and Sheng, Bin",
+  "source": "Crossref 10.1007/s10278-026-02150-4, title: Retrieval-Augmented Generation in Radiology: A Scoping Review of Architectures, "
+ },
+ "agenticqa2026": {
+  "author": "Hartsock, Iryna and Lam, Cesar and Otteni, Christopher and Qayyum, Aliya and Gatenby, Robert and Araujo, Cyrillo and Rasool, Ghulam",
+  "source": "Crossref 10.3389/fradi.2026.1961438, title: Multi-agent AI system for radiology report structuring and quality assurance wit"
+ },
+ "toolcure2026": {
+  "author": "Zhang, Jie and Bi, Dongsheng and Sun, Tao and Yang, Minghui and Wang, Jian and Wang, Yiwei",
+  "source": "Crossref 10.1145/3773966.3777952, title: TOOL-CURE: Tool Selection via Curriculum-Enhanced Reinforcement Learning with Sa"
+ },
+ "edcomparison2026": {
+  "author": "Lim, Woo Hyeon and Lee, Ji Young and Lee, Jong Hyuk and Kim, Saehoon and Kim, Hyungjin",
+  "source": "Crossref 10.1007/s00330-026-12648-8, title: Comparative evaluation of generative AI models for chest radiograph report gener"
+ },
+ "jmirsysrev2026": {
+  "author": "Huang, Jie-Lin and Zhu, Ji-Qing and Ni, Xiao-Guang",
+  "source": "Crossref 10.2196/97007, title: Effectiveness, Safety, and Workflow Burden of Large Language Model–Based Medical"
+ },
+ "radcot2026": {
+  "author": "Li, Jia and Zhou, Zichun and Niu, Yantao and Zhao, Pengfei and Xu, Yan and Wang, Xinghao and Wang, Lihua and Dong, Lining and Wei, Wei and Wei, Xuan and Wang, Zhenchang and Lv, Han",
+  "source": "Crossref 10.1186/s41747-026-00804-0, title: RadCoT: a Radiological Chain-of-Thought framework for enhanced error detection i"
+ },
+ "scgrpo2026": {
+  "author": "Shan, Yingyu and Guo, Yuhang and Cheng, Zihao and Liu, Zeming and Zhu, Xiangrong and Wang, Xinyi and Yao, Jiashu and Lin, Wei and Wang, Hongru and Huang, Heyan",
+  "source": "ACL Anthology 2026.findings-emnlp.1766.bib, title: Learning from Own Solutions: Self-Conditioned Credit Assignment for Reinforcemen"
+ },
+ "januspo2026": {
+  "author": "Li, Hao and Zhuo, Man Fung and Wu, Guangxin and Wu, Yusen and Wu, Jiayu",
+  "source": "ACL Anthology 2026.aacl-long.200.bib, title: JanusPO: Asymmetric Clip and KL for Entropy-Stable Group Policy Optimization in "
+ },
+ "spire2026": {
+  "author": "Zhan, Chenlu and Zhang, Yufei",
+  "source": "ACL Anthology 2026.emnlp-main.1613.bib, title: SPIRE: Unifying Partial Rollouts, Replay, and Asynchrony in LLM Reinforcement Le"
+ },
+ "introconformal2026": {
+  "author": "Atabuzzaman, Md. and Alexander, Christian and Thomas, Chris",
+  "source": "ACL Anthology 2026.emnlp-main.2585.bib, title: IntroConformal: Conformal Factuality Guarantees for Large Vision-Language Models"
+ },
+ "actor2026": {
+  "author": "Qian, Xingyu and Sun, Yu and Li, Songyou and Li, Zongzhao and Cen, Jiacheng and Wu, Wenqian and Xu, Tingyang and Rong, Yu and Zhao, Deli and Huang, Wenbing",
+  "source": "ACL Anthology 2026.emnlp-main.2402.bib, title: ACTOR: Agentic CT Reasoning with Radiologist-Aligned Actions"
+ },
+ "radeval2025": {
+  "author": "Xu, Justin and Zhang, Xi and Abderezaei, Javid and Bauml, Julie and Boodoo, Roger and Haghighi, Fatemeh and Ganjizadeh, Ali and Brattain, Eric and Van Veen, Dave and Meng, Zaiqiao and Eyre, David W and Delbrouck, Jean-Benoit",
+  "source": "ACL Anthology 2025.emnlp-demos.40.bib, title: RadEval: A framework for radiology text evaluation"
+ },
+ "reevalmed2026": {
+  "author": "Lu, Qingyu and Li, Ruochen and Ding, Liang and Xia, Yufei and Zhu, Youxiang and Tao, Dacheng",
+  "source": "ACL Anthology 2026.findings-emnlp.1788.bib, title: Beyond Scalar Scores: Exploring LLM-based Metrics for Clinical Significance Eval"
+ },
+ "medgemma2026": {
+  "author": "Sellergren, Andrew and Kazemzadeh, Sahar and Mahvar, Fereshteh and Kiraly, Atilla and Traverse, Madeleine and Kohlberger, Timo and Gao, Chufan and Jaroensri, Ronnachai and Xu, Shawn and Jamil, Fayaz and others",
+  "source": "Crossref 10.1038/s41591-026-04626-w, title: An open vision-language model for diverse medical applications"
+ },
+ "clarifid2026": {
+  "author": "Kyeongkyu Lee and Seonghwan Yoon and Hongki Lim",
+  "source": "arXiv API 2507.17234 (ID read from the PDF; freebuff's DOI 10.1016/j.eswa.2025.124248 is unknown to Crossref), title: CLARIFID: Improving Radiology Report Generation by Reinforcing Clinically Accura"
+ }
+}

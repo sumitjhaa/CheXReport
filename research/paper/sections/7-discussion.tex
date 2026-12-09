@@ -1,0 +1,52 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{What the actionability gap measures.} The gap is judged by a reader, not by a clinician. Two things make it more than one model's opinion:
+\begin{itemize}
+\item its ceiling, the reader's accuracy on the radiologists' own stripped text, is reported against human annotation;
+\item its agreement with what was actually done next is reported against MIMIC-IV records.
+\end{itemize}
+It does not replace finding-level metrics. A report can reach $\Delta=0$ and still mis-describe an incidental finding that changes no action. We therefore report $\Delta$ next to GREEN and CRIMSON, never instead of them.
+
+\textbf{What the guarantee says, and what it does not.}
+\begin{itemize}
+\item Proposition~\ref{prop:miss} bounds missed actions relative to radiologist-written labels, on data exchangeable with the calibration set. It says nothing about patient outcomes.
+\item It holds for one hospital and period. A new site, scanner or protocol needs recalibration on its own labelled sample. The CheXpert Plus test shows what happens without it.
+\item The routing bound (Proposition~\ref{prop:route}) protects studies whose need for action is written down. It cannot protect against an action that radiologists systematically omit.
+\end{itemize}
+
+\textbf{Clinical role.} The next-step adapter is decision support for a clinician, who approves or rejects each suggestion.
+\begin{itemize}
+\item It never outputs medication or treatment.
+\item In clinician-facing use, it reads only text the radiologist has signed, so every suggestion can be checked against that text.
+\item The design follows the distinction drawn in the FDA's 2026 guidance on clinical decision support~\cite{fda2026cds}, between software that analyses images and software whose basis a clinician can independently review. This is a research framing, not a regulatory claim.
+\end{itemize}
+
+\textbf{Limitations.}
+\begin{itemize}
+\item \emph{Written labels.} They record documentation habits. An all-zero label means nothing was written, not that nothing was needed. The guideline and realised labels exist to expose this.
+\item \emph{One centre, one language.} MIMIC-CXR comes from one hospital and is in English. The external test probes shift but does not remove it.
+\item \emph{Reader drift.} A frozen reader can still be fooled by phrasing it never saw. The evaluation reader and E5's co-trained-reader ablation measure how much.
+\item \emph{Image use.} RL can improve wording without improving seeing~\cite{zuo2026beyondlang}. E5b tests whether the gains depend on the image.
+\item \emph{No outcome or reader study yet.} We report no patient-outcome study. Any reader study would be small \todo{reader study: scope and approval}.
+\end{itemize}
+
+\textbf{Ethics and data.}
+\begin{itemize}
+\item MIMIC-CXR and MIMIC-IV are used under their credentialed-access agreements.
+\item All report text is processed on local hardware.
+\item Miss rates are also reported per patient subgroup (sex, age band, and race where recorded), because a per-class guarantee is not a per-subgroup guarantee.
+\end{itemize}
+
+\textbf{Code and data availability.} Code, the extraction prompts, the stripping rules and the guideline rules will be released \todo{repository link at camera-ready}. Labels derived from MIMIC will be shared through PhysioNet, subject to its terms.
+
+\section{Conclusion}
+
+Report generators have been trained to mention the right findings. \sys trains them to lead to the right next step:
+\begin{itemize}
+\item the actionability gap measures what finding-level metrics miss;
+\item decision-aware group RL closes the gap;
+\item a text-only adapter turns signed reports into verifiable \rxs;
+\item conformal risk control bounds how often a needed action is missed, for every action class at once.
+\end{itemize}
+RL-ACRGNet asked whether a report describes its image. We ask, in addition, whether the report gets the patient to the right next step.

@@ -1,0 +1,79 @@
+\section{Proofs}
+\label{app:proofs}
+
+\begin{IEEEproof}[Proof of Proposition~\ref{prop:range}]
+\textbf{(i)} For each $a$, at most one of $(q_a-p_a)^+$ and $(p_a-q_a)^+$ is non-zero, and each is at most $1$ because $p,q\in[0,1]^8$. Since $\kappa\ge\tfrac12\ge1-\kappa$, each bracket of Eq.~\ref{eq:loss} is at most $\kappa$. The numerator is therefore at most $\kappa\sum_a w_a$, so $0\le L\le1$. Because $w_a>0$ and $0<1-\kappa\le\kappa$, $L=0$ exactly when every bracket is zero, that is, when $p=q$.
+
+\textbf{(ii)} If $p\ge q$, the numerator is $(1-\kappa)\sum_a w_a(p_a-q_a)\le(1-\kappa)\sum_a w_a$. So $L\le(1-\kappa)/\kappa$, and $\Rdec\ge(2\kappa-1)/\kappa$.
+
+\textbf{(iii)} Substitute $q_a=1,p_a=0$ (a miss) or $q_a=0,p_a=1$ (an invention) into Eq.~\ref{eq:loss}, with all other classes equal.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Proposition~\ref{prop:miss}]
+Fix a class $a$. Let $S_1,\dots,S_n$ be the scores of its calibration positives and $S_{n+1}$ the score of a test positive, and write $k=k_a$. If $k=0$, then $\tau_a=-\infty$ and no miss occurs.
+
+\textbf{(i)} A miss means $S_{n+1}<S_{(k)}$, the $k$-th smallest calibration score. For each $i\le n+1$, let $E_i$ be the event that $S_i$ is smaller than the $k$-th smallest of the other $n$ scores.
+\begin{itemize}
+\item If at least $k$ other scores are $\le S_i$, then $E_i$ fails.
+\item Sort all $n+1$ scores, breaking ties arbitrarily. A score in position $m$ has at least $m-1$ others below or equal to it, so $E_i$ requires $m\le k$.
+\item Hence at most $k$ of the events $E_i$ occur.
+\end{itemize}
+By exchangeability, $\Pr(E_{n+1})=\frac{1}{n+1}\mathbb{E}\big[\sum_i\mathbf{1}(E_i)\big]\le\frac{k}{n+1}$.
+
+\textbf{(ii)} Let $F^-(t)=\Pr(S<t\mid z_a=1)$. Given $D_{\mathrm{cal}}$, the miss rate is $F^-(\tau_a)$.
+\begin{itemize}
+\item \emph{A uniform transform.} Take $U_i=F^-(S_i)+V_i\,[F(S_i)-F^-(S_i)]$ with independent $V_i\sim\mathcal{U}(0,1)$. Then the $U_i$ are i.i.d.\ uniform and $F^-(S_i)\le U_i$.
+\item \emph{One class.} Suppose at least $k$ of the $U_i$ are at most $\alpha_a$. The corresponding scores satisfy $F^-(S_i)\le\alpha_a$. Since $S_{(k)}$ is no larger than the largest of them, $F^-(\tau_a)\le\alpha_a$ by monotonicity. Therefore $\Pr\big(F^-(\tau_a)>\alpha_a\big)\le\Pr\big(\mathrm{Bin}(n,\alpha_a)\le k-1\big)\le\delta/|\A|$, by the choice of $k_a^{\mathrm{sim}}$.
+\item \emph{All classes.} A union bound over the $|\A|$ classes gives the simultaneous statement. It uses no assumption about how classes depend on each other.
+\end{itemize}
+\end{IEEEproof}
+
+Proposition~\ref{prop:route} follows from Proposition~\ref{prop:miss}(i) by containment, as shown in Sec.~\ref{sec:conformal}. The simultaneous version carries over in the same way.
+
+\section{Stripping, extraction and guideline rules}
+\label{app:rules}
+
+\textbf{Stripping.} $\strip$ removes sentences that recommend, communicate or defer:
+\begin{itemize}
+\item cue families: ``recommend'', ``suggest'', ``advise''; ``discussed with'', ``notified'', ``paged'', ``communicated''; ``clinical correlation''; ``comparison with outside films'';
+\item a sentence-level classifier as a back-up for paraphrases.
+\end{itemize}
+Both are validated on the 300 annotated reports. \todo{final cue list and its recall}
+
+\textbf{Extraction.} The extractor receives the action schema of Table~\ref{tab:actions} and returns, for each recommendation or communication sentence, the action, urgency and interval. The prompt is released with the code.
+
+\textbf{Guideline rules.} The rules cover:
+\begin{itemize}
+\item endotracheal tube tip position relative to the carina;
+\item central line tip position;
+\item nasogastric tube course;
+\item pneumothorax size and change;
+\item nodule size and change.
+\end{itemize}
+Each rule is unit-tested code. \todo{thresholds to be set with the clinical co-authors, each with its source guideline}
+
+\section{Hyperparameters}
+\label{app:hparams}
+
+\begin{table}[h]
+\centering
+\caption{Defaults. Every value marked $^*$ is tuned on $D_{\mathrm{design}}$ only.}
+\label{tab:hparams}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Setting & Default \\
+\midrule
+Group size $G$ & 8 \\
+LoRA rank, scale & 32, 32 (sweep: 1, 8, 32) \\
+Clip $\varepsilon_{\mathrm{lo}}$, $\varepsilon_{\mathrm{hi}}$ & 0.2, 0.28~\cite{yu2025dapo} \\
+KL weight $\beta$ & $\{0, 10^{-3}\}^*$ \\
+$\kappa$; weights $w$ & 0.75; $(3,2,2,2,2,1,1,1)^*$ \\
+Prefix schedule $\lambda$ & $0.9\rightarrow0.3$ \\
+Adapter samples $M$ & 16 \\
+$\alpha_{A_1}$; other $\alpha_a$; $\delta$ & 0.05; \tbd$^*$; 0.1 \\
+Deferral size $c_{\max}$ & \tbd$^*$ \\
+Learning rate, batch, max length & \tbd$^*$ \\
+\bottomrule
+\end{tabular}
+\end{table}

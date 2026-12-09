@@ -1,0 +1,100 @@
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Reinforcement learning for report generation}
+
+\textbf{First generation: n-gram rewards.} Report generators first borrowed RL from image captioning. Self-critical sequence training~\cite{rennie2016scst} and embedding rewards~\cite{ren2017embedreward} optimised n-gram metrics or image--text similarity. RL-ACRGNet~\cite{meena2026rlacrgnet} is the end of that line: a DenseNet--LSTM writer with policy, value and reward networks, a curriculum that first completes only the last words of reference reports, and value-guided beam search. Its reward includes the BLEU, METEOR and ROUGE-L scores used to evaluate it.
+
+\textbf{Second generation: clinical rewards.} Rewards built from finding labels~\cite{smit2020chexbert} and entity graphs~\cite{jain2021radgraph}, and entropy-regularised self-critical training~\cite{nicolson2024cxrmaterrg24}, moved RL towards clinical content.
+
+\textbf{2025--2026: critic-free group RL on vision--language models.} Among the systems:
+\begin{itemize}
+\item EditGRPO mixes sentence-level edits towards the reference into GRPO groups~\cite{editgrpo2025}.
+\item MRG-R1 optimises a report-level clinical reward~\cite{wang2025mrgr1}.
+\item REVA-PO weights the KL term per response and periodically resets the policy to the best validation checkpoint~\cite{li2026revapo}.
+\item CXRMate-2 combines a small model, prior studies and GRPO~\cite{cxrmate2_2026}.
+\item CARE-X adds auxiliary supervision and DAPO~\cite{ranjit2026carex}.
+\item DiTPO reweights rare diagnostic tokens and samples studies for diagnostic diversity~\cite{lu2026ditpo}.
+\item ESC-RL rewards evidence separately for true positives, misses and false alarms~\cite{zhou2026escrl}.
+\item RadHiera adds severity-aware and findings--impression consistency rewards~\cite{radhiera2026}.
+\item RadVLM-GRPO compares training with and without an explicit reasoning trace~\cite{gundersen2025radvlmrl}; \sys writes reports without one, to keep rollouts short.
+\item Others add phrase grounding~\cite{apo2026,gundersen2025radvlmrl}, spatially verifiable rewards~\cite{jing2025boxmedrl}, multiple agents~\cite{baba2026marlrad}, impression-focused rewards with findings-first decoding~\cite{clarifid2026}, rule-based rewards without a learned reward model~\cite{dobicvlm2026}, and composite rule-, model- and LLM-based rewards~\cite{unirg2026}.
+\end{itemize}
+Two audits qualify the gains. GRPO improves the clinical accuracy of the text more than the visual representation~\cite{zuo2026beyondlang}, language-side fine-tuning can raise accuracy while lowering image sensitivity~\cite{jingxin2026audit}, and chest X-ray VLMs sometimes do not need the image at all~\cite{lotfinia2026needimage}.
+
+\textbf{The common thread.} Every reward above scores findings. \sys adds a reward that scores the decision a report induces. It inherits from this literature the image-ablation controls that show where its gains come from.
+
+\subsection{Policy optimisation for language models, 2024--2026}
+
+\textbf{Group baselines.} GRPO replaced PPO's learned critic~\cite{schulman2017ppo} with a group baseline~\cite{shao2024deepseekmath}, and DeepSeek-R1 showed that verifiable rewards alone can elicit long reasoning~\cite{deepseekr1}. RLOO~\cite{ahmadian2024rloo}, REINFORCE++~\cite{hu2025reinforcepp} and Kimi k1.5~\cite{kimi2025k15} are close relatives.
+
+\textbf{2025: diagnosing failure modes.}
+\begin{itemize}
+\item DAPO introduced token-level losses, asymmetric clipping and dynamic sampling against entropy collapse~\cite{yu2025dapo}.
+\item Dr.~GRPO removed the length and difficulty biases of GRPO's normalisation~\cite{liu2025drgrpo}.
+\item GSPO moved importance ratios to the sequence level~\cite{zheng2025gspo}.
+\item CISPO and the ScaleRL study fixed recipes for large-scale RL~\cite{minimax2025minimaxm1,khatri2025scalerl}.
+\item VAPO and VinePPO revisited value-based credit assignment~\cite{yue2025vapo,kazemnejad2025vineppo}.
+\item DeepSeek-V3.2 reported stabilisers for production RL, such as keeping the sampling mask consistent between rollout and update~\cite{deepseekv32}.
+\end{itemize}
+
+\textbf{2026: refinements.} They target multi-reward normalisation~\cite{gdpo2026}, risk-seeking exploration~\cite{rsgrpo2026,steprs2026}, data efficiency~\cite{depo2026}, credit assignment~\cite{scgrpo2026,gtpo2026}, entropy control~\cite{januspo2026}, asynchronous rollouts~\cite{spire2026} and self-distillation~\cite{sdpo2026,sdft2026}. Off-policy guidance and prefix sampling inject demonstrations into RL~\cite{yan2025luffy,huang2025prefixrft}. This is the modern form of the curriculum RL-ACRGNet used.
+
+\textbf{Our stance.} Almost all of these results come from mathematics and code, where the reward is a single verified bit. Table~\ref{tab:rl-advances} records which ones \sys adopts, and why, for a multi-term clinical reward on one 24\,GB GPU.
+
+\begin{table*}[t]
+\centering
+\caption{Recent RL advances and their role in \sys. \emph{Core}: part of the method. \emph{Ablation}: tested in Sec.~\ref{sec:results}. \emph{Not used}: deliberately left out, with the reason.}
+\label{tab:rl-advances}
+\small
+\begin{tabular}{@{}p{3.6cm}p{2.6cm}p{6.6cm}p{3.6cm}@{}}
+\toprule
+Advance & Source & Problem it addresses in \sys & Use \\
+\midrule
+Group baseline instead of a critic & \cite{shao2024deepseekmath,deepseekr1} & Removes RL-ACRGNet's value network, a second model of the policy's size & Core \\
+Token-level loss, clip-higher & \cite{yu2025dapo} & Entropy collapse into the boilerplate ``no acute cardiopulmonary process'' report & Core \\
+Bias-free length normalisation & \cite{liu2025drgrpo} & Length drift; response length alone predicts hallucination~\cite{hallucxr2026} & Core (token-level aggregation) \\
+Per-term group normalisation & \cite{gdpo2026} & Four reward terms on different scales & Core \\
+Dynamic sampling of zero-variance groups & \cite{yu2025dapo} & Groups in which every draft fails carry no gradient & Replaced by reference-prefix restarts \\
+Off-policy guidance, prefix sampling & \cite{yan2025luffy,huang2025prefixrft,editgrpo2025} & Exploration on rare actionable studies & Core (RL-ACRGNet's curriculum) \\
+Consistent sampling mask & \cite{deepseekv32} & Mismatch between top-$p$ rollouts and the training policy & Core \\
+Diagnostic-diversity sampling & \cite{lu2026ditpo,depo2026} & Most studies are normal & Core (data loop) \\
+Low-rank adaptation for RL & \cite{hu2021lora,schulman2025lorawithoutregret} & One 24\,GB GPU; forgetting & Core (ranks 1, 8, 32 swept; the rank-1 claim is tested, not assumed) \\
+Distil from an RL-trained teacher & \cite{deepseekr1} & A small writer for routine studies & Core \\
+Code-verifiable rewards & \cite{deepseekr1} & Next-step module without expert trajectories & Core \\
+Sequence-level importance ratio & \cite{zheng2025gspo} & Stability of routed (mixture-of-experts) adapters & Ablation \\
+Risk-seeking advantage & \cite{rsgrpo2026} & Exploration when the SFT policy is sharply peaked & Ablation \\
+Value-based credit assignment & \cite{yue2025vapo,kazemnejad2025vineppo} & Many-step credit assignment & Not used: the next-step decision is one step \\
+Truncated-IS losses at scale & \cite{minimax2025minimaxm1,khatri2025scalerl} & Off-policy stability with large asynchronous fleets & Not used: synchronous, single GPU \\
+Sentence-level process rewards & \cite{thomas2025sentenceprm} & Verifying sentences at inference & Not used: replaced by decision-consensus selection \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Clinical evaluation of generated reports}
+
+\textbf{The metrics.} Lexical metrics reward boilerplate and miss reversed findings. Clinical metrics count label agreement~\cite{smit2020chexbert}, entity--relation overlap~\cite{jain2021radgraph}, or errors found by a language-model judge~\cite{ostmeier2024green,zhao2024ratescore}. CRIMSON~\cite{baharoon2026crimson} additionally grades each finding's clinical significance: urgent, actionable non-urgent, non-actionable, or expected/benign. ReXrank~\cite{zhang2024rexrank} and RadEval~\cite{radeval2025} standardise the protocols, and LLM-based metrics have been audited for clinical validity~\cite{reevalmed2026}.
+
+\textbf{Two warnings shape our protocol.} Hallucination rates of 61.9--82.3\% and a length confound~\cite{hallucxr2026} mean we report every metric at matched length. And in-reward metrics are never headline metrics. No existing metric asks whether a report leads to the right next step. Our actionability gap is designed to sit beside them, not to replace them.
+
+\subsection{Uncertainty and conformal guarantees}
+
+\textbf{The foundations.} Conformal prediction gives distribution-free guarantees from exchangeability alone~\cite{vovk2005algorithmic,angelopoulos2021gentle}. Risk control~\cite{angelopoulos2022crc} and Learn-then-Test~\cite{angelopoulos2021ltt} extend it to general losses and multiple hypotheses. For generation, conformal language modelling returns sets of candidate outputs~\cite{quach2023clm}, and conformal alignment certifies which outputs to trust~\cite{gui2024conformalalign}.
+
+\textbf{For report generation.} Sampling-based flagging of likely hallucinated claims~\cite{zhang2024radflag}, label- and sentence-level calibration~\cite{elyassirad2026conrep}, general risk control~\cite{score2026}, factuality guarantees~\cite{introconformal2026} and a clinical evaluation of conformal report generation~\cite{kontogeorgis2026cpclinical} now exist. ConRad trains calibrated verbalised confidence with GRPO~\cite{baniharouni2026conrad}, and conformal risk control has capped the false-negative rate of pathology prediction sets that then guide a VLM's arguments for and against each finding~\cite{confguide2026}.
+
+\textbf{What differs here.} All of these control wrong \emph{content} or missed \emph{findings}. \sys controls missed \emph{actions}, per action class and for the worst class simultaneously. It extends our worst-class analysis~\cite{conformalworstclass} from single-label classification to co-occurring actions.
+
+\subsection{Follow-up recommendations and decision support}
+
+\textbf{Existing work processes finished reports.} Follow-up recommendations in radiology reports have been detected with rules, classical learners and LLMs~\cite{park2025followup}. Zero-shot GPT-4o has been evaluated for determining the timeframe and modality of follow-up examinations~\cite{gpt4ofollowup2026}.
+
+\textbf{Agents.} Agentic systems interpret images step by step with tools~\cite{radagent2026,actor2026}, coordinate several medical agents with RL~\cite{mmedagentrl2026}, or make sequential clinical decisions~\cite{lacdm2026}. None of them generates chest X-ray \rxs, rewards them with verifiable checks, or bounds their miss rate.
+
+\textbf{Regulation.} The U.S. FDA's 2026 guidance on clinical decision support distinguishes software that analyses medical images from software that supports clinicians with information they can independently review~\cite{fda2026cds}. This motivates our design choice that the next-step module reads only report text (Sec.~\ref{sec:discussion}).
+
+\subsection{Speakers, listeners and language drift}
+
+\textbf{Pragmatic generation.} Pragmatic captioning trains a speaker against a listener that must recover the intended referent~\cite{andreas2016pragmatics}. When speaker and listener are optimised together, their messages drift away from natural language. Grounding and fixed, human-trained listeners counter this drift~\cite{lee2019languagedrift,lazaridou2020multiagentcomm}.
+
+\textbf{Our setting.} The writer is the speaker. The decision reader is a listener trained on radiologists' reports and then \emph{frozen}, which keeps the writer within the language radiologists use. RL-ACRGNet's embedding reward is the special case in which the listener's task is to recover the image~\cite{ren2017embedreward,meena2026rlacrgnet}.
